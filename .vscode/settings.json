@@ -5,7 +5,7 @@
   },
   "github.copilot.chat.commitMessageGeneration.instructions": [
     {
-      "text": "Always write commit messages in English and follow the Conventional Commits format including scope always as possible."
+      "text": "Always write commit messages in English and follow the Conventional Commits format, including a scope when possible."
     }
   ]
 }
