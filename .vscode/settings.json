@@ -2,5 +2,10 @@
   "material-icon-theme.folders.associations": {
     "react": "react-components",
     "web-components": "stencil"
+  },
+  "github.copilot.chat.commitMessageGeneration.instructions": [
+    {
+      "text": "Always write commit messages in English and follow the Conventional Commits format."
+    }
   }
 }
