@@ -1,0 +1,280 @@
+@use '@polygon/themes/po-theme';
+@use '../../styles/host-reset';
+
+@include host-reset.host-reset;
+
+// Ported from projects/components/.../radio-button-group/radio-button-group.component.scss.
+// The circle is drawn with the label's ::before (border) and ::after (dot); the native radio is invisible.
+
+$native: '.po-wc-radio-group__native';
+$label: '.po-wc-radio-group__radio-label';
+
+:host {
+	display: block;
+	min-width: 0;
+	box-sizing: border-box;
+	font-family: po-theme.$font-primary;
+}
+
+.po-wc-radio-group {
+	display: flex;
+	flex-direction: column;
+	gap: po-theme.$size-4;
+}
+
+// #region Group label
+.po-wc-radio-group__label-container {
+	display: flex;
+	align-items: center;
+	gap: po-theme.$size-4;
+	min-width: 0;
+}
+
+.po-wc-radio-group__label {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-size: po-theme.$type-6;
+	color: po-theme.$grey-8;
+}
+
+.po-wc-radio-group__required {
+	font-size: po-theme.$type-6;
+	color: po-theme.$error-100;
+}
+// #endregion
+
+.po-wc-radio-group__items {
+	display: flex;
+	flex-direction: row;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: po-theme.$size-12;
+	box-sizing: border-box;
+
+	&.po-wc-radio-group--vertical {
+		flex-direction: column;
+		align-items: flex-start;
+	}
+}
+
+.po-wc-radio-group__item {
+	position: relative;
+	display: flex;
+	align-items: center;
+	max-width: po-theme.px-to-rem(240px);
+	overflow: hidden;
+	white-space: nowrap;
+	color: po-theme.$grey-8;
+
+	&:hover {
+		#{$label}:not(#{$label}--readonly):not(#{$label}--disabled) {
+			color: po-theme.$grey-9;
+		}
+
+		#{$native}:not(:disabled):not(#{$native}--readonly) + #{$label} {
+			cursor: pointer;
+
+			&:before {
+				transition: all 0.2s;
+				border-color: po-theme.$theme-100;
+			}
+		}
+	}
+
+	&:active {
+		#{$native}:not(:disabled):not(#{$native}--readonly) + #{$label}:before {
+			background-color: po-theme.$theme-10;
+			border-color: po-theme.$theme-100;
+		}
+	}
+}
+
+#{$native} {
+	// off-screen, but focusable and arrow-key navigable
+	all: unset;
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+	width: 1px;
+	height: 1px;
+	margin: 0;
+}
+
+#{$label} {
+	all: unset;
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: po-theme.$size-8;
+	flex-shrink: 0;
+	max-width: 100%;
+	font-size: po-theme.$type-6;
+	color: po-theme.$grey-8;
+
+	// circle border
+	&:before {
+		content: '';
+		flex-shrink: 0;
+		box-sizing: border-box;
+		width: po-theme.$size-20;
+		height: po-theme.$size-20;
+		border-radius: 100%;
+		border: po-theme.$size-1 solid po-theme.$grey-5;
+		background-color: po-theme.$grey-1;
+	}
+
+	// center dot (centered in the 20px circle)
+	&:after {
+		content: '';
+		position: absolute;
+		left: po-theme.$size-4;
+		width: po-theme.$size-12;
+		height: po-theme.$size-12;
+		border-radius: 100%;
+		background-color: transparent;
+	}
+
+	&--disabled {
+		color: po-theme.$grey-6;
+	}
+}
+
+.po-wc-radio-group__item-icon {
+	font-size: po-theme.$type-3;
+	color: po-theme.$grey-9;
+}
+
+.po-wc-radio-group__item-image {
+	height: po-theme.$size-20;
+}
+
+.po-wc-radio-group__description {
+	overflow: hidden;
+	text-overflow: ellipsis;
+}
+
+// #region Radio states
+#{$native} {
+	&:disabled + #{$label},
+	&#{$native}--readonly + #{$label} {
+		cursor: default;
+	}
+
+	&:disabled + #{$label} {
+		&:before {
+			background-color: po-theme.$grey-2;
+			border-color: po-theme.$grey-4;
+		}
+
+		.po-wc-radio-group__item-icon {
+			color: po-theme.$grey-6;
+		}
+	}
+
+	&#{$native}--readonly + #{$label} {
+		&:before {
+			border-color: po-theme.$theme-20;
+			background-color: po-theme.$grey-3;
+		}
+
+		.po-wc-radio-group__item-icon {
+			color: po-theme.$grey-6;
+		}
+	}
+
+	&:focus-visible + #{$label} {
+		color: po-theme.$grey-9;
+
+		&:before {
+			border-color: po-theme.$theme-100;
+			outline: po-theme.$size-2 solid po-theme.$theme-highlight;
+			outline-offset: po-theme.$size-1;
+		}
+	}
+
+	&:checked {
+		&:not(:disabled):not(#{$native}--readonly) + #{$label} {
+			&:before {
+				border-color: po-theme.$theme-100;
+			}
+
+			&:after {
+				background-color: po-theme.$theme-100;
+			}
+		}
+
+		&#{$native}--readonly + #{$label}:after {
+			background-color: po-theme.$theme-100;
+		}
+
+		&:disabled + #{$label} {
+			&:before {
+				border-color: po-theme.$theme-60;
+			}
+
+			&:after {
+				background-color: po-theme.$theme-60;
+			}
+		}
+	}
+}
+
+// equivalent to ng-invalid.ng-touched.ng-dirty of the Angular component
+.po-wc-radio-group--invalid #{$native}:not(:disabled) + #{$label}:before {
+	border-color: po-theme.$error-100;
+}
+// #endregion
+
+// #region Sizes
+.po-wc-radio-group--small #{$label} {
+	font-size: po-theme.$type-7;
+
+	&:before {
+		width: po-theme.$size-16;
+		height: po-theme.$size-16;
+	}
+
+	&:after {
+		left: po-theme.$size-4;
+		width: po-theme.$size-8;
+		height: po-theme.$size-8;
+	}
+
+	.po-wc-radio-group__item-icon {
+		font-size: po-theme.$type-5;
+	}
+
+	.po-wc-radio-group__item-image {
+		height: po-theme.$size-16;
+	}
+}
+
+.po-wc-radio-group--large #{$label} {
+	font-size: po-theme.$type-5;
+
+	&:before {
+		width: po-theme.$size-24;
+		height: po-theme.$size-24;
+	}
+
+	&:after {
+		left: po-theme.$size-4;
+		width: po-theme.$size-16;
+		height: po-theme.$size-16;
+	}
+
+	.po-wc-radio-group__item-icon {
+		font-size: po-theme.$type-2;
+	}
+
+	.po-wc-radio-group__item-image {
+		height: po-theme.$size-24;
+	}
+}
+// #endregion
+
+.po-wc-radio-group__error {
+	font-size: po-theme.$type-7;
+	color: po-theme.$error-100;
+}

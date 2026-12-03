@@ -1,0 +1,207 @@
+@use '@polygon/themes/po-theme';
+@use '../../styles/host-reset';
+
+@include host-reset.host-reset;
+
+// Ported from projects/components/.../input/input.component.scss (input-field-wrapper)
+// + .../form-label/form-label.component.scss (label and required asterisk).
+
+:host {
+	display: flex;
+	flex-direction: column;
+	gap: po-theme.$size-4;
+	width: 100%;
+	min-width: 0;
+	box-sizing: border-box;
+	font-family: po-theme.$font-primary;
+}
+
+// #region Label
+.po-wc-input__label-container {
+	display: flex;
+	align-items: center;
+	gap: po-theme.$size-4;
+	min-width: 0;
+}
+
+.po-wc-input__label {
+	all: unset;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-size: po-theme.$type-6;
+	color: po-theme.$grey-8;
+}
+
+.po-wc-input__required {
+	font-size: po-theme.$type-6;
+	color: po-theme.$error-100;
+}
+// #endregion
+
+// #region Field
+.po-wc-input__field {
+	box-sizing: border-box;
+	position: relative;
+	display: flex;
+	align-items: center;
+	gap: po-theme.$size-8;
+	width: 100%;
+	height: po-theme.$control-regular;
+	padding: 0 po-theme.$size-8;
+	font-size: po-theme.$type-6;
+	background-color: po-theme.$grey-1;
+	border: po-theme.$size-1 solid po-theme.$grey-5;
+	border-radius: po-theme.$size-4;
+
+	&:hover:not(.po-wc-input--disabled):not(.po-wc-input--readonly) {
+		border-color: po-theme.$grey-6;
+	}
+
+	&:focus-within:not(.po-wc-input--disabled):not(.po-wc-input--readonly):not(.po-wc-input--invalid) {
+		border-color: po-theme.$theme-100;
+
+		.po-wc-input__clear {
+			display: flex;
+		}
+	}
+
+	&.po-wc-input--invalid:not(.po-wc-input--disabled):not(.po-wc-input--readonly) {
+		border-color: po-theme.$error-100;
+
+		&:focus-within .po-wc-input__clear {
+			display: flex;
+		}
+	}
+
+	&.po-wc-input--readonly {
+		border-color: po-theme.$grey-1;
+		background-color: po-theme.$grey-3;
+
+		.po-wc-input__icon {
+			color: po-theme.$grey-8;
+		}
+
+		.po-wc-input__native {
+			color: po-theme.$grey-9;
+		}
+	}
+
+	&.po-wc-input--disabled {
+		border-color: po-theme.$grey-4;
+		background-color: po-theme.$grey-2;
+
+		.po-wc-input__icon,
+		.po-wc-input__native {
+			color: po-theme.$grey-6;
+		}
+	}
+
+	&.po-wc-input--small {
+		height: po-theme.$control-small;
+		font-size: po-theme.$type-7;
+
+		.po-wc-input__icon {
+			width: po-theme.$size-16;
+
+			i {
+				font-size: po-theme.$type-5;
+			}
+		}
+	}
+
+	&.po-wc-input--large {
+		height: po-theme.$control-large;
+		font-size: po-theme.$type-5;
+
+		.po-wc-input__icon {
+			width: po-theme.$size-24;
+
+			i {
+				font-size: po-theme.$type-2;
+			}
+		}
+	}
+}
+
+.po-wc-input__native {
+	// 1st declaration: neutralizes the host's global styles (`input {}`, resets, Bootstrap .form-control...)
+	all: unset;
+
+	flex: 1 1 po-theme.px-to-rem(80px);
+	min-width: 0;
+	width: 100%;
+	height: 100%;
+	padding: 0;
+	font: inherit;
+	color: po-theme.$grey-9;
+	background: transparent;
+	border: 0;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	cursor: text;
+
+	&::placeholder {
+		color: po-theme.$grey-7;
+		opacity: 1;
+	}
+
+	&:focus,
+	&:focus-visible {
+		outline: none;
+		caret-color: po-theme.$theme-100;
+	}
+
+	&:disabled {
+		cursor: default;
+	}
+}
+
+.po-wc-input__icon {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-shrink: 0;
+	width: po-theme.$size-20;
+	height: 100%;
+	color: po-theme.$grey-8;
+
+	i {
+		font-size: po-theme.$type-3;
+	}
+}
+
+.po-wc-input__tag {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	flex-shrink: 0;
+	padding: po-theme.$size-4;
+	border-radius: po-theme.$size-4;
+	background-color: po-theme.$grey-4;
+}
+
+.po-wc-input__clear {
+	all: unset;
+	display: none;
+	flex-shrink: 0;
+	align-items: center;
+	color: po-theme.$grey-9;
+	cursor: pointer;
+
+	&:before {
+		font-size: po-theme.$type-7;
+	}
+
+	&:hover {
+		color: po-theme.$theme-100;
+	}
+}
+// #endregion
+
+// Error message below the field. The current po-input uses an icon with a tooltip (po-form-error),
+// which depends on an overlay: left for when the tooltip with Popover API exists.
+.po-wc-input__error {
+	font-size: po-theme.$type-7;
+	color: po-theme.$error-100;
+}

@@ -1,0 +1,14 @@
+{
+  "name": "poc-polygon-web-components",
+  "private": true,
+  "description": "Polygon Web Components monorepo (Stencil core + Angular, React and Vue wrappers).",
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "start": "npm start -w @polygon/web-components",
+    "build": "npm run build:core && npm run build:wrappers",
+    "build:core": "npm run build -w @polygon/web-components",
+    "build:wrappers": "npm run build -w @polygon/web-components-react -w @polygon/web-components-vue"
+  }
+}

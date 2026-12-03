@@ -1,0 +1,7 @@
+{
+	"RES_Common_Clear": "Borrar",
+	"RES_Common_Error_Required": "Rellene este campo.",
+	"RES_Common_Error_Email": "Introduce un email válido.",
+	"RES_Common_Error_MaxLength": "Este campo no puede tener más de {0} caracteres.",
+	"RES_Common_Error_MinLength": "Este campo debe tener más de {0} caracteres."
+}

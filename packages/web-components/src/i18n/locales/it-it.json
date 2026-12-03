@@ -1,0 +1,7 @@
+{
+	"RES_Common_Clear": "Chiaro",
+	"RES_Common_Error_Required": "Perfavore compila questo campo.",
+	"RES_Common_Error_Email": "Inserisci una email valida.",
+	"RES_Common_Error_MaxLength": "Questo campo non può contenere più di {0} caratteri.",
+	"RES_Common_Error_MinLength": "Questo campo deve contenere più di {0} caratteri."
+}

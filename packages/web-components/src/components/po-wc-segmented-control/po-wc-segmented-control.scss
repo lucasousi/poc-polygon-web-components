@@ -1,0 +1,147 @@
+@use '@polygon/themes/po-theme';
+@use '../../styles/host-reset';
+
+@include host-reset.host-reset;
+
+$native: '.po-wc-segmented-control__native';
+$segment: '.po-wc-segmented-control__segment';
+
+:host {
+	display: inline-block;
+	min-width: 0;
+	box-sizing: border-box;
+	font-family: po-theme.$font-primary;
+}
+
+.po-wc-segmented-control {
+	display: flex;
+	flex-direction: column;
+	gap: po-theme.$size-4;
+}
+
+.po-wc-segmented-control__label {
+	font-size: po-theme.$type-6;
+	color: po-theme.$grey-8;
+}
+
+.po-wc-segmented-control__items {
+	display: inline-flex;
+	align-self: flex-start;
+	gap: po-theme.$size-2;
+	padding: po-theme.$size-2;
+	box-sizing: border-box;
+	border-radius: po-theme.$size-8;
+	background-color: po-theme.$grey-2;
+}
+
+.po-wc-segmented-control__item {
+	position: relative;
+	display: flex;
+}
+
+#{$native} {
+	// off-screen, but focusable and arrow-key navigable
+	all: unset;
+	position: absolute;
+	opacity: 0;
+	pointer-events: none;
+	width: 1px;
+	height: 1px;
+}
+
+#{$segment} {
+	all: unset;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: po-theme.$size-8;
+	box-sizing: border-box;
+	// 36px in total (2rem + 2 * 0.125rem container padding)
+	height: po-theme.px-to-rem(32px);
+	padding: 0 po-theme.$size-12;
+	border-radius: po-theme.$size-4;
+	font-size: po-theme.$type-6;
+	white-space: nowrap;
+	color: po-theme.$grey-8;
+	cursor: pointer;
+	transition:
+		background-color 0.15s,
+		color 0.15s,
+		box-shadow 0.15s;
+
+	&:hover:not(#{$segment}--checked):not(#{$segment}--disabled):not(#{$segment}--readonly) {
+		background-color: po-theme.$grey-3;
+		color: po-theme.$grey-9;
+	}
+
+	&--checked {
+		background-color: po-theme.$grey-1;
+		color: po-theme.$theme-100;
+		box-shadow: 0 1px 3px rgba(0, 0, 0, 0.18);
+		border-radius: po-theme.px-to-rem(6px);
+	}
+
+	&--disabled {
+		color: po-theme.$grey-6;
+		cursor: default;
+	}
+
+	&--readonly {
+		cursor: default;
+	}
+}
+
+#{$native}:focus-visible+#{$segment} {
+	outline: po-theme.$size-2 solid po-theme.$theme-highlight;
+	outline-offset: po-theme.$size-1;
+}
+
+:host([fill]) {
+	display: block;
+
+	.po-wc-segmented-control__items {
+		display: flex;
+		align-self: stretch;
+	}
+
+	.po-wc-segmented-control__item {
+		flex: 1 1 0;
+		min-width: 0;
+	}
+
+	#{$segment} {
+		flex: 1;
+	}
+}
+
+.po-wc-segmented-control__icon {
+	font-size: po-theme.$type-3;
+}
+
+.po-wc-segmented-control__image {
+	height: po-theme.$size-16;
+	width: auto;
+}
+
+// #region Sizes
+.po-wc-segmented-control--small #{$segment} {
+	height: calc(#{po-theme.$control-small} - #{po-theme.$size-4});
+	padding: 0 po-theme.$size-8;
+	font-size: po-theme.$type-7;
+
+	.po-wc-segmented-control__image {
+		height: po-theme.$size-12;
+	}
+}
+
+.po-wc-segmented-control--large #{$segment} {
+	height: calc(#{po-theme.$control-large} - #{po-theme.$size-4});
+	padding: 0 po-theme.$size-16;
+	font-size: po-theme.$type-5;
+
+	.po-wc-segmented-control__image {
+		height: po-theme.$size-20;
+	}
+}
+
+// #endregion

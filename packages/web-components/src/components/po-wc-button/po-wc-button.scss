@@ -1,0 +1,312 @@
+@use 'sass:list';
+@use 'sass:map';
+@use '@polygon/themes/po-theme';
+@use '../../styles/host-reset';
+
+@include host-reset.host-reset;
+
+// Colors per color × variant × state, ported 1:1 from projects/components/.../button/button.component.scss.
+// Each state is a { css-property: value } map.
+$disabled-solid: (border-color: po-theme.$grey-4, color: po-theme.$grey-6, background-color: po-theme.$grey-4);
+$disabled-outline: (border-color: po-theme.$grey-4, color: po-theme.$grey-6, background-color: po-theme.$grey-2);
+$disabled-text: (border-color: transparent, color: po-theme.$grey-6, background-color: transparent);
+
+$palette: (
+	'theme': (
+		'primary': (
+			base: (border-color: po-theme.$theme-100, color: po-theme.$grey-1, background-color: po-theme.$theme-100),
+			hover: (border-color: po-theme.$theme-80, background-color: po-theme.$theme-80),
+			active: (border-color: po-theme.$theme-highlight, background-color: po-theme.$theme-highlight),
+			disabled: $disabled-solid,
+			focus: (outline-color: po-theme.$theme-highlight, background-color: po-theme.$theme-80)
+		),
+		'secondary': (
+			base: (border-color: po-theme.$theme-20, color: po-theme.$theme-100, background-color: po-theme.$theme-20),
+			hover: (border-color: po-theme.$theme-40, color: po-theme.$theme-highlight, background-color: po-theme.$theme-40),
+			active: (border-color: po-theme.$theme-80, background-color: po-theme.$theme-20),
+			disabled: $disabled-solid,
+			focus: (outline-color: po-theme.$theme-highlight, background-color: po-theme.$theme-20)
+		),
+		'tertiary': (
+			base: (border-color: po-theme.$grey-5, color: po-theme.$theme-100, background-color: po-theme.$grey-1),
+			hover: (border-color: po-theme.$grey-5, background-color: po-theme.$theme-10),
+			active: (border-color: po-theme.$grey-5, background-color: po-theme.$theme-20),
+			disabled: $disabled-outline,
+			focus: (outline-color: po-theme.$theme-highlight, background-color: po-theme.$grey-1)
+		),
+		'text': (
+			base: (border-color: transparent, color: po-theme.$theme-100, background-color: transparent),
+			hover: (border-color: po-theme.$theme-10, background-color: po-theme.$theme-10),
+			active: (border-color: po-theme.$theme-20, color: po-theme.$theme-highlight, background-color: po-theme.$theme-20),
+			disabled: $disabled-text,
+			focus: (outline-color: po-theme.$theme-highlight, background-color: transparent)
+		)
+	),
+	'grey': (
+		'primary': (
+			base: (border-color: po-theme.$grey-9, color: po-theme.$grey-1, background-color: po-theme.$grey-9),
+			hover: (border-color: po-theme.$grey-8, background-color: po-theme.$grey-8),
+			active: (border-color: po-theme.$grey-9, background-color: po-theme.$grey-9),
+			disabled: $disabled-solid,
+			focus: (outline-color: po-theme.$grey-9, background-color: po-theme.$grey-8)
+		),
+		'secondary': (
+			base: (border-color: po-theme.$grey-4, color: po-theme.$grey-9, background-color: po-theme.$grey-4),
+			hover: (border-color: po-theme.$grey-5, background-color: po-theme.$grey-5),
+			active: (border-color: po-theme.$grey-6, background-color: po-theme.$grey-4),
+			disabled: $disabled-solid,
+			focus: (outline-color: po-theme.$grey-9, background-color: po-theme.$grey-4)
+		),
+		'tertiary': (
+			base: (border-color: po-theme.$grey-5, color: po-theme.$grey-8, background-color: po-theme.$grey-1),
+			hover: (border-color: po-theme.$grey-5, color: po-theme.$grey-9, background-color: po-theme.$grey-2),
+			active: (border-color: po-theme.$grey-5, color: po-theme.$grey-9, background-color: po-theme.$grey-4),
+			disabled: $disabled-outline,
+			focus: (outline-color: po-theme.$grey-9, color: po-theme.$grey-9, background-color: po-theme.$grey-1)
+		),
+		'text': (
+			base: (border-color: transparent, color: po-theme.$grey-8, background-color: transparent),
+			hover: (border-color: po-theme.$grey-2, color: po-theme.$grey-9, background-color: po-theme.$grey-2),
+			active: (border-color: po-theme.$grey-4, color: po-theme.$grey-9, background-color: po-theme.$grey-4),
+			disabled: $disabled-text,
+			focus: (outline-color: po-theme.$grey-9, color: po-theme.$grey-9, background-color: transparent)
+		)
+	),
+	'error': (
+		'primary': (
+			base: (border-color: po-theme.$error-100, color: po-theme.$grey-1, background-color: po-theme.$error-100),
+			hover: (border-color: po-theme.$error-80, background-color: po-theme.$error-80),
+			active: (border-color: po-theme.$error-highlight, background-color: po-theme.$error-highlight),
+			disabled: $disabled-solid,
+			focus: (outline-color: po-theme.$error-highlight, background-color: po-theme.$error-80)
+		),
+		'secondary': (
+			base: (border-color: po-theme.$error-20, color: po-theme.$error-100, background-color: po-theme.$error-20),
+			hover: (border-color: po-theme.$error-40, background-color: po-theme.$error-40),
+			active: (border-color: po-theme.$error-80, background-color: po-theme.$error-20),
+			disabled: $disabled-solid,
+			focus: (outline-color: po-theme.$error-highlight, background-color: po-theme.$error-20)
+		),
+		'tertiary': (
+			base: (border-color: po-theme.$grey-5, color: po-theme.$error-100, background-color: po-theme.$grey-1),
+			hover: (border-color: po-theme.$grey-5, background-color: po-theme.$error-10),
+			active: (border-color: po-theme.$grey-5, background-color: po-theme.$error-20),
+			disabled: $disabled-outline,
+			focus: (outline-color: po-theme.$error-highlight, background-color: po-theme.$grey-1)
+		),
+		'text': (
+			base: (border-color: transparent, color: po-theme.$error-100, background-color: transparent),
+			hover: (border-color: po-theme.$error-10, background-color: po-theme.$error-10),
+			active: (border-color: po-theme.$error-20, color: po-theme.$error-highlight, background-color: po-theme.$error-20),
+			disabled: $disabled-text,
+			focus: (outline-color: po-theme.$error-highlight, background-color: transparent)
+		)
+	)
+);
+
+// Spinner dot colors per button color (animation from/to)
+$spinner: (
+	'theme': (po-theme.$theme-80, po-theme.$theme-60),
+	'grey': (po-theme.$grey-8, po-theme.$grey-6),
+	'error': (po-theme.$error-80, po-theme.$error-60)
+);
+
+@mixin props($map) {
+	@each $prop, $value in $map {
+		#{$prop}: $value;
+	}
+}
+
+:host {
+	position: relative;
+	display: inline-flex;
+	flex-shrink: 0;
+	max-width: 100%;
+	vertical-align: middle;
+}
+
+:host([disabled]),
+:host([loading]) {
+	pointer-events: none;
+}
+
+.po-wc-button__native {
+	// 1st declaration: neutralizes the host's global styles (`button {}`, resets, Bootstrap).
+	// The following declarations of the same rule apply again.
+	all: unset;
+
+	box-sizing: border-box;
+	position: relative;
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	max-width: 100%;
+	height: po-theme.$control-regular;
+	padding: 0 po-theme.$size-12;
+	font-family: po-theme.$font-secondary;
+	font-size: po-theme.$type-6;
+	font-weight: po-theme.$font-weight-semi-bold;
+	line-height: normal;
+	border: po-theme.$size-1 solid transparent;
+	border-radius: po-theme.$size-4;
+	user-select: none;
+	overflow: hidden;
+	cursor: pointer;
+
+	&:focus-visible {
+		outline-width: po-theme.$size-2;
+		outline-style: solid;
+		outline-offset: po-theme.$size-1;
+	}
+
+	&:disabled {
+		cursor: default;
+	}
+
+	@each $color, $variants in $palette {
+		&.po-wc-button--#{$color} {
+			@each $variant, $states in $variants {
+				&.po-wc-button--#{$variant} {
+					@include props(map.get($states, base));
+
+					&:hover {
+						@include props(map.get($states, hover));
+					}
+
+					&:active {
+						@include props(map.get($states, active));
+					}
+
+					&:focus-visible {
+						@include props(map.get($states, focus));
+					}
+
+					&:disabled {
+						@include props(map.get($states, disabled));
+					}
+				}
+			}
+
+			$from: list.nth(map.get($spinner, $color), 1);
+			$to: list.nth(map.get($spinner, $color), 2);
+
+			.po-wc-button__dot {
+				background-color: $from;
+				animation-name: po-wc-button-dots-#{$color};
+			}
+
+			@at-root {
+				@keyframes po-wc-button-dots-#{$color} {
+					from,
+					to {
+						background-color: $from;
+					}
+
+					50% {
+						background-color: $to;
+					}
+				}
+			}
+		}
+	}
+
+	// #region Sizes
+	&.po-wc-button--small {
+		height: po-theme.$control-small;
+		padding: 0 po-theme.$size-8;
+		font-size: po-theme.$type-7;
+
+		.po-wc-button__content {
+			gap: po-theme.$size-4;
+		}
+
+		.po-wc-button__icon {
+			font-size: po-theme.$type-5;
+		}
+
+		.po-wc-button__dot {
+			width: po-theme.$size-8;
+			height: po-theme.$size-8;
+		}
+	}
+
+	&.po-wc-button--large {
+		height: po-theme.$control-large;
+		padding: 0 po-theme.$size-16;
+		font-size: po-theme.$type-5;
+
+		.po-wc-button__content {
+			gap: po-theme.$size-12;
+		}
+
+		.po-wc-button__icon {
+			font-size: po-theme.$type-2;
+		}
+
+		.po-wc-button__dot {
+			width: po-theme.$size-16;
+			height: po-theme.$size-16;
+		}
+	}
+
+	&.po-wc-button--only-icon {
+		padding: 0;
+		min-width: po-theme.$control-regular;
+
+		&.po-wc-button--small {
+			min-width: po-theme.$control-small;
+		}
+
+		&.po-wc-button--large {
+			min-width: po-theme.$control-large;
+		}
+	}
+	// #endregion
+
+	&.po-wc-button--loading {
+		cursor: default;
+
+		.po-wc-button__content {
+			visibility: hidden;
+		}
+	}
+}
+
+.po-wc-button__content {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	gap: po-theme.$size-8;
+	min-width: 0;
+	overflow: hidden;
+}
+
+.po-wc-button__icon {
+	flex-shrink: 0;
+	font-size: po-theme.$type-3;
+}
+
+.po-wc-button__label {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+// "Circular" spinner from po-loading-spinner (two alternating dots)
+.po-wc-button__spinner {
+	position: absolute;
+	display: flex;
+	gap: po-theme.$size-4;
+}
+
+.po-wc-button__dot {
+	width: po-theme.$size-12;
+	height: po-theme.$size-12;
+	border-radius: 50%;
+	animation-duration: 1s;
+	animation-iteration-count: infinite;
+
+	& + & {
+		animation-delay: 0.5s;
+	}
+}

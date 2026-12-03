@@ -1,0 +1,23 @@
+// Does not extend the root tsconfig (Angular). Stencil uses its own TypeScript version.
+{
+	"compilerOptions": {
+		"resolveJsonModule": true,
+		"target": "es2022",
+		"module": "esnext",
+		"moduleResolution": "node",
+		"lib": ["dom", "dom.iterable", "es2022"],
+		"jsx": "react",
+		"jsxFactory": "h",
+		"jsxFragmentFactory": "Fragment",
+		"experimentalDecorators": true,
+		"allowSyntheticDefaultImports": true,
+		"allowUnreachableCode": false,
+		"declaration": false,
+		"strict": true,
+		"noUnusedLocals": true,
+		"noUnusedParameters": true,
+		"skipLibCheck": true
+	},
+	"include": ["src"],
+	"exclude": ["node_modules"]
+}

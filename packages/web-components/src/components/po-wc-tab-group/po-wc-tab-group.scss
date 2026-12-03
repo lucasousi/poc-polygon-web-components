@@ -1,0 +1,63 @@
+@use '@polygon/themes/po-theme';
+@use '../../styles/host-reset';
+
+@include host-reset.host-reset;
+
+// Ported from projects/components/.../tabs/tab-group/tab-group.component.scss.
+
+:host {
+	display: block;
+	width: 100%;
+	font-family: po-theme.$font-primary;
+}
+
+.po-wc-tab-group__header {
+	display: flex;
+	overflow-x: auto;
+	border-bottom: 1px solid po-theme.$grey-4;
+}
+
+.po-wc-tab-group__item {
+	display: inline-flex;
+	align-items: center;
+	gap: po-theme.$size-8;
+	flex: 0 0 auto;
+	padding: po-theme.$size-8 po-theme.$size-16;
+	border: 0;
+	border-bottom: 2px solid transparent;
+	background: transparent;
+	color: po-theme.$grey-8;
+	font: inherit;
+	cursor: pointer;
+
+	&:hover:not(:disabled) {
+		background: po-theme.$grey-3;
+	}
+
+	&:focus-visible {
+		outline: 2px solid po-theme.$theme-100;
+		outline-offset: -2px;
+	}
+
+	&:disabled {
+		color: po-theme.$grey-6;
+		cursor: not-allowed;
+	}
+
+	&[aria-selected='true'] {
+		color: po-theme.$theme-100;
+		border-bottom-color: po-theme.$theme-100;
+	}
+}
+
+.po-wc-tab-group__label {
+	max-width: 12.5rem;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	font-weight: 600;
+}
+
+.po-wc-tab-group__required {
+	color: po-theme.$error-100;
+}

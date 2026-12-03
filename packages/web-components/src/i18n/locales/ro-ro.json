@@ -1,0 +1,7 @@
+{
+	"RES_Common_Clear": "?tergere",
+	"RES_Common_Error_Required": "Te rog sa completezi acest spatiu.",
+	"RES_Common_Error_Email": "Te rog introdu un email valid.",
+	"RES_Common_Error_MaxLength": "Acest câmp nu poate avea mai mult de {0} caractere.",
+	"RES_Common_Error_MinLength": "Acest câmp trebuie sa aiba mai mult de {0} caractere."
+}

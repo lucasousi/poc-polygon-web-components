@@ -1,0 +1,30 @@
+@use '@polygon/themes/po-theme';
+
+// Defense against the host's CSS (a consequence of `scoped`, see STENCIL-WEB-COMPONENTS.md, section 6.2).
+//
+// `all: unset` on native elements (button, input, label) neutralizes the host's tag selectors,
+// but does not cover:
+//  - INHERITED properties that the host applies on the po-wc-* element itself or above it;
+//  - generic selectors (`*`, `span`, `i`) that hit internal elements without a native class.
+//
+// Stencil rewrites `*` to `.sc-<tag>`: the reset only applies to elements rendered by the component,
+// with specificity (0,1,0), above `* {}` and the host's tag selectors.
+// What it does NOT solve: host rules with `!important` (would require Shadow DOM).
+@mixin host-reset {
+	:host {
+		font-style: normal;
+		font-weight: po-theme.$font-weight-regular;
+		line-height: normal;
+		text-align: start;
+	}
+
+	:host,
+	* {
+		margin: 0;
+		letter-spacing: normal;
+		word-spacing: normal;
+		text-indent: 0;
+		text-shadow: none;
+		text-transform: none;
+	}
+}

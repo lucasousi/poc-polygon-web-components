@@ -1,0 +1,278 @@
+@use '@polygon/themes/po-theme';
+@use '../../styles/host-reset';
+
+@include host-reset.host-reset;
+
+// Ported from projects/components/.../switch/switch.component.scss.
+
+$track: '.po-wc-switch__track';
+$dot: '.po-wc-switch__dot';
+$label: '.po-wc-switch__label';
+
+:host {
+	display: inline-flex;
+	vertical-align: middle;
+	max-width: 100%;
+	min-width: 0;
+	box-sizing: border-box;
+	font-family: po-theme.$font-primary;
+}
+
+:host([distant]) {
+	display: flex;
+	width: 100%;
+}
+
+.po-wc-switch {
+	display: inline-flex;
+	align-items: center;
+	gap: po-theme.$size-8;
+	max-width: 100%;
+	min-width: 0;
+	cursor: pointer;
+
+	&--left {
+		flex-direction: row-reverse;
+	}
+
+	&--distant {
+		display: flex;
+		width: 100%;
+		justify-content: space-between;
+	}
+}
+
+// #region Track and dot (regular size)
+#{$track} {
+	all: unset;
+	position: relative;
+	flex: none;
+	box-sizing: border-box;
+	display: block;
+	width: po-theme.$size-40;
+	height: po-theme.$size-20;
+	border: po-theme.$size-1 solid po-theme.$grey-5;
+	border-radius: po-theme.$size-20;
+	background-color: po-theme.$grey-4;
+	cursor: inherit;
+	transition:
+		background-color 0.2s ease,
+		border-color 0.2s ease;
+}
+
+#{$dot} {
+	position: absolute;
+	top: 50%;
+	left: calc(#{po-theme.$size-4} - #{po-theme.$size-1});
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	width: po-theme.$size-12;
+	height: po-theme.$size-12;
+	border-radius: 50%;
+	background-color: po-theme.$grey-8;
+	transform: translateY(-50%);
+	transition:
+		transform 0.2s ease,
+		width 0.2s ease,
+		height 0.2s ease;
+}
+
+.po-wc-switch__check {
+	font-size: po-theme.$size-12;
+	color: po-theme.$grey-1;
+}
+
+.po-wc-switch__lock {
+	position: absolute;
+	top: 50%;
+	right: po-theme.$size-4;
+	transform: translateY(-50%);
+	font-size: po-theme.$size-12;
+	color: po-theme.$grey-6;
+}
+
+#{$track}--active {
+	background-color: po-theme.$theme-10;
+	border-color: po-theme.$theme-40;
+
+	#{$dot} {
+		width: po-theme.$size-16;
+		height: po-theme.$size-16;
+		background-color: po-theme.$theme-100;
+		transform: translate(calc(#{po-theme.$size-20} - #{po-theme.$size-2}), -50%);
+	}
+
+	.po-wc-switch__lock {
+		right: auto;
+		left: po-theme.$size-4;
+	}
+}
+// #endregion
+
+#{$label} {
+	min-width: 0;
+	overflow: hidden;
+	overflow-wrap: anywhere;
+	text-overflow: ellipsis;
+	display: -webkit-box;
+	-webkit-line-clamp: 2;
+	line-clamp: 2;
+	-webkit-box-orient: vertical;
+	color: po-theme.$grey-8;
+	font-size: po-theme.$type-6;
+}
+
+// #region Interactive states (enabled only)
+.po-wc-switch:not(.po-wc-switch--disabled):not(.po-wc-switch--readonly) {
+	&:hover #{$track} {
+		background-color: po-theme.$theme-10;
+		border-color: po-theme.$grey-6;
+
+		#{$dot} {
+			background-color: po-theme.$grey-9;
+		}
+
+		&#{$track}--active {
+			border-color: po-theme.$theme-80;
+
+			#{$dot} {
+				background-color: po-theme.$theme-80;
+			}
+		}
+	}
+
+	&:active #{$track} {
+		background-color: po-theme.$theme-10;
+		border-color: po-theme.$theme-100;
+
+		#{$dot} {
+			background-color: po-theme.$grey-9;
+		}
+
+		&#{$track}--active {
+			border-color: po-theme.$theme-highlight;
+
+			#{$dot} {
+				background-color: po-theme.$theme-highlight;
+			}
+		}
+	}
+
+	// focus: only changes the border color, no outer ring
+	#{$track}:focus-visible {
+		border-color: po-theme.$grey-9;
+
+		&#{$track}--active {
+			border-color: po-theme.$theme-highlight;
+		}
+	}
+
+	&:hover #{$label} {
+		color: po-theme.$grey-9;
+	}
+}
+// #endregion
+
+// #region Disabled
+.po-wc-switch--disabled {
+	cursor: default;
+	pointer-events: none;
+
+	#{$track} {
+		background-color: po-theme.$grey-2;
+		border-color: po-theme.$grey-4;
+
+		#{$dot} {
+			background-color: po-theme.$grey-6;
+		}
+
+		&#{$track}--active #{$dot} {
+			background-color: po-theme.$theme-60;
+		}
+	}
+
+	#{$label} {
+		color: po-theme.$grey-6;
+	}
+}
+// #endregion
+
+// #region Read-only: keeps the real value color, no padlock
+.po-wc-switch--readonly {
+	cursor: default;
+	pointer-events: none;
+
+	#{$track} {
+		background-color: po-theme.$theme-20;
+		border-color: po-theme.$grey-3;
+
+		#{$dot} {
+			background-color: po-theme.$grey-6;
+		}
+
+		&#{$track}--active #{$dot} {
+			background-color: po-theme.$theme-100;
+		}
+	}
+}
+// #endregion
+
+// #region Sizes
+.po-wc-switch--small {
+	#{$track} {
+		width: po-theme.$size-32;
+		height: po-theme.$size-16;
+		border-radius: po-theme.$size-16;
+	}
+
+	#{$dot} {
+		width: po-theme.$size-8;
+		height: po-theme.$size-8;
+	}
+
+	.po-wc-switch__check {
+		font-size: po-theme.$size-8;
+	}
+
+	#{$track}--active #{$dot} {
+		width: po-theme.$size-12;
+		height: po-theme.$size-12;
+		transform: translate(calc(#{po-theme.$size-16} - #{po-theme.$size-2}), -50%);
+	}
+
+	#{$label} {
+		font-size: po-theme.$type-7;
+	}
+}
+
+.po-wc-switch--large {
+	gap: po-theme.$size-12;
+
+	#{$track} {
+		width: po-theme.$size-48;
+		height: po-theme.$size-24;
+		border-radius: po-theme.$size-24;
+	}
+
+	#{$dot} {
+		width: po-theme.$size-16;
+		height: po-theme.$size-16;
+	}
+
+	.po-wc-switch__check,
+	.po-wc-switch__lock {
+		font-size: po-theme.$size-16;
+	}
+
+	#{$track}--active #{$dot} {
+		width: po-theme.$size-20;
+		height: po-theme.$size-20;
+		transform: translate(calc(#{po-theme.$size-24} - #{po-theme.$size-2}), -50%);
+	}
+
+	#{$label} {
+		font-size: po-theme.$type-5;
+	}
+}
+// #endregion

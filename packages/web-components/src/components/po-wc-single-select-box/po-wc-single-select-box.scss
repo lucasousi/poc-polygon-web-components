@@ -1,0 +1,161 @@
+@use '@polygon/themes/po-theme';
+@use '../../styles/host-reset';
+
+@include host-reset.host-reset;
+
+// Ported (simplified version) from projects/components/.../select-box/select-box.component.scss
+// and the data-panel / data-item styles.
+
+:host {
+	display: inline-block;
+	position: relative;
+	vertical-align: middle;
+	max-width: 100%;
+	min-width: 0;
+	box-sizing: border-box;
+	font-family: po-theme.$font-primary;
+}
+
+.po-wc-single-select-box {
+	position: relative;
+	width: 100%;
+
+	&__trigger {
+		all: unset;
+		box-sizing: border-box;
+		display: flex;
+		align-items: center;
+		gap: po-theme.$size-8;
+		width: 100%;
+		height: po-theme.$control-regular;
+		padding: 0 po-theme.$size-8;
+		font-size: po-theme.$type-6;
+		color: po-theme.$grey-9;
+		background-color: po-theme.$grey-1;
+		border: po-theme.$size-1 solid po-theme.$grey-5;
+		border-radius: po-theme.$size-4;
+		cursor: pointer;
+		transition: border 0.3s;
+
+		&:hover {
+			border-color: po-theme.$grey-6;
+		}
+
+		&:focus-visible {
+			border-color: po-theme.$theme-100;
+		}
+	}
+
+	&--open &__trigger {
+		border-color: po-theme.$theme-100;
+	}
+
+	&--open &__arrow {
+		transform: rotate(180deg);
+	}
+
+	&__value {
+		flex: 1 1 auto;
+		min-width: 0;
+		overflow: hidden;
+		text-overflow: ellipsis;
+		white-space: nowrap;
+
+		&--placeholder {
+			color: po-theme.$grey-6;
+		}
+	}
+
+	&__arrow {
+		flex: none;
+		font-size: po-theme.$type-3;
+		color: po-theme.$grey-8;
+		transition: transform 0.3s;
+	}
+
+	&--small &__trigger {
+		height: po-theme.$control-small;
+		font-size: po-theme.$type-7;
+	}
+
+	&--small &__arrow {
+		font-size: po-theme.$type-5;
+	}
+
+	&--large &__trigger {
+		height: po-theme.$control-large;
+		font-size: po-theme.$type-5;
+	}
+
+	&--large &__arrow {
+		font-size: po-theme.$type-2;
+	}
+
+	&--readonly &__trigger {
+		border-color: po-theme.$grey-1;
+		background-color: po-theme.$grey-3;
+		cursor: default;
+	}
+
+	&--disabled &__trigger {
+		border-color: po-theme.$grey-4;
+		background-color: po-theme.$grey-2;
+		color: po-theme.$grey-6;
+		cursor: not-allowed;
+	}
+
+	&__panel {
+		position: absolute;
+		top: calc(100% + #{po-theme.$size-2});
+		left: 0;
+		z-index: 20;
+		box-sizing: border-box;
+		min-width: 100%;
+		max-height: po-theme.px-to-rem(300px);
+		margin: 0;
+		padding: po-theme.$size-4 0;
+		overflow-y: auto;
+		list-style: none;
+		background: po-theme.$grey-1;
+		border-radius: po-theme.$size-8;
+		box-shadow: po-theme.$shadow-3;
+	}
+
+	&__item {
+		display: flex;
+		flex-direction: column;
+		gap: po-theme.$size-2;
+		padding: po-theme.$size-8;
+		color: po-theme.$grey-8;
+		font-size: po-theme.$type-6;
+		white-space: nowrap;
+		cursor: pointer;
+		transition: background-color 0.3s;
+
+		&--active {
+			background-color: po-theme.$grey-2;
+		}
+
+		&--selected {
+			background-color: po-theme.$theme-10;
+		}
+
+		&--active.po-wc-single-select-box__item--selected {
+			background-color: po-theme.$theme-10;
+
+			.po-wc-single-select-box__item-label {
+				color: po-theme.$theme-100;
+			}
+		}
+
+		&--disabled {
+			color: po-theme.$grey-6;
+			cursor: not-allowed;
+		}
+	}
+
+	&__item-description {
+		font-size: po-theme.$type-7;
+		color: po-theme.$grey-7;
+	}
+}

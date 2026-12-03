@@ -1,0 +1,9 @@
+# Saídas do Stencil
+/dist
+/loader
+/www
+.stencil/
+
+# Gerados por `npm run generate`
+/theme
+/assets
