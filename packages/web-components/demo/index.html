@@ -1424,41 +1424,171 @@
 				const section = (title, text, source) => `
 					<section class="setup-step">
 						<h2 class="section-title">${title}</h2>
-						<p>${text}</p>
+						${text ? `<p>${text}</p>` : ''}
 						<div class="setup-code">${copyButton()}<pre><code>${highlight(source)}</code></pre></div>
 					</section>`;
 				const vanillaExample = [
-					'<link rel="stylesheet" href="/node_modules/@polygon/themes-css/css/index.css" />',
-					'<link rel="stylesheet" href="/node_modules/@polygon/themes-css/css/po-light.css" />',
-					'<script type="module" src="/node_modules/@polygon/web-components/dist/po-wc/po-wc.esm.js"></' + 'script>',
-					'',
-					'<po-wc-input label="Email" type="email" required></po-wc-input>'
+					'<!doctype html>',
+					'<html lang="en-US">',
+					'<head>',
+					'\t<meta charset="utf-8" />',
+					'\t<meta name="viewport" content="width=device-width, initial-scale=1" />',
+					'\t<link rel="stylesheet" href="/node_modules/@polygon/themes-css/css/index.css" />',
+					'\t<link rel="stylesheet" href="/node_modules/@polygon/themes-css/css/po-light.css" />',
+					'\t<script type="module" src="/node_modules/@polygon/web-components/dist/po-wc/po-wc.esm.js"></' + 'script>',
+					'</head>',
+					'<body>',
+					'\t<po-wc-input label="Email" type="email" required></po-wc-input>',
+					'\t<po-wc-button text="Submit"></po-wc-button>',
+					'</' + 'body>',
+					'</' + 'html>'
 				].join('\n');
+				const styles = [
+					"import '@polygon/themes-css/css/index.css';",
+					"import '@polygon/themes-css/css/po-light.css';"
+				].join('\n');
+				const frameworkSetup = {
+					vanillajs: {
+						styles,
+						initialize: [
+							"import { defineCustomElements } from '@polygon/web-components/loader';",
+							'',
+							'defineCustomElements();'
+						].join('\n'),
+						use: [
+							'<po-wc-input label="Email" type="email" required></po-wc-input>',
+							'<po-wc-button text="Submit"></po-wc-button>'
+						].join('\n')
+					},
+					react: {
+						styles,
+						initialize: [
+							"import { defineCustomElements } from '@polygon/web-components/loader';",
+							"import { createRoot } from 'react-dom/client';",
+							"import { App } from './App.jsx';",
+							'',
+							'defineCustomElements();',
+							"createRoot(document.getElementById('root')).render(<App />);"
+						].join('\n'),
+						use: [
+							'// App.jsx (React 19+)',
+							'export function App() {',
+							'\treturn (',
+							'\t\t<>',
+							'\t\t\t<po-wc-input label="Email" type="email" required />',
+							'\t\t\t<po-wc-button text="Submit" />',
+							'\t\t</>',
+							'\t);',
+							'}'
+						].join('\n')
+					},
+					angular: {
+						styles: [
+							'// angular.json',
+							'"styles": [',
+							'\t"node_modules/@polygon/themes-css/css/index.css",',
+							'\t"node_modules/@polygon/themes-css/css/po-light.css"',
+							']'
+						].join('\n'),
+						initialize: [
+							"import { bootstrapApplication } from '@angular/platform-browser';",
+							"import { defineCustomElements } from '@polygon/web-components/loader';",
+							"import { AppComponent } from './app/app.component';",
+							'',
+							'defineCustomElements();',
+							'bootstrapApplication(AppComponent);'
+						].join('\n'),
+						use: [
+							"import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';",
+							'',
+							'@Component({',
+							"\tselector: 'app-root',",
+							'\tstandalone: true,',
+							'\tschemas: [CUSTOM_ELEMENTS_SCHEMA],',
+							'\ttemplate: `',
+							'\t\t<po-wc-input label="Email" type="email" required></po-wc-input>',
+							'\t\t<po-wc-button text="Submit"></po-wc-button>',
+							'\t`',
+							'})',
+							'export class AppComponent {}'
+						].join('\n')
+					},
+					vue: {
+						styles,
+						initialize: [
+							"import { defineCustomElements } from '@polygon/web-components/loader';",
+							"import { createApp } from 'vue';",
+							"import App from './App.vue';",
+							'',
+							'defineCustomElements();',
+							"createApp(App).mount('#app');"
+						].join('\n'),
+						use: [
+							'<!-- App.vue -->',
+							'<template>',
+							'\t<po-wc-input label="Email" type="email" required />',
+							'\t<po-wc-button text="Submit" />',
+							'</template>'
+						].join('\n'),
+						extra: {
+							title: t('RES_Docs_Getting_Started_Vue_Config_Title'),
+							source: [
+								"import vue from '@vitejs/plugin-vue';",
+								"import { defineConfig } from 'vite';",
+								'',
+								'export default defineConfig({',
+								'\tplugins: [',
+								'\t\tvue({',
+								'\t\t\ttemplate: {',
+								'\t\t\t\tcompilerOptions: {',
+								"\t\t\t\t\tisCustomElement: (tag) => tag.startsWith('po-wc-')",
+								'\t\t\t\t}',
+								'\t\t\t}',
+								'\t\t})',
+								'\t]',
+								'});'
+							].join('\n')
+						}
+					}
+				}[framework];
+				const installStep = section(t('RES_Docs_Getting_Started_Install_Title'), t('RES_Docs_Getting_Started_Install_Text'), 'npm i @polygon/web-components @polygon/themes-css');
+				const stylesStep = section(t('RES_Docs_Getting_Started_Styles_Title'), t('RES_Docs_Getting_Started_Styles_Text'), frameworkSetup.styles);
+				const initializeStep = section(t('RES_Docs_Getting_Started_Initialize_Title'), t('RES_Docs_Getting_Started_Initialize_Text'), frameworkSetup.initialize);
+				const useTitle = frameworkSetup.extra ? t('RES_Docs_Getting_Started_Vue_Use_Title') : t('RES_Docs_Getting_Started_Use_Title');
+				const useStep = section(useTitle, t('RES_Docs_Getting_Started_Use_Text'), frameworkSetup.use);
+				const bundlerSteps = [installStep, stylesStep, initializeStep, useStep].join('');
+				const frameworkSteps = [
+					installStep,
+					stylesStep,
+					initializeStep,
+					frameworkSetup.extra ? section(frameworkSetup.extra.title, frameworkSetup.extra.text, frameworkSetup.extra.source) : '',
+					useStep
+				].join('');
+				const gettingStartedSteps =
+					framework === 'vanillajs'
+						? `<po-wc-tab-group value="no-bundler">
+								<po-wc-tab tab-id="no-bundler" label="${t('RES_Docs_Getting_Started_Vanilla_Title')}">
+									<section class="setup-step">
+										<p>${t('RES_Docs_Getting_Started_Vanilla_Description')}</p>
+										<p>${t('RES_Docs_Getting_Started_Vanilla_Text')}</p>
+										<div class="setup-code">${copyButton()}<pre><code>${highlight(vanillaExample)}</code></pre></div>
+									</section>
+								</po-wc-tab>
+								<po-wc-tab tab-id="bundler" label="${t('RES_Docs_Getting_Started_Bundler_Title')}">
+									<section class="setup-step">
+										<p>${t('RES_Docs_Getting_Started_Bundler_Text')}</p>
+									</section>
+									${bundlerSteps}
+								</po-wc-tab>
+							</po-wc-tab-group>`
+						: frameworkSteps;
 
 				content.innerHTML = `
 					<header class="page-header">
 						<h1>${t('RES_Docs_Getting_Started_Title')}</h1>
 						<p>${t('RES_Docs_Getting_Started_Intro')}</p>
 					</header>
-					${section(t('RES_Docs_Getting_Started_Install_Title'), t('RES_Docs_Getting_Started_Install_Text'), 'npm i @polygon/web-components @polygon/themes-css')}
-					${section(t('RES_Docs_Getting_Started_Styles_Title'), t('RES_Docs_Getting_Started_Styles_Text'), [
-						"import '@polygon/themes-css/css/index.css';",
-						"import '@polygon/themes-css/css/po-light.css';"
-					].join('\n'))}
-					${section(t('RES_Docs_Getting_Started_Initialize_Title'), t('RES_Docs_Getting_Started_Initialize_Text'), [
-						"import { defineCustomElements } from '@polygon/web-components/loader';",
-						'',
-						'defineCustomElements();'
-					].join('\n'))}
-					${section(t('RES_Docs_Getting_Started_Use_Title'), t('RES_Docs_Getting_Started_Use_Text'), [
-						'<po-wc-input label="Email" type="email" required></po-wc-input>',
-						'<po-wc-button type="submit" text="Submit"></po-wc-button>'
-					].join('\n'))}
-					${section(t('RES_Docs_Getting_Started_Vanilla_Title'), t('RES_Docs_Getting_Started_Vanilla_Text'), vanillaExample)}
-					<section class="setup-step">
-						<h2 class="section-title">${t('RES_Docs_Getting_Started_Frameworks_Title')}</h2>
-						<p>${t('RES_Docs_Getting_Started_Frameworks_Text')}</p>
-					</section>`;
+					${gettingStartedSteps}`;
 			}
 
 			/** Title and text can be overridden per framework (`ng`/`react`/`vue` → `title`, `text`). */
@@ -1705,8 +1835,9 @@
 				document.dispatchEvent(new CustomEvent('frameworkchange', { detail: { framework } }));
 			});
 			document.addEventListener('frameworkchange', () => {
+				if (currentRoute() === 'getting-started') return renderGettingStarted();
 				const component = components.find((c) => c.route === currentRoute());
-				if (!component) return renderHome();
+				if (!component) return;
 				content.querySelectorAll('.example').forEach((section) => {
 					const ex = component.examples[section.dataset.index];
 					$('.example-head', section).innerHTML = exampleHead(ex);
