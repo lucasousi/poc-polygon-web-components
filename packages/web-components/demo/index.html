@@ -2265,6 +2265,8 @@
 
 			const currentRoute = () => location.pathname.replace(/^\/+|\/+$/g, '');
 			const routeUrl = (path) => `${path ? `/${path}` : '/'}${location.search}`;
+			let renderedRoute;
+			let routeTransition;
 			function navigateTo(path) {
 				history.pushState(null, '', routeUrl(path));
 				route();
@@ -2286,6 +2288,23 @@
 				else if (component) renderComponent(component);
 				else renderHome();
 				contentScroll.scrollTop = 0;
+				routeTransition?.cancel();
+				routeTransition = undefined;
+				if (
+					renderedRoute !== undefined &&
+					path !== renderedRoute &&
+					!matchMedia('(prefers-reduced-motion: reduce)').matches &&
+					typeof content.animate === 'function'
+				) {
+					routeTransition = content.animate(
+						[
+							{ opacity: 0.82, transform: 'translateY(4px)' },
+							{ opacity: 1, transform: 'translateY(0)' }
+						],
+						{ duration: 180, easing: 'ease-out' }
+					);
+				}
+				renderedRoute = path;
 			}
 
 			if (location.hash) {
