@@ -292,6 +292,34 @@
 				display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start;
 				padding: 28px 24px;
 			}
+			.button-doc .page-header {
+				padding: 22px 26px; margin-bottom: 26px; border: 1px solid var(--grey-4);
+				border-radius: 18px; background: var(--grey-1);
+				box-shadow: 0 8px 26px rgb(3 23 54 / 0.05);
+			}
+			.button-doc .page-header .title-row { gap: 12px; margin-bottom: 7px; }
+			.button-doc .page-header h1 { font-size: 36px; letter-spacing: -0.035em; }
+			.button-doc .page-header .tag { padding: 5px 10px; border: 1px solid var(--theme-20); border-radius: 8px; background: var(--theme-10); color: var(--theme-100); font-size: 12px; }
+			.button-doc-examples { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+			.button-doc-examples > .example {
+				display: flex; flex-direction: column; min-width: 0; margin: 0; overflow: hidden; border-radius: 16px;
+				box-shadow: 0 6px 20px rgb(3 23 54 / 0.05);
+			}
+			.button-doc-examples .example-head { padding: 20px 22px 14px; }
+			.button-doc-examples .example-head h2 { font-size: 17px; }
+			.button-doc-examples .preview {
+				justify-content: flex-start; align-items: center; min-height: 88px; margin: 0;
+				padding: 18px 22px 22px; border: 0; border-radius: 0; background: transparent;
+			}
+			.button-doc-examples .preview.stack { align-items: stretch; }
+			.button-doc-examples .code { margin-top: auto; border-top: 1px solid var(--grey-4); }
+			.button-doc-examples .code-toggle { padding: 14px 22px; }
+			.button-doc .code--animated > pre { border-top-left-radius: 0; border-top-right-radius: 0; }
+			.button-doc .code--animated::details-content {
+				block-size: 0; overflow: clip; interpolate-size: allow-keywords;
+				transition: block-size 260ms ease, content-visibility 260ms allow-discrete;
+			}
+			.button-doc .code--animated[open]::details-content { block-size: auto; }
 			.playground { display: grid; grid-template-columns: 280px minmax(0, 1fr); border: 1px solid var(--grey-4); border-radius: 14px; background: var(--grey-1); }
 			.pg-controls { display: flex; flex-direction: column; gap: 14px; padding: 20px; border-right: 1px solid var(--grey-4); }
 			.pg-controls h3 { margin: 0; font: 600 14px Poppins, sans-serif; }
@@ -301,8 +329,16 @@
 			.pg-stage { display: flex; flex-direction: column; min-width: 0; }
 			.pg-preview { flex: 1; align-items: center; justify-content: center; min-height: 160px; }
 			.pg-code { border-radius: 0 0 14px 0; overflow: hidden; }
-			@media (max-width: 900px) { .playground { grid-template-columns: 1fr; } .pg-controls { border-right: 0; border-bottom: 1px solid var(--grey-4); } .pg-code { border-radius: 0 0 14px 14px; } }
+			.pg-code pre { border-bottom-left-radius: 0; }
+			@media (max-width: 900px) { .playground { grid-template-columns: 1fr; } .pg-controls { border-right: 0; border-bottom: 1px solid var(--grey-4); } .pg-code { border-radius: 0 0 14px 0; } }
 			.preview.stack { flex-direction: column; align-items: stretch; }
+			@media (max-width: 720px) {
+				.button-doc .page-header { padding: 18px; }
+				.button-doc .page-header h1 { font-size: 30px; }
+			}
+			@media (prefers-reduced-motion: reduce) {
+				.button-doc .code--animated::details-content { transition: none; }
+			}
 			.preview.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
 			.preview .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 			.log { margin: 0 24px 20px; padding: 10px 14px; border-radius: 8px; background: var(--grey-2); font: 12px ui-monospace, monospace; color: var(--grey-8); white-space: pre-wrap; }
@@ -1530,8 +1566,8 @@
 				return `<po-wc-button class="copy" type="button" icon="icon-content_copy" tooltip="${label}" variant="text" color="grey" size="small"></po-wc-button>`;
 			}
 
-			function codeBlock(source) {
-				return `<details class="code"><summary class="code-toggle"><i class="icon-expand_more"></i>${t('RES_Docs_Show_Code')}</summary>
+			function codeBlock(source, animateOpen = false) {
+				return `<details class="code${animateOpen ? ' code--animated' : ''}"><summary class="code-toggle"><i class="icon-expand_more"></i>${t('RES_Docs_Show_Code')}</summary>
 					${copyButton()}<pre><code>${highlight(source)}</code></pre></details>`;
 			}
 
@@ -2066,6 +2102,7 @@
 			// #endregion
 
 			function renderComponent(c) {
+				const isButtonPage = c.route === 'button';
 				const examples = c.examples
 					.map(
 						(ex, i) => `
@@ -2073,22 +2110,25 @@
 								<div class="example-head">${exampleHead(ex)}</div>
 								<div class="preview ${ex.layout ?? ''}">${dedent(ex.html)}</div>
 								<div class="log"></div>
-								${codeBlock(snippet(ex))}
+								${codeBlock(snippet(ex), isButtonPage)}
 							</section>`
 					)
 					.join('');
-				content.innerHTML = `
-					<header class="page-header">
+				const pageHeader = `<header class="page-header">
 						<div class="title-row">
 							<h1>${c.name}</h1>
 							<code class="tag">&lt;${c.tag.replace(/[<>]/g, '')}&gt;</code>
 						</div>
 						<p>${c.summary}</p>
-					</header>
+					</header>`;
+				const examplesContent = isButtonPage ? `<div class="button-doc-examples">${examples}</div>` : examples;
+				content.innerHTML = `
+					${isButtonPage ? '<div class="button-doc">' : ''}
+					${pageHeader}
 					${
 						c.api
 							? `<po-wc-tab-group value="summary">
-						<po-wc-tab tab-id="summary" label="${t('RES_Docs_Tab_Summary')}">${examples}</po-wc-tab>
+							<po-wc-tab tab-id="summary" label="${t('RES_Docs_Tab_Summary')}">${examplesContent}</po-wc-tab>
 						<po-wc-tab tab-id="api" label="${t('RES_Docs_Tab_API')}">
 							${renderApi(c)}
 						</po-wc-tab>
@@ -2096,8 +2136,9 @@
 							${playgrounds[c.route] ? '<div class="playground"></div>' : `<p>${t('RES_Docs_Playground_Soon')}</p>`}
 						</po-wc-tab>
 					</po-wc-tab-group>`
-							: examples
-					}`;
+							: examplesContent
+					}
+					${isButtonPage ? '</div>' : ''}`;
 
 				if (playgrounds[c.route] && c.api) renderPlayground(c.route);
 
