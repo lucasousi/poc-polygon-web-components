@@ -11,9 +11,12 @@
     "prebuild": "npm run clean",
     "build": "npm run build:core && npm run build:wrappers",
     "build:core": "npm run build -w @polygon/web-components",
-    "build:wrappers": "npm run build -w @polygon/web-components-react -w @polygon/web-components-vue"
+    "build:wrappers": "npm run build -w @polygon/web-components-react -w @polygon/web-components-vue",
+    "format": "biome format --write .",
+    "format:check": "biome format ."
   },
   "devDependencies": {
+    "@biomejs/biome": "2.6.10",
     "rimraf": "^6.1.4"
   }
 }

@@ -1,0 +1,62 @@
+{
+  "$schema": "https://biomejs.dev/schemas/2.6.10/schema.json",
+  "vcs": {
+    "enabled": true,
+    "clientKind": "git",
+    "useIgnoreFile": true
+  },
+  "files": {
+    "ignoreUnknown": true,
+    "includes": [
+      "**",
+      "!!**/dist",
+      "!!**/dist/**",
+      "!!**/build",
+      "!!**/build/**",
+      "!!**/www",
+      "!!**/www/**",
+      "!!**/loader",
+      "!!**/loader/**",
+      "!!**/.stencil",
+      "!!**/.stencil/**",
+      "!!package-lock.json",
+      "!!packages/web-components/src/components.d.ts",
+      "!!packages/angular/src/proxies.ts",
+      "!!packages/angular/src/value-accessor.ts",
+      "!!packages/angular/src/angular-component-lib",
+      "!!packages/angular/src/angular-component-lib/**",
+      "!!packages/react/src/components.ts",
+      "!!packages/vue/src/components.ts",
+      "!!packages/themes-css/index.css",
+      "!!packages/themes-css/assets",
+      "!!packages/themes-css/assets/**",
+      "!!packages/web-components/theme",
+      "!!packages/web-components/theme/**",
+      "!!packages/web-components/assets",
+      "!!packages/web-components/assets/**"
+    ]
+  },
+  "formatter": {
+    "enabled": true,
+    "indentStyle": "tab",
+    "lineWidth": 120
+  },
+  "javascript": {
+    "formatter": {
+      "quoteStyle": "single",
+      "jsxQuoteStyle": "double"
+    }
+  },
+  "json": {
+    "formatter": {
+      "indentStyle": "space",
+      "indentWidth": 2
+    }
+  },
+  "linter": {
+    "enabled": false
+  },
+  "assist": {
+    "enabled": false
+  }
+}
