@@ -338,7 +338,7 @@
 				transition: block-size 260ms ease, content-visibility 260ms allow-discrete;
 			}
 			.component-doc .code--animated[open]::details-content { block-size: auto; }
-			.playground { display: grid; grid-template-columns: 280px minmax(0, 1fr); border: 1px solid var(--grey-4); border-radius: 14px; background: var(--grey-1); }
+			.playground { display: grid; grid-template-columns: 280px minmax(0, 1fr); border: 0; border-radius: var(--card-radius); background: var(--grey-1); box-shadow: var(--card-shadow); }
 			.pg-controls { display: flex; flex-direction: column; gap: 14px; padding: 20px; border-right: 1px solid var(--grey-4); }
 			.pg-controls h3 { margin: 0; font: 600 14px Poppins, sans-serif; }
 			.pg-field { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
@@ -346,9 +346,9 @@
 			.pg-label code { font-size: 12px; color: var(--grey-8); }
 			.pg-stage { display: flex; flex-direction: column; min-width: 0; }
 			.pg-preview { flex: 1; align-items: center; justify-content: center; min-height: 160px; }
-			.pg-code { border-radius: 0 0 14px 0; overflow: hidden; }
-			.pg-code pre { border-radius: 0 0 14px 0; }
-			@media (max-width: 900px) { .playground { grid-template-columns: 1fr; } .pg-controls { border-right: 0; border-bottom: 1px solid var(--grey-4); } .pg-code { border-radius: 0 0 14px 0; } }
+			.pg-code { grid-column: 1 / -1; border-radius: 0 0 14px 14px; overflow: hidden; border-top: 1px solid var(--grey-4); }
+			.pg-code pre { border-radius: 0 0 14px 14px; }
+			@media (max-width: 900px) { .playground { grid-template-columns: 1fr; } .pg-controls { border-right: 0; border-bottom: 1px solid var(--grey-4); } .pg-code { border-radius: 0 0 14px 14px; } }
 			.preview.stack { flex-direction: column; align-items: stretch; }
 			@media (max-width: 720px) {
 				.component-doc .page-header { padding: 18px; }
@@ -2418,6 +2418,7 @@
 				'single-select-box': {
 					tag: 'po-wc-single-select-box',
 					id: 'playground-single-select-box',
+					formatAttributes: true,
 					items: {
 						name: 'countries',
 						value: () => [
@@ -2461,6 +2462,17 @@
 				};
 			}
 
+			function formatPlaygroundTagAttributes(source, tag) {
+				const pattern = new RegExp(`(^[\\t ]*)<${tag}\\b([^>]*?)(\\/?>)`, 'gm');
+				return source.replace(pattern, (_, indent, rawAttributes, closing) => {
+					const attributes =
+						rawAttributes
+							.trim()
+							.match(/(?:\[[\w:-]+\]|[\w:-]+)(?:=(?:"[^"]*"|'[^']*'|\{[^{}]*\}|[^\s"'=<>`]+))?/g) ?? [];
+					return `${indent}<${tag}\n${indent}\t${attributes.join(`\n${indent}\t`)}\n${indent}${closing}`;
+				});
+			}
+
 			function renderPlayground(route) {
 				const pg = playgrounds[route];
 				const state = (playgroundState[route] ??= {});
@@ -2484,15 +2496,20 @@
 					<div class="pg-controls"><h3>${t('RES_Docs_Playground_Properties')}</h3>${pg.controls.map(field).join('')}</div>
 					<div class="pg-stage">
 						<div class="preview pg-preview"></div>
-						<div class="code pg-code">${copyButton()}<pre><code></code></pre></div>
-					</div>`;
+					</div>
+					<div class="code pg-code">${copyButton()}<pre><code></code></pre></div>`;
 
 				const update = () => {
 					const html = playgroundHtml(pg, state);
 					const preview = $('.pg-preview', host);
 					preview.innerHTML = html;
 					if (pg.items) preview.querySelector(pg.tag).items = pg.items.value();
-					$('.pg-code code', host).innerHTML = highlight(snippet(playgroundExample(pg, html)));
+					let source = snippet(playgroundExample(pg, html));
+					if (pg.formatAttributes) {
+						const tag = framework === 'react' ? pascalCase(pg.tag) : pg.tag;
+						source = formatPlaygroundTagAttributes(source, tag);
+					}
+					$('.pg-code code', host).innerHTML = highlight(source);
 				};
 
 				for (const ctl of pg.controls) {
