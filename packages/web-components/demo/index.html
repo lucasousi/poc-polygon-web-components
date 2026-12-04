@@ -181,7 +181,7 @@
 			.styleguide-preview-bar { display: flex; align-items: center; gap: 5px; padding: 2px 4px 12px; color: rgb(255 255 255 / 0.7); font: 11px ui-monospace, monospace; }
 			.styleguide-preview-bar i { width: 7px; height: 7px; border-radius: 50%; background: rgb(255 255 255 / 0.5); }
 			.styleguide-preview-bar span { margin-left: auto; }
-			.styleguide-preview-card { padding: 20px; border-radius: 14px; background: var(--grey-1); color: var(--grey-9); box-shadow: 0 8px 26px rgb(0 0 0 / 0.12); }
+			.styleguide-preview-card { padding: 20px; border-radius: 14px; background: var(--grey-1); color: var(--grey-9); box-shadow: 0 8px 26px rgb(0 0 0 / 0.12); transform: rotate(1.5deg); }
 			.styleguide-preview-label { display: flex; align-items: center; gap: 7px; color: var(--grey-6); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
 			.styleguide-preview-label::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--success-100); }
 			.styleguide-preview-card h2 { margin: 18px 0 6px; font: 600 21px Poppins, sans-serif; }
@@ -189,6 +189,20 @@
 			.styleguide-preview-card po-wc-button { display: inline-block; }
 			.styleguide-preview-ramp { display: flex; gap: 5px; margin-top: 18px; }
 			.styleguide-preview-ramp span { flex: 1; height: 7px; border-radius: 99px; background: var(--ramp-color); }
+			.styleguide-preview-card,
+			.styleguide-preview-label,
+			.styleguide-preview-label::before,
+			.styleguide-preview-card p,
+			.styleguide-preview-ramp span {
+				transition: background-color 500ms ease, color 500ms ease, border-color 500ms ease;
+			}
+			@media (prefers-reduced-motion: reduce) {
+				.styleguide-preview-card,
+				.styleguide-preview-label,
+				.styleguide-preview-label::before,
+				.styleguide-preview-card p,
+				.styleguide-preview-ramp span { transition: none; }
+			}
 			.styleguide-section { margin: 0 0 44px; }
 			.styleguide-section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 18px; }
 			.styleguide-section-heading h2 { margin: 4px 0 6px; font: 600 24px Poppins, sans-serif; letter-spacing: -0.02em; }
@@ -377,7 +391,7 @@
 					<a class="nav-link" href="/styleguide" data-route="styleguide"><i class="icon-brush"></i><span data-i18n="RES_Docs_Styleguide_Nav"></span></a>
 					<a class="nav-link" href="/getting-started" data-route="getting-started"><i class="icon-play_circle"></i><span data-i18n="RES_Docs_Nav_Getting_Started"></span></a>
 					<div class="nav-submenu">
-						<a class="nav-link" href="/getting-started" data-route="getting-started" data-section="theme-switching"><i class="icon-brush"></i><span data-i18n="RES_Docs_Theme_Switching_Nav"></span></a>
+						<a class="nav-link" href="/getting-started" data-route="getting-started" data-section="theme-switching"><i class="icon-sync"></i><span data-i18n="RES_Docs_Theme_Switching_Nav"></span></a>
 					</div>
 				</nav>
 				<nav class="nav-group" id="nav-components">
