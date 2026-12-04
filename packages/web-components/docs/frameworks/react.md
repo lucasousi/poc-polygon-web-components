@@ -48,7 +48,7 @@ import { RefObject, useEffect, useRef } from 'react';
 export function usePoEvent<E extends Event = CustomEvent>(
 	ref: RefObject<HTMLElement | null>,
 	eventName: string,
-	handler: (event: E) => void
+	handler: (event: E) => void,
 ): void {
 	const handlerRef = useRef(handler);
 	handlerRef.current = handler;
@@ -73,7 +73,7 @@ import { usePoEvent } from './usePoEvent';
 
 const plans: RadioGroupItem[] = [
 	{ value: 'free', description: 'Free' },
-	{ value: 'pro', description: 'Pro' }
+	{ value: 'pro', description: 'Pro' },
 ];
 
 export function SignupForm() {
@@ -146,12 +146,12 @@ declare module 'react' {
 
 ## Pitfalls
 
-| Symptom | Cause | Fix |
-|---|---|---|
-| `items` doesn't show up / becomes `"[object Object]"` | The tag wasn't registered yet at render time (React 19 falls back to an attribute), or React 18 | Call `defineCustomElements()` before `createRoot().render()`; on React 18, use a `ref` |
-| The `poChange` handler is never called | Declarative listener (`onPoChange`) | Use `usePoEvent` (`ref` + `addEventListener`) |
-| `onChange` fires with `event.target` being an `<input>` | The inner input's **native** `change` bubbles (`scoped` encapsulation) | Use `poChange`, which carries `event.detail.value` |
-| No listeners after SSR hydration | Custom elements are client-only in this POC | Render the `po-wc-*` elements on the client only |
+| Symptom                                                 | Cause                                                                                           | Fix                                                                                    |
+| ------------------------------------------------------- | ----------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------- |
+| `items` doesn't show up / becomes `"[object Object]"`   | The tag wasn't registered yet at render time (React 19 falls back to an attribute), or React 18 | Call `defineCustomElements()` before `createRoot().render()`; on React 18, use a `ref` |
+| The `poChange` handler is never called                  | Declarative listener (`onPoChange`)                                                             | Use `usePoEvent` (`ref` + `addEventListener`)                                          |
+| `onChange` fires with `event.target` being an `<input>` | The inner input's **native** `change` bubbles (`scoped` encapsulation)                          | Use `poChange`, which carries `event.detail.value`                                     |
+| No listeners after SSR hydration                        | Custom elements are client-only in this POC                                                     | Render the `po-wc-*` elements on the client only                                       |
 
 ## Next steps
 

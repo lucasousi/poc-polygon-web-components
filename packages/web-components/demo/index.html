@@ -1983,7 +1983,7 @@
 					: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 				styleguidePreviewTimer = window.setInterval(() => {
 					preview.dataset.theme = preview.dataset.theme === 'dark' ? 'light' : 'dark';
-				}, 5000);
+				}, 3000);
 				updateStyleguideTokens();
 				const icons = getStyleguideIcons();
 				const iconGrid = $('#styleguide-icon-grid');

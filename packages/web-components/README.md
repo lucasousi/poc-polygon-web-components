@@ -6,15 +6,15 @@
 
 ## Components
 
-| Tag | Counterpart of | Form-associated | Events |
-|---|---|---|---|
-| `po-wc-button` | `po-button` (no sub-actions, badge or count) | Not needed: the inner `<button>` already submits/resets the form | `click` (native) |
-| `po-wc-input` | Base `po-input` + `po-form-label` (no masks, no detail label) | Yes | `poInput`, `poChange`, `poBlur`, `poFocus` |
-| `po-wc-radio-group` | `po-radio-button-group` | Yes | `poChange`, `poBlur` |
-| `po-wc-switch` | `po-switch` | Yes | `poChange` |
-| `po-wc-segmented-control` | New (button-style radio group; `fill` for 100% width, per-item `tooltip`) | Yes | `poChange` |
-| `po-wc-tab-group` / `po-wc-tab` | `po-tabs` / `po-tab` | No | `poChange` |
-| `po-wc-single-select-box` | Simplified select (single selection, `items`, sizes) | Yes | `poChange`, `poBlur` |
+| Tag                             | Counterpart of                                                            | Form-associated                                                  | Events                                     |
+| ------------------------------- | ------------------------------------------------------------------------- | ---------------------------------------------------------------- | ------------------------------------------ |
+| `po-wc-button`                  | `po-button` (no sub-actions, badge or count)                              | Not needed: the inner `<button>` already submits/resets the form | `click` (native)                           |
+| `po-wc-input`                   | Base `po-input` + `po-form-label` (no masks, no detail label)             | Yes                                                              | `poInput`, `poChange`, `poBlur`, `poFocus` |
+| `po-wc-radio-group`             | `po-radio-button-group`                                                   | Yes                                                              | `poChange`, `poBlur`                       |
+| `po-wc-switch`                  | `po-switch`                                                               | Yes                                                              | `poChange`                                 |
+| `po-wc-segmented-control`       | New (button-style radio group; `fill` for 100% width, per-item `tooltip`) | Yes                                                              | `poChange`                                 |
+| `po-wc-tab-group` / `po-wc-tab` | `po-tabs` / `po-tab`                                                      | No                                                               | `poChange`                                 |
+| `po-wc-single-select-box`       | Simplified select (single selection, `items`, sizes)                      | Yes                                                              | `poChange`, `poBlur`                       |
 
 ## Usage (plain HTML / CDN)
 
@@ -60,11 +60,11 @@ onLocaleChange(() => console.log(getLocale()));
 
 ## Development and build (from the repository root)
 
-| Script | What it does |
-|---|---|
-| `npm start` | Starts the Stencil dev server with the demo in watch mode |
-| `npm run build -w @polygon/web-components` | Builds the Web Components package |
-| `npm pack -w @polygon/web-components` | Creates a package archive |
+| Script                                     | What it does                                              |
+| ------------------------------------------ | --------------------------------------------------------- |
+| `npm start`                                | Starts the Stencil dev server with the demo in watch mode |
+| `npm run build -w @polygon/web-components` | Builds the Web Components package                         |
+| `npm pack -w @polygon/web-components`      | Creates a package archive                                 |
 
 `@polygon/themes-css` compiles the published SCSS and copies icon assets from `@polygon/themes`. The Web Components build generates that package first and only copies its CSS/assets into the local Stencil demo.
 

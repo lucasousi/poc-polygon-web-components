@@ -1,21 +1,21 @@
 {
-	"name": "@polygon/web-components-angular",
-	"version": "0.1.0",
-	"description": "Angular standalone wrappers for @polygon/web-components. Published as source (.ts) and compiled by the consuming app.",
-	"exports": {
-		".": "./src/index.ts",
-		"./package.json": "./package.json"
-	},
-	"files": [
-		"src/"
-	],
-	"sideEffects": false,
-	"dependencies": {
-		"@polygon/web-components": "^0.1.0"
-	},
-	"peerDependencies": {
-		"@angular/core": ">=17",
-		"@angular/forms": ">=17",
-		"rxjs": ">=7"
-	}
+  "name": "@polygon/web-components-angular",
+  "version": "0.1.0",
+  "description": "Angular standalone wrappers for @polygon/web-components. Published as source (.ts) and compiled by the consuming app.",
+  "exports": {
+    ".": "./src/index.ts",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "src/"
+  ],
+  "sideEffects": false,
+  "dependencies": {
+    "@polygon/web-components": "^0.1.0"
+  },
+  "peerDependencies": {
+    "@angular/core": ">=17",
+    "@angular/forms": ">=17",
+    "rxjs": ">=7"
+  }
 }

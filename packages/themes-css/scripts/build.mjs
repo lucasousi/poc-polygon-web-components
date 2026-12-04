@@ -26,7 +26,7 @@ const darkTokens = themeTokens('po-dark.scss');
 const themes = [
 	`:root,[data-theme='light']{color-scheme:light;${lightTokens}}`,
 	`[data-theme='dark']{color-scheme:dark;${darkTokens}}`,
-	`@media (prefers-color-scheme: dark){:root:not([data-theme]){color-scheme:dark;${darkTokens}}}`
+	`@media (prefers-color-scheme: dark){:root:not([data-theme]){color-scheme:dark;${darkTokens}}}`,
 ].join('\n');
 
 const globalStyles = compile('index.scss').replaceAll('../assets/', './assets/');

@@ -24,7 +24,7 @@ const loaders: Record<SupportedLocale, () => Promise<{ default: Dictionary }>> =
 	'fr-fr': () => import('./locales/fr-fr.json'),
 	'it-it': () => import('./locales/it-it.json'),
 	'pt-pt': () => import('./locales/pt-pt.json'),
-	'ro-ro': () => import('./locales/ro-ro.json')
+	'ro-ro': () => import('./locales/ro-ro.json'),
 };
 
 const loaded = new Map<SupportedLocale, Dictionary>([[DEFAULT_LOCALE, enUs]]);
@@ -34,7 +34,7 @@ const loading = new Set<SupportedLocale>();
 const { state, onChange } = createStore<{ locale: SupportedLocale; dictionary: Dictionary; fallback: Dictionary }>({
 	locale: DEFAULT_LOCALE,
 	dictionary: enUs,
-	fallback: enUs
+	fallback: enUs,
 });
 
 function rebuild(): void {
@@ -79,7 +79,8 @@ export function normalizeLocale(lang: string | null | undefined): SupportedLocal
 }
 
 function syncLocale(): void {
-	const lang = document.documentElement.getAttribute('lang') || (typeof navigator !== 'undefined' ? navigator.language : '');
+	const lang =
+		document.documentElement.getAttribute('lang') || (typeof navigator !== 'undefined' ? navigator.language : '');
 	const locale = normalizeLocale(lang);
 
 	state.locale = locale;

@@ -1,5 +1,5 @@
-@use '@polygon/themes/po-theme';
-@use '../../styles/host-reset';
+@use "@polygon/themes/po-theme";
+@use "../../styles/host-reset";
 
 @include host-reset.host-reset;
 
@@ -44,7 +44,7 @@
 		cursor: not-allowed;
 	}
 
-	&[aria-selected='true'] {
+	&[aria-selected="true"] {
 		color: po-theme.$theme-100;
 		border-bottom-color: po-theme.$theme-100;
 	}

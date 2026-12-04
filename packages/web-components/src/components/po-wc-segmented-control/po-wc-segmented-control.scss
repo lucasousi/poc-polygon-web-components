@@ -1,10 +1,10 @@
-@use '@polygon/themes/po-theme';
-@use '../../styles/host-reset';
+@use "@polygon/themes/po-theme";
+@use "../../styles/host-reset";
 
 @include host-reset.host-reset;
 
-$native: '.po-wc-segmented-control__native';
-$segment: '.po-wc-segmented-control__segment';
+$native: ".po-wc-segmented-control__native";
+$segment: ".po-wc-segmented-control__segment";
 
 :host {
 	display: inline-block;
@@ -91,7 +91,7 @@ $segment: '.po-wc-segmented-control__segment';
 	}
 }
 
-#{$native}:focus-visible+#{$segment} {
+#{$native}:focus-visible + #{$segment} {
 	outline: po-theme.$size-2 solid po-theme.$theme-highlight;
 	outline-offset: po-theme.$size-1;
 }

@@ -12,12 +12,15 @@ export type { PoWcInputChangeDetail, InputType } from './components/po-wc-input/
 export type {
 	PoWcRadioGroupChangeDetail,
 	RadioGroupItem,
-	RadioGroupLayout
+	RadioGroupLayout,
 } from './components/po-wc-radio-group/po-wc-radio-group';
 export type {
 	PoWcSegmentedControlChangeDetail,
-	SegmentedControlItem
+	SegmentedControlItem,
 } from './components/po-wc-segmented-control/po-wc-segmented-control';
 export type { PoWcSwitchChangeDetail, SwitchLabelPosition } from './components/po-wc-switch/po-wc-switch';
 export type { PoWcTabGroupChangeDetail } from './components/po-wc-tab-group/po-wc-tab-group';
-export type { PoWcSingleSelectBoxChangeDetail, SingleSelectBoxItem } from './components/po-wc-single-select-box/po-wc-single-select-box';
+export type {
+	PoWcSingleSelectBoxChangeDetail,
+	SingleSelectBoxItem,
+} from './components/po-wc-single-select-box/po-wc-single-select-box';

@@ -20,11 +20,11 @@ export default defineConfig({
 		vue({
 			template: {
 				compilerOptions: {
-					isCustomElement: (tag) => tag.startsWith('po-wc-')
-				}
-			}
-		})
-	]
+					isCustomElement: (tag) => tag.startsWith('po-wc-'),
+				},
+			},
+		}),
+	],
 });
 ```
 
@@ -67,7 +67,7 @@ import { onBeforeUnmount, onMounted, Ref } from 'vue';
 export function usePoEvent<E extends Event = CustomEvent>(
 	el: Ref<HTMLElement | null | undefined>,
 	eventName: string,
-	handler: (event: E) => void
+	handler: (event: E) => void,
 ): void {
 	const listener = (event: Event) => handler(event as E);
 
@@ -152,12 +152,12 @@ declare module 'vue' {
 
 ## Pitfalls
 
-| Symptom | Cause | Fix |
-|---|---|---|
-| `Failed to resolve component: po-wc-input` warning | `isCustomElement` not configured | See [Setup](#1-compiler-treat-po-wc--as-custom-elements) |
-| `@poChange` never fires | Vue listens to `po-change` | `usePoEvent` (`ref` + `addEventListener`) |
-| `@change` fires with `event.target` being an `<input>` | The inner input's **native** `change` bubbles (`scoped` encapsulation) | Use `poChange`, which carries `event.detail.value` |
-| `items` becomes `"[object Object]"` | Tag not registered before mounting | Call `defineCustomElements()` before `createApp().mount()`, or use `:items.prop` |
+| Symptom                                                | Cause                                                                  | Fix                                                                              |
+| ------------------------------------------------------ | ---------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `Failed to resolve component: po-wc-input` warning     | `isCustomElement` not configured                                       | See [Setup](#1-compiler-treat-po-wc--as-custom-elements)                         |
+| `@poChange` never fires                                | Vue listens to `po-change`                                             | `usePoEvent` (`ref` + `addEventListener`)                                        |
+| `@change` fires with `event.target` being an `<input>` | The inner input's **native** `change` bubbles (`scoped` encapsulation) | Use `poChange`, which carries `event.detail.value`                               |
+| `items` becomes `"[object Object]"`                    | Tag not registered before mounting                                     | Call `defineCustomElements()` before `createApp().mount()`, or use `:items.prop` |
 
 ## Next steps
 

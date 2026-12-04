@@ -9,7 +9,7 @@ import {
 	Method,
 	Prop,
 	State,
-	h
+	h,
 } from '@stencil/core';
 import { t } from '../../i18n/i18n';
 import { createId, Size, toValidityFlags } from '../../utils/types';
@@ -34,7 +34,7 @@ const B = 'po-wc-input';
 	tag: 'po-wc-input',
 	styleUrl: 'po-wc-input.scss',
 	scoped: true,
-	formAssociated: true
+	formAssociated: true,
 })
 export class PoWcInput {
 	@Element() el!: HTMLElement;
@@ -105,7 +105,7 @@ export class PoWcInput {
 	private readonly errorId = `${this.inputId}-error`;
 
 	// #region Lifecycle
-componentWillLoad() {
+	componentWillLoad() {
 		this.defaultValue = this.value ?? '';
 	}
 
@@ -273,8 +273,9 @@ componentWillLoad() {
 						[`${B}--${this.size}`]: true,
 						[`${B}--disabled`]: disabled,
 						[`${B}--readonly`]: this.readonly,
-						[`${B}--invalid`]: invalid
-					}}>
+						[`${B}--invalid`]: invalid,
+					}}
+				>
 					{this.icon && (
 						<span class={`${B}__icon`}>
 							<i class={this.icon} aria-hidden="true" />

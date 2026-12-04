@@ -6,20 +6,20 @@
 
 ## Components
 
-| Tag | Description | Docs |
-|---|---|---|
-| `<po-wc-button>` | Button with variants, colors, sizes, icon and loading state | [po-wc-button](components/po-wc-button.md) |
-| `<po-wc-input>` | Text field with label, icon, tag, clear button and native validation | [po-wc-input](components/po-wc-input.md) |
-| `<po-wc-radio-group>` | Group of mutually exclusive options, horizontal or vertical | [po-wc-radio-group](components/po-wc-radio-group.md) |
+| Tag                   | Description                                                          | Docs                                                 |
+| --------------------- | -------------------------------------------------------------------- | ---------------------------------------------------- |
+| `<po-wc-button>`      | Button with variants, colors, sizes, icon and loading state          | [po-wc-button](components/po-wc-button.md)           |
+| `<po-wc-input>`       | Text field with label, icon, tag, clear button and native validation | [po-wc-input](components/po-wc-input.md)             |
+| `<po-wc-radio-group>` | Group of mutually exclusive options, horizontal or vertical          | [po-wc-radio-group](components/po-wc-radio-group.md) |
 
 ## Framework guides
 
-| Framework | Guide | Summary |
-|---|---|---|
-| HTML / Vanilla JS | [frameworks/html-vanilla.md](frameworks/html-vanilla.md) | Works with no configuration |
-| React | [frameworks/react.md](frameworks/react.md) | React 19+: direct properties; events through a `ref` |
-| Angular | [frameworks/angular.md](frameworks/angular.md) | `CUSTOM_ELEMENTS_SCHEMA`; Reactive Forms through a small value accessor |
-| Vue 3 | [frameworks/vue.md](frameworks/vue.md) | `isCustomElement`; events through a `ref` |
+| Framework         | Guide                                                    | Summary                                                                 |
+| ----------------- | -------------------------------------------------------- | ----------------------------------------------------------------------- |
+| HTML / Vanilla JS | [frameworks/html-vanilla.md](frameworks/html-vanilla.md) | Works with no configuration                                             |
+| React             | [frameworks/react.md](frameworks/react.md)               | React 19+: direct properties; events through a `ref`                    |
+| Angular           | [frameworks/angular.md](frameworks/angular.md)           | `CUSTOM_ELEMENTS_SCHEMA`; Reactive Forms through a small value accessor |
+| Vue 3             | [frameworks/vue.md](frameworks/vue.md)                   | `isCustomElement`; events through a `ref`                               |
 
 ## Installation
 
@@ -42,9 +42,9 @@ npm install ./path/to/polygon-web-components-0.1.0.tgz
 
 The components rely on global CSS for the theme tokens and shared fonts/icons. Import `index.css` once; it includes both themes and follows `prefers-color-scheme` unless `data-theme` explicitly selects one.
 
-| File | Contents | When to include it |
-|---|---|---|
-| `@polygon/themes-css/index.css` | Shared global styles, fonts/icons and light/dark theme tokens | Include once |
+| File                            | Contents                                                      | When to include it |
+| ------------------------------- | ------------------------------------------------------------- | ------------------ |
+| `@polygon/themes-css/index.css` | Shared global styles, fonts/icons and light/dark theme tokens | Include once       |
 
 ```html
 <link rel="stylesheet" href="node_modules/@polygon/themes-css/index.css" />
@@ -64,11 +64,11 @@ document.documentElement.removeAttribute('data-theme');
 
 Pick **one** of these options:
 
-| Option | How | When to use it |
-|---|---|---|
+| Option                        | How                                                                                              | When to use it                                                                                             |
+| ----------------------------- | ------------------------------------------------------------------------------------------------ | ---------------------------------------------------------------------------------------------------------- |
 | **Lazy loader** (recommended) | `import { defineCustomElements } from '@polygon/web-components/loader'; defineCustomElements();` | Apps with a bundler. Registers every tag; each one downloads its own code only when it shows up in the DOM |
-| **Script tag / CDN** | `<script type="module" src=".../dist/po-wc/po-wc.esm.js"></script>` | Plain HTML, no bundler |
-| **Per component** | `import '@polygon/web-components/components/po-wc-input.js';` | Tree-shaking bundlers, when only a few components are used. The import registers the tag |
+| **Script tag / CDN**          | `<script type="module" src=".../dist/po-wc/po-wc.esm.js"></script>`                              | Plain HTML, no bundler                                                                                     |
+| **Per component**             | `import '@polygon/web-components/components/po-wc-input.js';`                                    | Tree-shaking bundlers, when only a few components are used. The import registers the tag                   |
 
 ### 3. Use the tags
 
@@ -78,16 +78,16 @@ Pick **one** of these options:
 
 ## Conventions
 
-| Topic | Rule |
-|---|---|
-| **Attributes vs. properties** | Simple values (string, number, boolean) can be set as an **attribute** (`icon-side="right"`) or a **property** (`el.iconSide = 'right'`). Attributes are `kebab-case`; properties are `camelCase` |
-| **Complex data** | Arrays/objects (e.g. the radio group's `items`) are **property-only**: `el.items = [...]` |
-| **Booleans** | The attribute's presence means `true` (`<po-wc-input disabled>`). ⚠️ Stencil quirk: `disabled="false"` results in `false`, unlike native HTML |
-| **Events** | `CustomEvent`s prefixed with `po` (`poChange`, `poInput`, `poBlur`, `poFocus`), with `bubbles: true` and `composed: true`, and data in `event.detail`. Exception: `po-wc-button` uses the native `click` |
-| **Native inner events** | The inner native elements (`input`, `button`) live in the light DOM (`scoped` encapsulation), so native events such as `input`, `change` and `click` **also** bubble. The official contract is the `po*` events |
-| **Methods** | They are **asynchronous** (they return a `Promise`): `await el.setFocus()`, `await el.checkValidity()` |
-| **Texts** | `label`, `text`, `placeholder` and `description` are passed **already translated** by the host. A component only translates its own internal texts (validation messages, aria-labels) |
-| **Styling** | Customize through the theme's custom properties. The internal classes (`.po-wc-input__field`...) are **not public API** and may change in any version |
+| Topic                         | Rule                                                                                                                                                                                                            |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Attributes vs. properties** | Simple values (string, number, boolean) can be set as an **attribute** (`icon-side="right"`) or a **property** (`el.iconSide = 'right'`). Attributes are `kebab-case`; properties are `camelCase`               |
+| **Complex data**              | Arrays/objects (e.g. the radio group's `items`) are **property-only**: `el.items = [...]`                                                                                                                       |
+| **Booleans**                  | The attribute's presence means `true` (`<po-wc-input disabled>`). ⚠️ Stencil quirk: `disabled="false"` results in `false`, unlike native HTML                                                                   |
+| **Events**                    | `CustomEvent`s prefixed with `po` (`poChange`, `poInput`, `poBlur`, `poFocus`), with `bubbles: true` and `composed: true`, and data in `event.detail`. Exception: `po-wc-button` uses the native `click`        |
+| **Native inner events**       | The inner native elements (`input`, `button`) live in the light DOM (`scoped` encapsulation), so native events such as `input`, `change` and `click` **also** bubble. The official contract is the `po*` events |
+| **Methods**                   | They are **asynchronous** (they return a `Promise`): `await el.setFocus()`, `await el.checkValidity()`                                                                                                          |
+| **Texts**                     | `label`, `text`, `placeholder` and `description` are passed **already translated** by the host. A component only translates its own internal texts (validation messages, aria-labels)                           |
+| **Styling**                   | Customize through the theme's custom properties. The internal classes (`.po-wc-input__field`...) are **not public API** and may change in any version                                                           |
 
 ## Language (i18n)
 
@@ -107,17 +107,17 @@ To override or add translations:
 import { registerTranslations } from '@polygon/web-components';
 
 registerTranslations('en-US', {
-	RES_Form_Control_Error_Required: 'This field is required.'
+	RES_Form_Control_Error_Required: 'This field is required.',
 });
 ```
 
-| Key | Used by |
-|---|---|
-| `RES_Form_Control_Error_Required` | `po-wc-input`, `po-wc-radio-group` (`required`) |
-| `RES_Form_Control_Error_Email` | `po-wc-input` (`type="email"`) |
-| `RES_Form_Control_Error_MinLength_String` | `po-wc-input` (`minlength`, placeholder `{0}`) |
-| `RES_Form_Control_Error_MaxLength_String` | `po-wc-input` (`maxlength`, placeholder `{0}`) |
-| `RES_Clear` | `po-wc-input` (aria-label of the clear button) |
+| Key                                       | Used by                                         |
+| ----------------------------------------- | ----------------------------------------------- |
+| `RES_Form_Control_Error_Required`         | `po-wc-input`, `po-wc-radio-group` (`required`) |
+| `RES_Form_Control_Error_Email`            | `po-wc-input` (`type="email"`)                  |
+| `RES_Form_Control_Error_MinLength_String` | `po-wc-input` (`minlength`, placeholder `{0}`)  |
+| `RES_Form_Control_Error_MaxLength_String` | `po-wc-input` (`maxlength`, placeholder `{0}`)  |
+| `RES_Clear`                               | `po-wc-input` (aria-label of the clear button)  |
 
 ## Forms
 
@@ -133,13 +133,13 @@ A `po-wc-button` with `type="submit"` / `type="reset"` triggers the form as usua
 
 ## Framework compatibility
 
-| | HTML/JS | React 19+ | React 18 | Angular | Vue 3 |
-|---|---|---|---|---|---|
-| Simple attributes | ✅ | ✅ | ✅ | ✅ | ✅ |
-| Complex properties (`items`) | ✅ | ✅ (see guide) | Through a `ref` | ✅ `[items]` | ✅ `:items` |
-| Declarative `po*` events | ✅ | ⚠️ Through a `ref` | Through a `ref` | ✅ `(poChange)` | ❌ Through a `ref` |
-| Framework form integration | Native form | Controlled through `value` + event | Same | Value accessor (see guide) | `:value` + event |
-| TypeScript typings | `HTMLPoWc*Element` | Manual declaration (see guide) | Same | `CUSTOM_ELEMENTS_SCHEMA` | Manual declaration |
+|                              | HTML/JS            | React 19+                          | React 18        | Angular                    | Vue 3              |
+| ---------------------------- | ------------------ | ---------------------------------- | --------------- | -------------------------- | ------------------ |
+| Simple attributes            | ✅                 | ✅                                 | ✅              | ✅                         | ✅                 |
+| Complex properties (`items`) | ✅                 | ✅ (see guide)                     | Through a `ref` | ✅ `[items]`               | ✅ `:items`        |
+| Declarative `po*` events     | ✅                 | ⚠️ Through a `ref`                 | Through a `ref` | ✅ `(poChange)`            | ❌ Through a `ref` |
+| Framework form integration   | Native form        | Controlled through `value` + event | Same            | Value accessor (see guide) | `:value` + event   |
+| TypeScript typings           | `HTMLPoWc*Element` | Manual declaration (see guide)     | Same            | `CUSTOM_ELEMENTS_SCHEMA`   | Manual declaration |
 
 ## Open points
 

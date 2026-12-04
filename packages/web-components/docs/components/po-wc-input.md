@@ -10,43 +10,43 @@ Polygon text field with label, icon, tag, clear button and native validation. It
 
 ## Properties
 
-| Property | Attribute | Type | Default | Description |
-|---|---|---|---|---|
-| `value` | `value` | `string` | `''` | Value. The attribute sets the **initial** value (used by `form.reset()`); the property holds the current value |
-| `name` | `name` | `string` | — | Field name in the `FormData` |
-| `type` | `type` | `'text' \| 'email' \| 'password' \| 'search' \| 'tel' \| 'url' \| 'number'` | `'text'` | Type of the inner native `<input>` |
-| `label` | `label` | `string` | — | Visible label (already translated). Shows `*` when `required` |
-| `placeholder` | `placeholder` | `string` | — | Placeholder. Hidden while `disabled` |
-| `size` | `size` | `'small' \| 'regular' \| 'large'` | `'regular'` | Height of 28 / 36 / 40 px |
-| `icon` | `icon` | `string` | — | Class of the icon shown on the left, e.g. `icon-search` |
-| `tag` | `tag` | `string` | — | Short text shown before the value (unit, prefix), e.g. `EUR` |
-| `clearable` | `clearable` | `boolean` | `false` | Shows the clear button when there is a value and the field has focus. ⚠️ The default is `true` in the Angular `po-input` |
-| `autocomplete` | `autocomplete` | `string` | — | Native `autocomplete` attribute |
-| `maxlength` | `maxlength` | `number` | — | Maximum length (prevents typing beyond it) |
-| `minlength` | `minlength` | `number` | — | Minimum length (validation) |
-| `pattern` | `pattern` | `string` | — | Validation regular expression (native `pattern` syntax) |
-| `required` | `required` | `boolean` | `false` | Required. Reflected to the attribute |
-| `disabled` | `disabled` | `boolean` | `false` | Disabled (also by a `<fieldset disabled>`). Reflected to the attribute |
-| `readonly` | `readonly` | `boolean` | `false` | Read-only. Reflected to the attribute |
-| `accessibleLabel` | `aria-label` | `string` | — | Accessible name when there is **no** `label` |
+| Property          | Attribute      | Type                                                                        | Default     | Description                                                                                                              |
+| ----------------- | -------------- | --------------------------------------------------------------------------- | ----------- | ------------------------------------------------------------------------------------------------------------------------ |
+| `value`           | `value`        | `string`                                                                    | `''`        | Value. The attribute sets the **initial** value (used by `form.reset()`); the property holds the current value           |
+| `name`            | `name`         | `string`                                                                    | —           | Field name in the `FormData`                                                                                             |
+| `type`            | `type`         | `'text' \| 'email' \| 'password' \| 'search' \| 'tel' \| 'url' \| 'number'` | `'text'`    | Type of the inner native `<input>`                                                                                       |
+| `label`           | `label`        | `string`                                                                    | —           | Visible label (already translated). Shows `*` when `required`                                                            |
+| `placeholder`     | `placeholder`  | `string`                                                                    | —           | Placeholder. Hidden while `disabled`                                                                                     |
+| `size`            | `size`         | `'small' \| 'regular' \| 'large'`                                           | `'regular'` | Height of 28 / 36 / 40 px                                                                                                |
+| `icon`            | `icon`         | `string`                                                                    | —           | Class of the icon shown on the left, e.g. `icon-search`                                                                  |
+| `tag`             | `tag`          | `string`                                                                    | —           | Short text shown before the value (unit, prefix), e.g. `EUR`                                                             |
+| `clearable`       | `clearable`    | `boolean`                                                                   | `false`     | Shows the clear button when there is a value and the field has focus. ⚠️ The default is `true` in the Angular `po-input` |
+| `autocomplete`    | `autocomplete` | `string`                                                                    | —           | Native `autocomplete` attribute                                                                                          |
+| `maxlength`       | `maxlength`    | `number`                                                                    | —           | Maximum length (prevents typing beyond it)                                                                               |
+| `minlength`       | `minlength`    | `number`                                                                    | —           | Minimum length (validation)                                                                                              |
+| `pattern`         | `pattern`      | `string`                                                                    | —           | Validation regular expression (native `pattern` syntax)                                                                  |
+| `required`        | `required`     | `boolean`                                                                   | `false`     | Required. Reflected to the attribute                                                                                     |
+| `disabled`        | `disabled`     | `boolean`                                                                   | `false`     | Disabled (also by a `<fieldset disabled>`). Reflected to the attribute                                                   |
+| `readonly`        | `readonly`     | `boolean`                                                                   | `false`     | Read-only. Reflected to the attribute                                                                                    |
+| `accessibleLabel` | `aria-label`   | `string`                                                                    | —           | Accessible name when there is **no** `label`                                                                             |
 
 ## Events
 
-| Event | `event.detail` | When |
-|---|---|---|
-| `poInput` | `{ value: string }` | On every change made by the user (typing, clearing) |
+| Event      | `event.detail`      | When                                                                |
+| ---------- | ------------------- | ------------------------------------------------------------------- |
+| `poInput`  | `{ value: string }` | On every change made by the user (typing, clearing)                 |
 | `poChange` | `{ value: string }` | When the user commits the change (blur / Enter) or clears the field |
-| `poFocus` | — | The field gains focus |
-| `poBlur` | — | The field loses focus |
+| `poFocus`  | —                   | The field gains focus                                               |
+| `poBlur`   | —                   | The field loses focus                                               |
 
 **Programmatic** changes to `value` don't fire events, just like a native `<input>`.
 
 ## Methods
 
-| Method | Returns | Description |
-|---|---|---|
-| `setFocus()` | `Promise<void>` | Focuses the inner `<input>` |
-| `checkValidity()` | `Promise<boolean>` | `true` when valid |
+| Method             | Returns            | Description                                                                           |
+| ------------------ | ------------------ | ------------------------------------------------------------------------------------- |
+| `setFocus()`       | `Promise<void>`    | Focuses the inner `<input>`                                                           |
+| `checkValidity()`  | `Promise<boolean>` | `true` when valid                                                                     |
 | `reportValidity()` | `Promise<boolean>` | Validates, shows the error message on the field and shows the browser's native bubble |
 
 ## Validation
@@ -55,12 +55,12 @@ Validation uses the browser's **native** rules (`required`, `type="email"`/`url`
 
 The message is shown below the field **after interaction**: either the user changed the value and left the field (the equivalent of `ng-dirty` + `ng-touched`), or a submission was attempted. Until then the field isn't marked as invalid.
 
-| Rule | Message |
-|---|---|
-| Empty `required` | `RES_Form_Control_Error_Required` |
-| Invalid `type="email"` | `RES_Form_Control_Error_Email` |
-| `minlength` | `RES_Form_Control_Error_MinLength_String` |
-| `maxlength` | `RES_Form_Control_Error_MaxLength_String` |
+| Rule                            | Message                                                  |
+| ------------------------------- | -------------------------------------------------------- |
+| Empty `required`                | `RES_Form_Control_Error_Required`                        |
+| Invalid `type="email"`          | `RES_Form_Control_Error_Email`                           |
+| `minlength`                     | `RES_Form_Control_Error_MinLength_String`                |
+| `maxlength`                     | `RES_Form_Control_Error_MaxLength_String`                |
 | `pattern`, `type="url"`, others | The browser's native message (in the browser's language) |
 
 ## Examples
@@ -125,7 +125,7 @@ See each guide for details ([React](../frameworks/react.md), [Angular](../framew
 // React (with the usePoEvent hook from the React guide)
 const ref = useRef(null);
 usePoEvent(ref, 'poInput', (e) => setName(e.detail.value));
-<po-wc-input ref={ref} label="Name" value={name} />
+<po-wc-input ref={ref} label="Name" value={name} />;
 ```
 
 ```html
@@ -145,11 +145,11 @@ usePoEvent(ref, 'poInput', (e) => setName(e.detail.value));
 
 ## Differences from `po-input` (Angular)
 
-| `po-input` | `po-wc-input` |
-|---|---|
-| `[options]="{ type, placeholder, icon, tag, maxLength, size, hasClearButton, ... }"` | Flat attributes |
-| `hasClearButton` defaults to `true` | `clearable` defaults to `false` |
-| Separate `po-form-label` | Built-in `label` |
-| `ControlValueAccessor` | Form-associated (native forms). Angular Forms through an external value accessor |
-| Error shown as an icon with a tooltip (`po-form-error`) | Text below the field |
-| Masks (`ngx-mask`), `detailLabel`, `iconClick`, immutable `email`/`url` links, wrappers (date, number, money...) | Not supported yet |
+| `po-input`                                                                                                       | `po-wc-input`                                                                    |
+| ---------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| `[options]="{ type, placeholder, icon, tag, maxLength, size, hasClearButton, ... }"`                             | Flat attributes                                                                  |
+| `hasClearButton` defaults to `true`                                                                              | `clearable` defaults to `false`                                                  |
+| Separate `po-form-label`                                                                                         | Built-in `label`                                                                 |
+| `ControlValueAccessor`                                                                                           | Form-associated (native forms). Angular Forms through an external value accessor |
+| Error shown as an icon with a tooltip (`po-form-error`)                                                          | Text below the field                                                             |
+| Masks (`ngx-mask`), `detailLabel`, `iconClick`, immutable `email`/`url` links, wrappers (date, number, money...) | Not supported yet                                                                |

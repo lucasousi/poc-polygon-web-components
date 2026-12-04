@@ -1,114 +1,300 @@
-@use 'sass:list';
-@use 'sass:map';
-@use '@polygon/themes/po-theme';
-@use '../../styles/host-reset';
+@use "sass:list";
+@use "sass:map";
+@use "@polygon/themes/po-theme";
+@use "../../styles/host-reset";
 
 @include host-reset.host-reset;
 
 // Colors per color × variant × state, ported 1:1 from projects/components/.../button/button.component.scss.
 // Each state is a { css-property: value } map.
-$disabled-solid: (border-color: po-theme.$grey-4, color: po-theme.$grey-6, background-color: po-theme.$grey-4);
-$disabled-outline: (border-color: po-theme.$grey-4, color: po-theme.$grey-6, background-color: po-theme.$grey-2);
-$disabled-text: (border-color: transparent, color: po-theme.$grey-6, background-color: transparent);
+$disabled-solid: (
+	border-color: po-theme.$grey-4,
+	color: po-theme.$grey-6,
+	background-color: po-theme.$grey-4,
+);
+$disabled-outline: (
+	border-color: po-theme.$grey-4,
+	color: po-theme.$grey-6,
+	background-color: po-theme.$grey-2,
+);
+$disabled-text: (
+	border-color: transparent,
+	color: po-theme.$grey-6,
+	background-color: transparent,
+);
 
 $palette: (
-	'theme': (
-		'primary': (
-			base: (border-color: po-theme.$theme-100, color: po-theme.$grey-1, background-color: po-theme.$theme-100),
-			hover: (border-color: po-theme.$theme-80, background-color: po-theme.$theme-80),
-			active: (border-color: po-theme.$theme-highlight, background-color: po-theme.$theme-highlight),
+	"theme": (
+		"primary": (
+			base: (
+				border-color: po-theme.$theme-100,
+				color: po-theme.$grey-1,
+				background-color: po-theme.$theme-100,
+			),
+			hover: (
+				border-color: po-theme.$theme-80,
+				background-color: po-theme.$theme-80,
+			),
+			active: (
+				border-color: po-theme.$theme-highlight,
+				background-color: po-theme.$theme-highlight,
+			),
 			disabled: $disabled-solid,
-			focus: (outline-color: po-theme.$theme-highlight, background-color: po-theme.$theme-80)
+			focus: (
+				outline-color: po-theme.$theme-highlight,
+				background-color: po-theme.$theme-80,
+			),
 		),
-		'secondary': (
-			base: (border-color: po-theme.$theme-20, color: po-theme.$theme-100, background-color: po-theme.$theme-20),
-			hover: (border-color: po-theme.$theme-40, color: po-theme.$theme-highlight, background-color: po-theme.$theme-40),
-			active: (border-color: po-theme.$theme-80, background-color: po-theme.$theme-20),
+		"secondary": (
+			base: (
+				border-color: po-theme.$theme-20,
+				color: po-theme.$theme-100,
+				background-color: po-theme.$theme-20,
+			),
+			hover: (
+				border-color: po-theme.$theme-40,
+				color: po-theme.$theme-highlight,
+				background-color: po-theme.$theme-40,
+			),
+			active: (
+				border-color: po-theme.$theme-80,
+				background-color: po-theme.$theme-20,
+			),
 			disabled: $disabled-solid,
-			focus: (outline-color: po-theme.$theme-highlight, background-color: po-theme.$theme-20)
+			focus: (
+				outline-color: po-theme.$theme-highlight,
+				background-color: po-theme.$theme-20,
+			),
 		),
-		'tertiary': (
-			base: (border-color: po-theme.$grey-5, color: po-theme.$theme-100, background-color: po-theme.$grey-1),
-			hover: (border-color: po-theme.$grey-5, background-color: po-theme.$theme-10),
-			active: (border-color: po-theme.$grey-5, background-color: po-theme.$theme-20),
+		"tertiary": (
+			base: (
+				border-color: po-theme.$grey-5,
+				color: po-theme.$theme-100,
+				background-color: po-theme.$grey-1,
+			),
+			hover: (
+				border-color: po-theme.$grey-5,
+				background-color: po-theme.$theme-10,
+			),
+			active: (
+				border-color: po-theme.$grey-5,
+				background-color: po-theme.$theme-20,
+			),
 			disabled: $disabled-outline,
-			focus: (outline-color: po-theme.$theme-highlight, background-color: po-theme.$grey-1)
+			focus: (
+				outline-color: po-theme.$theme-highlight,
+				background-color: po-theme.$grey-1,
+			),
 		),
-		'text': (
-			base: (border-color: transparent, color: po-theme.$theme-100, background-color: transparent),
-			hover: (border-color: po-theme.$theme-10, background-color: po-theme.$theme-10),
-			active: (border-color: po-theme.$theme-20, color: po-theme.$theme-highlight, background-color: po-theme.$theme-20),
+		"text": (
+			base: (
+				border-color: transparent,
+				color: po-theme.$theme-100,
+				background-color: transparent,
+			),
+			hover: (
+				border-color: po-theme.$theme-10,
+				background-color: po-theme.$theme-10,
+			),
+			active: (
+				border-color: po-theme.$theme-20,
+				color: po-theme.$theme-highlight,
+				background-color: po-theme.$theme-20,
+			),
 			disabled: $disabled-text,
-			focus: (outline-color: po-theme.$theme-highlight, background-color: transparent)
-		)
+			focus: (
+				outline-color: po-theme.$theme-highlight,
+				background-color: transparent,
+			),
+		),
 	),
-	'grey': (
-		'primary': (
-			base: (border-color: po-theme.$grey-9, color: po-theme.$grey-1, background-color: po-theme.$grey-9),
-			hover: (border-color: po-theme.$grey-8, background-color: po-theme.$grey-8),
-			active: (border-color: po-theme.$grey-9, background-color: po-theme.$grey-9),
+	"grey": (
+		"primary": (
+			base: (
+				border-color: po-theme.$grey-9,
+				color: po-theme.$grey-1,
+				background-color: po-theme.$grey-9,
+			),
+			hover: (
+				border-color: po-theme.$grey-8,
+				background-color: po-theme.$grey-8,
+			),
+			active: (
+				border-color: po-theme.$grey-9,
+				background-color: po-theme.$grey-9,
+			),
 			disabled: $disabled-solid,
-			focus: (outline-color: po-theme.$grey-9, background-color: po-theme.$grey-8)
+			focus: (
+				outline-color: po-theme.$grey-9,
+				background-color: po-theme.$grey-8,
+			),
 		),
-		'secondary': (
-			base: (border-color: po-theme.$grey-4, color: po-theme.$grey-9, background-color: po-theme.$grey-4),
-			hover: (border-color: po-theme.$grey-5, background-color: po-theme.$grey-5),
-			active: (border-color: po-theme.$grey-6, background-color: po-theme.$grey-4),
+		"secondary": (
+			base: (
+				border-color: po-theme.$grey-4,
+				color: po-theme.$grey-9,
+				background-color: po-theme.$grey-4,
+			),
+			hover: (
+				border-color: po-theme.$grey-5,
+				background-color: po-theme.$grey-5,
+			),
+			active: (
+				border-color: po-theme.$grey-6,
+				background-color: po-theme.$grey-4,
+			),
 			disabled: $disabled-solid,
-			focus: (outline-color: po-theme.$grey-9, background-color: po-theme.$grey-4)
+			focus: (
+				outline-color: po-theme.$grey-9,
+				background-color: po-theme.$grey-4,
+			),
 		),
-		'tertiary': (
-			base: (border-color: po-theme.$grey-5, color: po-theme.$grey-8, background-color: po-theme.$grey-1),
-			hover: (border-color: po-theme.$grey-5, color: po-theme.$grey-9, background-color: po-theme.$grey-2),
-			active: (border-color: po-theme.$grey-5, color: po-theme.$grey-9, background-color: po-theme.$grey-4),
+		"tertiary": (
+			base: (
+				border-color: po-theme.$grey-5,
+				color: po-theme.$grey-8,
+				background-color: po-theme.$grey-1,
+			),
+			hover: (
+				border-color: po-theme.$grey-5,
+				color: po-theme.$grey-9,
+				background-color: po-theme.$grey-2,
+			),
+			active: (
+				border-color: po-theme.$grey-5,
+				color: po-theme.$grey-9,
+				background-color: po-theme.$grey-4,
+			),
 			disabled: $disabled-outline,
-			focus: (outline-color: po-theme.$grey-9, color: po-theme.$grey-9, background-color: po-theme.$grey-1)
+			focus: (
+				outline-color: po-theme.$grey-9,
+				color: po-theme.$grey-9,
+				background-color: po-theme.$grey-1,
+			),
 		),
-		'text': (
-			base: (border-color: transparent, color: po-theme.$grey-8, background-color: transparent),
-			hover: (border-color: po-theme.$grey-2, color: po-theme.$grey-9, background-color: po-theme.$grey-2),
-			active: (border-color: po-theme.$grey-4, color: po-theme.$grey-9, background-color: po-theme.$grey-4),
+		"text": (
+			base: (
+				border-color: transparent,
+				color: po-theme.$grey-8,
+				background-color: transparent,
+			),
+			hover: (
+				border-color: po-theme.$grey-2,
+				color: po-theme.$grey-9,
+				background-color: po-theme.$grey-2,
+			),
+			active: (
+				border-color: po-theme.$grey-4,
+				color: po-theme.$grey-9,
+				background-color: po-theme.$grey-4,
+			),
 			disabled: $disabled-text,
-			focus: (outline-color: po-theme.$grey-9, color: po-theme.$grey-9, background-color: transparent)
-		)
+			focus: (
+				outline-color: po-theme.$grey-9,
+				color: po-theme.$grey-9,
+				background-color: transparent,
+			),
+		),
 	),
-	'error': (
-		'primary': (
-			base: (border-color: po-theme.$error-100, color: po-theme.$grey-1, background-color: po-theme.$error-100),
-			hover: (border-color: po-theme.$error-80, background-color: po-theme.$error-80),
-			active: (border-color: po-theme.$error-highlight, background-color: po-theme.$error-highlight),
+	"error": (
+		"primary": (
+			base: (
+				border-color: po-theme.$error-100,
+				color: po-theme.$grey-1,
+				background-color: po-theme.$error-100,
+			),
+			hover: (
+				border-color: po-theme.$error-80,
+				background-color: po-theme.$error-80,
+			),
+			active: (
+				border-color: po-theme.$error-highlight,
+				background-color: po-theme.$error-highlight,
+			),
 			disabled: $disabled-solid,
-			focus: (outline-color: po-theme.$error-highlight, background-color: po-theme.$error-80)
+			focus: (
+				outline-color: po-theme.$error-highlight,
+				background-color: po-theme.$error-80,
+			),
 		),
-		'secondary': (
-			base: (border-color: po-theme.$error-20, color: po-theme.$error-100, background-color: po-theme.$error-20),
-			hover: (border-color: po-theme.$error-40, background-color: po-theme.$error-40),
-			active: (border-color: po-theme.$error-80, background-color: po-theme.$error-20),
+		"secondary": (
+			base: (
+				border-color: po-theme.$error-20,
+				color: po-theme.$error-100,
+				background-color: po-theme.$error-20,
+			),
+			hover: (
+				border-color: po-theme.$error-40,
+				background-color: po-theme.$error-40,
+			),
+			active: (
+				border-color: po-theme.$error-80,
+				background-color: po-theme.$error-20,
+			),
 			disabled: $disabled-solid,
-			focus: (outline-color: po-theme.$error-highlight, background-color: po-theme.$error-20)
+			focus: (
+				outline-color: po-theme.$error-highlight,
+				background-color: po-theme.$error-20,
+			),
 		),
-		'tertiary': (
-			base: (border-color: po-theme.$grey-5, color: po-theme.$error-100, background-color: po-theme.$grey-1),
-			hover: (border-color: po-theme.$grey-5, background-color: po-theme.$error-10),
-			active: (border-color: po-theme.$grey-5, background-color: po-theme.$error-20),
+		"tertiary": (
+			base: (
+				border-color: po-theme.$grey-5,
+				color: po-theme.$error-100,
+				background-color: po-theme.$grey-1,
+			),
+			hover: (
+				border-color: po-theme.$grey-5,
+				background-color: po-theme.$error-10,
+			),
+			active: (
+				border-color: po-theme.$grey-5,
+				background-color: po-theme.$error-20,
+			),
 			disabled: $disabled-outline,
-			focus: (outline-color: po-theme.$error-highlight, background-color: po-theme.$grey-1)
+			focus: (
+				outline-color: po-theme.$error-highlight,
+				background-color: po-theme.$grey-1,
+			),
 		),
-		'text': (
-			base: (border-color: transparent, color: po-theme.$error-100, background-color: transparent),
-			hover: (border-color: po-theme.$error-10, background-color: po-theme.$error-10),
-			active: (border-color: po-theme.$error-20, color: po-theme.$error-highlight, background-color: po-theme.$error-20),
+		"text": (
+			base: (
+				border-color: transparent,
+				color: po-theme.$error-100,
+				background-color: transparent,
+			),
+			hover: (
+				border-color: po-theme.$error-10,
+				background-color: po-theme.$error-10,
+			),
+			active: (
+				border-color: po-theme.$error-20,
+				color: po-theme.$error-highlight,
+				background-color: po-theme.$error-20,
+			),
 			disabled: $disabled-text,
-			focus: (outline-color: po-theme.$error-highlight, background-color: transparent)
-		)
-	)
+			focus: (
+				outline-color: po-theme.$error-highlight,
+				background-color: transparent,
+			),
+		),
+	),
 );
 
 // Spinner dot colors per button color (animation from/to)
 $spinner: (
-	'theme': (po-theme.$theme-80, po-theme.$theme-60),
-	'grey': (po-theme.$grey-8, po-theme.$grey-6),
-	'error': (po-theme.$error-80, po-theme.$error-60)
+	"theme": (
+		po-theme.$theme-80,
+		po-theme.$theme-60,
+	),
+	"grey": (
+		po-theme.$grey-8,
+		po-theme.$grey-6,
+	),
+	"error": (
+		po-theme.$error-80,
+		po-theme.$error-60,
+	),
 );
 
 @mixin props($map) {

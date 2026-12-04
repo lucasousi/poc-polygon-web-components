@@ -12,7 +12,7 @@ export const VALIDITY_FLAGS = [
 	'tooLong',
 	'tooShort',
 	'typeMismatch',
-	'valueMissing'
+	'valueMissing',
 ] as const;
 
 /** Copies the active flags of a ValidityState (which is not serializable) into a plain object. */

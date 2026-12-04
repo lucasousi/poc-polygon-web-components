@@ -1,13 +1,13 @@
-@use '@polygon/themes/po-theme';
-@use '../../styles/host-reset';
+@use "@polygon/themes/po-theme";
+@use "../../styles/host-reset";
 
 @include host-reset.host-reset;
 
 // Ported from projects/components/.../switch/switch.component.scss.
 
-$track: '.po-wc-switch__track';
-$dot: '.po-wc-switch__dot';
-$label: '.po-wc-switch__label';
+$track: ".po-wc-switch__track";
+$dot: ".po-wc-switch__dot";
+$label: ".po-wc-switch__label";
 
 :host {
 	display: inline-flex;

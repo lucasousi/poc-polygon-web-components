@@ -19,7 +19,6 @@
       "!!**/loader/**",
       "!!**/.stencil",
       "!!**/.stencil/**",
-      "!!package-lock.json",
       "!!packages/web-components/src/components.d.ts",
       "!!packages/angular/src/proxies.ts",
       "!!packages/angular/src/value-accessor.ts",

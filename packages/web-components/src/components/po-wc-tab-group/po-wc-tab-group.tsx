@@ -25,7 +25,7 @@ const B = 'po-wc-tab-group';
 @Component({
 	tag: 'po-wc-tab-group',
 	styleUrl: 'po-wc-tab-group.scss',
-	scoped: true
+	scoped: true,
 })
 export class PoWcTabGroup {
 	@Element() el!: HTMLElement;
@@ -54,7 +54,7 @@ export class PoWcTabGroup {
 			childList: true,
 			subtree: true,
 			attributes: true,
-			attributeFilter: ['label', 'icon', 'disabled', 'required', 'tab-id']
+			attributeFilter: ['label', 'icon', 'disabled', 'required', 'tab-id'],
 		});
 	}
 
@@ -63,7 +63,9 @@ export class PoWcTabGroup {
 	}
 
 	private sync(): void {
-		const tabs = Array.from(this.el.querySelectorAll<TabEl>('po-wc-tab')).filter((tab) => tab.closest('po-wc-tab-group') === this.el);
+		const tabs = Array.from(this.el.querySelectorAll<TabEl>('po-wc-tab')).filter(
+			(tab) => tab.closest('po-wc-tab-group') === this.el,
+		);
 		const current = tabs.find((tab) => tab.tabId === this.value && !tab.disabled);
 		const selected = current ?? tabs.find((tab) => !tab.disabled);
 
@@ -108,14 +110,14 @@ export class PoWcTabGroup {
 	render() {
 		return (
 			<div>
-				<div class={`${B}__header`} role='tablist' onKeyDown={(e) => this.onKeyDown(e)}>
+				<div class={`${B}__header`} role="tablist" onKeyDown={(e) => this.onKeyDown(e)}>
 					{this.tabs.map((tab) => {
 						const selected = tab.tabId === this.value;
 
 						return (
 							<button
-								type='button'
-								role='tab'
+								type="button"
+								role="tab"
 								class={`${B}__item`}
 								data-tab-id={tab.tabId}
 								aria-selected={selected ? 'true' : 'false'}
@@ -123,10 +125,10 @@ export class PoWcTabGroup {
 								disabled={tab.disabled}
 								onClick={() => this.select(tab)}
 							>
-								{tab.icon && <span class={tab.icon} aria-hidden='true' />}
+								{tab.icon && <span class={tab.icon} aria-hidden="true" />}
 								<span class={`${B}__label`}>{tab.label}</span>
 								{tab.required && (
-									<span class={`${B}__required`} aria-hidden='true'>
+									<span class={`${B}__required`} aria-hidden="true">
 										*
 									</span>
 								)}

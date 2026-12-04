@@ -31,7 +31,7 @@ const B = 'po-wc-segmented-control';
 	tag: 'po-wc-segmented-control',
 	styleUrl: 'po-wc-segmented-control.scss',
 	scoped: true,
-	formAssociated: true
+	formAssociated: true,
 })
 export class PoWcSegmentedControl {
 	@Element() el!: HTMLElement;
@@ -63,7 +63,8 @@ export class PoWcSegmentedControl {
 	// #endregion
 
 	/** Fired when the user selects a segment. */
-	@Event({ eventName: 'poChange', bubbles: true, composed: true }) poChange!: EventEmitter<PoWcSegmentedControlChangeDetail>;
+	@Event({ eventName: 'poChange', bubbles: true, composed: true })
+	poChange!: EventEmitter<PoWcSegmentedControlChangeDetail>;
 
 	@State() private disabledByForm = false;
 
@@ -137,7 +138,8 @@ export class PoWcSegmentedControl {
 					aria-labelledby={this.label ? this.labelId : undefined}
 					aria-label={this.label ? undefined : this.accessibleLabel}
 					aria-disabled={groupDisabled ? 'true' : undefined}
-					aria-readonly={this.readonly ? 'true' : undefined}>
+					aria-readonly={this.readonly ? 'true' : undefined}
+				>
 					{this.label && (
 						<span class={`${B}__label`} id={this.labelId}>
 							{this.label}
@@ -171,10 +173,11 @@ export class PoWcSegmentedControl {
 											[`${B}__segment`]: true,
 											[`${B}__segment--checked`]: checked,
 											[`${B}__segment--disabled`]: disabled,
-											[`${B}__segment--readonly`]: this.readonly
+											[`${B}__segment--readonly`]: this.readonly,
 										}}
 										htmlFor={id}
-										title={item.tooltip}>
+										title={item.tooltip}
+									>
 										{item.icon && <i class={`${B}__icon ${item.icon}`} aria-hidden="true" />}
 										{item.image && <img class={`${B}__image`} src={item.image} alt="" />}
 										{item.description && <span class={`${B}__description`}>{item.description}</span>}

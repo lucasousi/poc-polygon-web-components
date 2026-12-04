@@ -17,28 +17,28 @@ Group of mutually exclusive options (radio buttons), horizontal or vertical. It'
 
 ## Properties
 
-| Property | Attribute | Type | Default | Description |
-|---|---|---|---|---|
-| `items` | — (**property only**) | `RadioGroupItem[]` | `[]` | Options of the group. See [`RadioGroupItem`](#radiogroupitem) |
-| `value` | `value` | `string` | — | Value of the selected item. The attribute sets the **initial** value (used by `form.reset()`) |
-| `name` | `name` | `string` | — | Field name in the `FormData` |
-| `label` | `label` | `string` | — | Group label (already translated). Shows `*` when `required` |
-| `layout` | `layout` | `'horizontal' \| 'vertical'` | `'horizontal'` | Item layout |
-| `size` | `size` | `'small' \| 'regular' \| 'large'` | `'regular'` | Size of the circle and the text |
-| `required` | `required` | `boolean` | `false` | Requires a selection. Reflected to the attribute |
-| `disabled` | `disabled` | `boolean` | `false` | Disables the whole group (also by a `<fieldset disabled>`). Reflected to the attribute |
-| `readonly` | `readonly` | `boolean` | `false` | Shows the selection but prevents changing it (click and arrow keys). Reflected to the attribute |
-| `accessibleLabel` | `aria-label` | `string` | — | Accessible name of the group when there is **no** `label` |
+| Property          | Attribute             | Type                              | Default        | Description                                                                                     |
+| ----------------- | --------------------- | --------------------------------- | -------------- | ----------------------------------------------------------------------------------------------- |
+| `items`           | — (**property only**) | `RadioGroupItem[]`                | `[]`           | Options of the group. See [`RadioGroupItem`](#radiogroupitem)                                   |
+| `value`           | `value`               | `string`                          | —              | Value of the selected item. The attribute sets the **initial** value (used by `form.reset()`)   |
+| `name`            | `name`                | `string`                          | —              | Field name in the `FormData`                                                                    |
+| `label`           | `label`               | `string`                          | —              | Group label (already translated). Shows `*` when `required`                                     |
+| `layout`          | `layout`              | `'horizontal' \| 'vertical'`      | `'horizontal'` | Item layout                                                                                     |
+| `size`            | `size`                | `'small' \| 'regular' \| 'large'` | `'regular'`    | Size of the circle and the text                                                                 |
+| `required`        | `required`            | `boolean`                         | `false`        | Requires a selection. Reflected to the attribute                                                |
+| `disabled`        | `disabled`            | `boolean`                         | `false`        | Disables the whole group (also by a `<fieldset disabled>`). Reflected to the attribute          |
+| `readonly`        | `readonly`            | `boolean`                         | `false`        | Shows the selection but prevents changing it (click and arrow keys). Reflected to the attribute |
+| `accessibleLabel` | `aria-label`          | `string`                          | —              | Accessible name of the group when there is **no** `label`                                       |
 
 ### `RadioGroupItem`
 
 ```ts
 interface RadioGroupItem {
-	value: string;        // value sent in the FormData (always a string)
-	description: string;  // item text (already translated)
-	disabled?: boolean;   // disables only this item
-	icon?: string;        // icon class, e.g. 'icon-star_outline'
-	image?: string;       // URL of an image shown before the text
+	value: string; // value sent in the FormData (always a string)
+	description: string; // item text (already translated)
+	disabled?: boolean; // disables only this item
+	icon?: string; // icon class, e.g. 'icon-star_outline'
+	image?: string; // URL of an image shown before the text
 }
 ```
 
@@ -46,20 +46,20 @@ The type is exported by the package: `import type { RadioGroupItem } from '@poly
 
 ## Events
 
-| Event | `event.detail` | When |
-|---|---|---|
-| `poChange` | `{ value: string }` | The user selects an item (click, label or arrow keys) |
-| `poBlur` | — | Focus **leaves the group**. Moving between items with the arrow keys doesn't fire it |
+| Event      | `event.detail`      | When                                                                                 |
+| ---------- | ------------------- | ------------------------------------------------------------------------------------ |
+| `poChange` | `{ value: string }` | The user selects an item (click, label or arrow keys)                                |
+| `poBlur`   | —                   | Focus **leaves the group**. Moving between items with the arrow keys doesn't fire it |
 
 **Programmatic** changes to `value` don't fire events.
 
 ## Methods
 
-| Method | Returns | Description |
-|---|---|---|
-| `setFocus()` | `Promise<void>` | Focuses the selected item, or the first enabled one |
-| `checkValidity()` | `Promise<boolean>` | `true` when valid |
-| `reportValidity()` | `Promise<boolean>` | Validates and shows the error message |
+| Method             | Returns            | Description                                         |
+| ------------------ | ------------------ | --------------------------------------------------- |
+| `setFocus()`       | `Promise<void>`    | Focuses the selected item, or the first enabled one |
+| `checkValidity()`  | `Promise<boolean>` | `true` when valid                                   |
+| `reportValidity()` | `Promise<boolean>` | Validates and shows the error message               |
 
 ## Behavior
 
@@ -124,7 +124,7 @@ plan.value = 'pro'; // programmatic selection, doesn't fire poChange
 
 ```jsx
 // React 19
-<po-wc-radio-group ref={ref} label="Plan" items={items} value={plan} />
+<po-wc-radio-group ref={ref} label="Plan" items={items} value={plan} />;
 ```
 
 ```html
@@ -144,11 +144,11 @@ plan.value = 'pro'; // programmatic selection, doesn't fire poChange
 
 ## Differences from `po-radio-button-group` (Angular)
 
-| `po-radio-button-group` | `po-wc-radio-group` |
-|---|---|
-| `[options]="{ size, layout }"` | `size` and `layout` attributes |
-| `IRadioButtonGroupItem<TValue>` (string/number/boolean value) | `RadioGroupItem` (string value) |
-| Selects the first item when `value` is `null` | No item selected |
-| `description` translated by `poI18n` | `description` already translated by the host |
-| Error shown in a tooltip (`priFormErrorTooltip`) | Text below the group |
-| External label (`po-form-label`) | Built-in `label` |
+| `po-radio-button-group`                                       | `po-wc-radio-group`                          |
+| ------------------------------------------------------------- | -------------------------------------------- |
+| `[options]="{ size, layout }"`                                | `size` and `layout` attributes               |
+| `IRadioButtonGroupItem<TValue>` (string/number/boolean value) | `RadioGroupItem` (string value)              |
+| Selects the first item when `value` is `null`                 | No item selected                             |
+| `description` translated by `poI18n`                          | `description` already translated by the host |
+| Error shown in a tooltip (`priFormErrorTooltip`)              | Text below the group                         |
+| External label (`po-form-label`)                              | Built-in `label`                             |

@@ -7,7 +7,7 @@ import { Component, Host, Prop, h } from '@stencil/core';
 @Component({
 	tag: 'po-wc-tab',
 	styleUrl: 'po-wc-tab.scss',
-	scoped: true
+	scoped: true,
 })
 export class PoWcTab {
 	/** Tab identifier (used in the group's `value`). */
@@ -30,7 +30,7 @@ export class PoWcTab {
 
 	render() {
 		return (
-			<Host role='tabpanel' hidden={!this.selected}>
+			<Host role="tabpanel" hidden={!this.selected}>
 				{(this.selected || this.keepInDom) && <slot />}
 			</Host>
 		);

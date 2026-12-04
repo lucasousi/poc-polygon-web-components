@@ -1,13 +1,13 @@
-@use '@polygon/themes/po-theme';
-@use '../../styles/host-reset';
+@use "@polygon/themes/po-theme";
+@use "../../styles/host-reset";
 
 @include host-reset.host-reset;
 
 // Ported from projects/components/.../radio-button-group/radio-button-group.component.scss.
 // The circle is drawn with the label's ::before (border) and ::after (dot); the native radio is invisible.
 
-$native: '.po-wc-radio-group__native';
-$label: '.po-wc-radio-group__radio-label';
+$native: ".po-wc-radio-group__native";
+$label: ".po-wc-radio-group__radio-label";
 
 :host {
 	display: block;
@@ -114,7 +114,7 @@ $label: '.po-wc-radio-group__radio-label';
 
 	// circle border
 	&:before {
-		content: '';
+		content: "";
 		flex-shrink: 0;
 		box-sizing: border-box;
 		width: po-theme.$size-20;
@@ -126,7 +126,7 @@ $label: '.po-wc-radio-group__radio-label';
 
 	// center dot (centered in the 20px circle)
 	&:after {
-		content: '';
+		content: "";
 		position: absolute;
 		left: po-theme.$size-4;
 		width: po-theme.$size-12;

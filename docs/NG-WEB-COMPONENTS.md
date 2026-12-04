@@ -25,41 +25,41 @@ Entregar componentes Polygon que qualquer aplicação (React, Vue, Angular de ou
 
 ## 2. Decisões tomadas
 
-| Tema | Decisão |
-|---|---|
-| Tecnologia | `@angular/elements` sobre os componentes existentes |
-| Package | `@polygon/ng-web-components` (novo projeto em `src/projects/ng-web-components`) |
-| Prefixo de tag | `po-wc-` (`po-switch` vira `po-wc-switch`) para evitar conflitos com quem usa ambas bibliotecas (ex.: chatbot)|
-| Consumidores | Qualquer app, agnóstico de framework |
-| Change detection | **Zoneless sempre**. O bundle não carrega nem depende de `zone.js` |
-| Carregamento | **Lazy**: loader pequeno + chunk compartilhado (runtime) + um chunk por elemento |
-| CSS | **Shadow DOM** por elemento. CSS global **só** para tema (custom properties) e fontes |
-| Formulários | **Form-associated** (`ElementInternals`), funciona em `<form>` nativo |
-| i18n | **Ready-to-use**: traduções embutidas no bundle, idioma detectado pelo atributo `lang` |
-| Configuração | Providers standalone **internos**. O host não configura DI (ver [seção 5](#5-configuração-pelo-host-providers-standalone)) |
-| Isolamento do repo | Nada muda em `core`, `components`, `themes` etc. Só entram um projeto novo no `angular.json` e scripts novos |
+| Tema               | Decisão                                                                                                                    |
+| ------------------ | -------------------------------------------------------------------------------------------------------------------------- |
+| Tecnologia         | `@angular/elements` sobre os componentes existentes                                                                        |
+| Package            | `@polygon/ng-web-components` (novo projeto em `src/projects/ng-web-components`)                                            |
+| Prefixo de tag     | `po-wc-` (`po-switch` vira `po-wc-switch`) para evitar conflitos com quem usa ambas bibliotecas (ex.: chatbot)             |
+| Consumidores       | Qualquer app, agnóstico de framework                                                                                       |
+| Change detection   | **Zoneless sempre**. O bundle não carrega nem depende de `zone.js`                                                         |
+| Carregamento       | **Lazy**: loader pequeno + chunk compartilhado (runtime) + um chunk por elemento                                           |
+| CSS                | **Shadow DOM** por elemento. CSS global **só** para tema (custom properties) e fontes                                      |
+| Formulários        | **Form-associated** (`ElementInternals`), funciona em `<form>` nativo                                                      |
+| i18n               | **Ready-to-use**: traduções embutidas no bundle, idioma detectado pelo atributo `lang`                                     |
+| Configuração       | Providers standalone **internos**. O host não configura DI (ver [seção 5](#5-configuração-pelo-host-providers-standalone)) |
+| Isolamento do repo | Nada muda em `core`, `components`, `themes` etc. Só entram um projeto novo no `angular.json` e scripts novos               |
 
 ## 3. Escopo inicial
 
-| Tag | Componente de origem | Observação |
-|---|---|---|
-| `po-wc-button` | `ButtonComponent` | `type="submit"` / `"reset"` precisam acionar o form via `ElementInternals` |
-| `po-wc-switch` | `SwitchComponent` | |
-| `po-wc-checkbox` | `CheckboxComponent` | |
-| `po-wc-radio-button-group` | `RadioButtonGroupComponent` | Não existe radio avulso. O grupo é a unidade de formulário |
-| `po-wc-input` | `InputComponent` (base) | Só o input base. Date, money, numeric etc. ficam para depois |
+| Tag                        | Componente de origem        | Observação                                                                 |
+| -------------------------- | --------------------------- | -------------------------------------------------------------------------- |
+| `po-wc-button`             | `ButtonComponent`           | `type="submit"` / `"reset"` precisam acionar o form via `ElementInternals` |
+| `po-wc-switch`             | `SwitchComponent`           |                                                                            |
+| `po-wc-checkbox`           | `CheckboxComponent`         |                                                                            |
+| `po-wc-radio-button-group` | `RadioButtonGroupComponent` | Não existe radio avulso. O grupo é a unidade de formulário                 |
+| `po-wc-input`              | `InputComponent` (base)     | Só o input base. Date, money, numeric etc. ficam para depois               |
 
 ### 3.1 Contrato público (proposta)
 
 Cada tag é um **wrapper fino** em volta do componente original, e não o componente exposto direto. O wrapper define a API pública do web component: atributos planos, booleanos HTML e eventos DOM padrão. Assim o contrato fica desacoplado da API Angular interna (objetos `options`, `model()`, `ControlValueAccessor`).
 
-| Tag | Atributos / propriedades | Eventos |
-|---|---|---|
-| `po-wc-switch` | `name`, `value`, `checked`, `label`, `size`, `label-position`, `distant`, `disabled`, `readonly`, `required`, `aria-label` | `change` |
-| `po-wc-checkbox` | `name`, `value`, `checked`, `label`, `disabled`, `readonly`, `required` | `change` |
-| `po-wc-radio-button-group` | `name`, `value`, `disabled`, `readonly`, `required`, **`items`** (propriedade JS) | `change` |
-| `po-wc-input` | `name`, `value`, `label`, `placeholder`, `disabled`, `readonly`, `required`, `maxlength` | `input`, `change` |
-| `po-wc-button` | `text`, `type` (`button`/`submit`/`reset`), `color`, `disabled`, `loading` | `click` (nativo) |
+| Tag                        | Atributos / propriedades                                                                                                   | Eventos           |
+| -------------------------- | -------------------------------------------------------------------------------------------------------------------------- | ----------------- |
+| `po-wc-switch`             | `name`, `value`, `checked`, `label`, `size`, `label-position`, `distant`, `disabled`, `readonly`, `required`, `aria-label` | `change`          |
+| `po-wc-checkbox`           | `name`, `value`, `checked`, `label`, `disabled`, `readonly`, `required`                                                    | `change`          |
+| `po-wc-radio-button-group` | `name`, `value`, `disabled`, `readonly`, `required`, **`items`** (propriedade JS)                                          | `change`          |
+| `po-wc-input`              | `name`, `value`, `label`, `placeholder`, `disabled`, `readonly`, `required`, `maxlength`                                   | `input`, `change` |
+| `po-wc-button`             | `text`, `type` (`button`/`submit`/`reset`), `color`, `disabled`, `loading`                                                 | `click` (nativo)  |
 
 Regras gerais:
 
@@ -86,7 +86,7 @@ import {
 	inject,
 	input,
 	linkedSignal,
-	signal
+	signal,
 } from '@angular/core';
 import { SizeEnum, SwitchComponent, SwitchLabelPositionEnum } from '@polygon/components';
 import { FORM_CONTROLLER, FormAssociatedHost, FormController } from '../../app/forms/form-associated';
@@ -112,7 +112,7 @@ export interface PoWcSwitchChangeDetail {
 	// SCSS do componente original + ajustes do host (:host { display: inline-flex })
 	styleUrl: './po-wc-switch.element.scss',
 	encapsulation: ViewEncapsulation.ShadowDom,
-	changeDetection: ChangeDetectionStrategy.OnPush
+	changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class PoWcSwitchElement implements FormController {
 	// #region Contrato público: cada input vira propriedade + atributo dash-case (label-position, aria-label...)
@@ -143,7 +143,7 @@ export class PoWcSwitchElement implements FormController {
 		label: this.label(),
 		size: this.size(),
 		labelPosition: this.labelPosition(),
-		distant: this.distant()
+		distant: this.distant(),
 	}));
 
 	constructor() {
@@ -158,7 +158,7 @@ export class PoWcSwitchElement implements FormController {
 			internals.setFormValue(checked ? this.value() : null); // desmarcado = não vai no submit
 			internals.setValidity(
 				this.required() && !checked ? { valueMissing: true } : {},
-				'Este campo é obrigatório.' // mensagem final virá do WcI18nService
+				'Este campo é obrigatório.', // mensagem final virá do WcI18nService
 			);
 		});
 	}
@@ -171,8 +171,8 @@ export class PoWcSwitchElement implements FormController {
 			new CustomEvent<PoWcSwitchChangeDetail>('change', {
 				bubbles: true,
 				composed: true,
-				detail: { checked, value: this.value() }
-			})
+				detail: { checked, value: this.value() },
+			}),
 		);
 	}
 
@@ -220,15 +220,29 @@ export function createFormAssociatedElement(component: Type<FormController>, inj
 		static readonly formAssociated = true;
 		readonly internals = this.attachInternals();
 
-		formResetCallback() { this[FORM_CONTROLLER]?.formReset(); }
-		formDisabledCallback(disabled: boolean) { this[FORM_CONTROLLER]?.formDisabled(disabled); }
-		formStateRestoreCallback(state: string | null) { this[FORM_CONTROLLER]?.formStateRestore(state); }
+		formResetCallback() {
+			this[FORM_CONTROLLER]?.formReset();
+		}
+		formDisabledCallback(disabled: boolean) {
+			this[FORM_CONTROLLER]?.formDisabled(disabled);
+		}
+		formStateRestoreCallback(state: string | null) {
+			this[FORM_CONTROLLER]?.formStateRestore(state);
+		}
 
 		// API de validação nativa exposta no próprio elemento (como em <input>)
-		get form() { return this.internals.form; }
-		get validity() { return this.internals.validity; }
-		checkValidity() { return this.internals.checkValidity(); }
-		reportValidity() { return this.internals.reportValidity(); }
+		get form() {
+			return this.internals.form;
+		}
+		get validity() {
+			return this.internals.validity;
+		}
+		checkValidity() {
+			return this.internals.checkValidity();
+		}
+		reportValidity() {
+			return this.internals.reportValidity();
+		}
 	};
 }
 
@@ -331,24 +345,24 @@ await define('po-wc-switch');
 
 ### 5.1 O que os componentes exigem hoje e como cada item é resolvido
 
-| Dependência real (hoje) | Problema para um WC | Provider standalone no bundle |
-|---|---|---|
-| `I18nPipe` → `I18nService` | Faz HTTP para `assets/configurations/i18n/config-sources.json` (caminho relativo ao **host**) e depende de `SettingsService`, `CacheHelperService`, `USER`... | `{ provide: I18nService, useClass: WcI18nService }`: implementa `get()` / `currentLocale$` com dicionários **embutidos** (JSON por idioma, carregado via `import()`) |
-| `USER.culture` (define o idioma) | Não existe usuário no contexto do host | O idioma vem do atributo `lang` (ver 5.2) |
-| `HttpClient` | Precisa de `provideHttpClient()` | Fornecido internamente, só se algum componente do escopo realmente fizer HTTP |
-| `I18nServiceConfigToken`, `EnvironmentSettings` | Caminhos e settings do produto | Não são usados, porque o `WcI18nService` não depende deles |
-| `LOCALE_ID` / `registerLocaleData` | Formatação de número/data (input) | Derivado do mesmo idioma resolvido |
-| URLs de assets | Precisam ser relativas ao **bundle**, não ao host | `new URL('./', import.meta.url)`. Funciona em CDN ou em `node_modules` sem configuração |
+| Dependência real (hoje)                         | Problema para um WC                                                                                                                                           | Provider standalone no bundle                                                                                                                                        |
+| ----------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `I18nPipe` → `I18nService`                      | Faz HTTP para `assets/configurations/i18n/config-sources.json` (caminho relativo ao **host**) e depende de `SettingsService`, `CacheHelperService`, `USER`... | `{ provide: I18nService, useClass: WcI18nService }`: implementa `get()` / `currentLocale$` com dicionários **embutidos** (JSON por idioma, carregado via `import()`) |
+| `USER.culture` (define o idioma)                | Não existe usuário no contexto do host                                                                                                                        | O idioma vem do atributo `lang` (ver 5.2)                                                                                                                            |
+| `HttpClient`                                    | Precisa de `provideHttpClient()`                                                                                                                              | Fornecido internamente, só se algum componente do escopo realmente fizer HTTP                                                                                        |
+| `I18nServiceConfigToken`, `EnvironmentSettings` | Caminhos e settings do produto                                                                                                                                | Não são usados, porque o `WcI18nService` não depende deles                                                                                                           |
+| `LOCALE_ID` / `registerLocaleData`              | Formatação de número/data (input)                                                                                                                             | Derivado do mesmo idioma resolvido                                                                                                                                   |
+| URLs de assets                                  | Precisam ser relativas ao **bundle**, não ao host                                                                                                             | `new URL('./', import.meta.url)`. Funciona em CDN ou em `node_modules` sem configuração                                                                              |
 
 > `WcI18nService` **não** deve estender `I18nService`: os inicializadores de campo da classe base (`inject(CacheHelperService)` etc.) seriam executados. Ele só precisa ter a mesma "forma" pública usada pelos componentes do escopo.
 
-### 5.2 O que o host *pode* ajustar (tudo declarativo, por padrões da web)
+### 5.2 O que o host _pode_ ajustar (tudo declarativo, por padrões da web)
 
-| Necessidade | Como o host faz | Exemplo |
-|---|---|---|
-| Idioma | Atributo `lang` no elemento, em qualquer ancestral ou no `<html>`. Mudanças são observadas em tempo real | `<html lang="pt-PT">` ou `<po-wc-input lang="fr-FR">` |
-| Tema | Incluir **um** CSS global de tema e, se quiser, sobrescrever custom properties | `:root { --theme-100: #123456; }` |
-| Textos do componente | Pelos próprios atributos (`label`, `text`, `placeholder`), já no idioma do host | `<po-wc-switch label="Ativo">` |
+| Necessidade          | Como o host faz                                                                                          | Exemplo                                               |
+| -------------------- | -------------------------------------------------------------------------------------------------------- | ----------------------------------------------------- |
+| Idioma               | Atributo `lang` no elemento, em qualquer ancestral ou no `<html>`. Mudanças são observadas em tempo real | `<html lang="pt-PT">` ou `<po-wc-input lang="fr-FR">` |
+| Tema                 | Incluir **um** CSS global de tema e, se quiser, sobrescrever custom properties                           | `:root { --theme-100: #123456; }`                     |
+| Textos do componente | Pelos próprios atributos (`label`, `text`, `placeholder`), já no idioma do host                          | `<po-wc-switch label="Ativo">`                        |
 
 Ordem de resolução do idioma: `lang` do próprio elemento → `lang` do ancestral mais próximo (`closest('[lang]')`) → `<html lang>` → `navigator.language` → `en-us`. Idiomas suportados: os que já existem em `components/src/i18n` (`ca-es`, `en-us`, `es-es`, `fr-fr`, `it-it`, `pt-pt`, `ro-ro`), mapeados por proximidade (`pt-BR` → `pt-pt`, `fr-CA` → `fr-fr`...).
 
@@ -381,23 +395,23 @@ O `ControlValueAccessor` só funciona dentro do Angular. Para `<form>` nativo, c
 const Base = createCustomElement(PoWcSwitchElement, { injector });
 
 class PoWcSwitch extends Base {
-  static formAssociated = true;
-  readonly internals = this.attachInternals();
+	static formAssociated = true;
+	readonly internals = this.attachInternals();
 }
 customElements.define('po-wc-switch', PoWcSwitch);
 ```
 
 O wrapper Angular acessa `internals` via `inject(ElementRef).nativeElement`, porque o host element **é** o custom element, e:
 
-| Responsabilidade | API |
-|---|---|
-| Enviar valor no submit / `FormData` | `internals.setFormValue(value)` (`null` quando desmarcado, como o checkbox nativo) |
-| Validação (`required`, etc.) | `internals.setValidity({ valueMissing: true }, msg, anchor)` + `checkValidity()` / `reportValidity()` |
-| `form.reset()` | `formResetCallback()` → volta ao valor inicial (atributo) |
-| `<fieldset disabled>` | `formDisabledCallback(disabled)` |
-| Restauração do browser (voltar/autocomplete) | `formStateRestoreCallback(state)` |
-| `<label for="...">` | Funciona automaticamente com form-associated |
-| `po-wc-button type="submit"` | `internals.form?.requestSubmit()` (e `reset()` para `type="reset"`) |
+| Responsabilidade                             | API                                                                                                   |
+| -------------------------------------------- | ----------------------------------------------------------------------------------------------------- |
+| Enviar valor no submit / `FormData`          | `internals.setFormValue(value)` (`null` quando desmarcado, como o checkbox nativo)                    |
+| Validação (`required`, etc.)                 | `internals.setValidity({ valueMissing: true }, msg, anchor)` + `checkValidity()` / `reportValidity()` |
+| `form.reset()`                               | `formResetCallback()` → volta ao valor inicial (atributo)                                             |
+| `<fieldset disabled>`                        | `formDisabledCallback(disabled)`                                                                      |
+| Restauração do browser (voltar/autocomplete) | `formStateRestoreCallback(state)`                                                                     |
+| `<label for="...">`                          | Funciona automaticamente com form-associated                                                          |
+| `po-wc-button type="submit"`                 | `internals.form?.requestSubmit()` (e `reset()` para `type="reset"`)                                   |
 
 ⚠️ Pontos de atenção:
 
@@ -406,17 +420,17 @@ O wrapper Angular acessa `internals` via `inject(ElementRef).nativeElement`, por
 
 ## 8. Outros pontos importantes
 
-| Ponto | Detalhe |
-|---|---|
-| **Zoneless** | `provideZonelessChangeDetection()`. Os componentes já são OnPush + signals, o que ajuda. Validar Material tooltip, `ngx-mask` (input) e `DropDownMenuDirective` sem zone |
-| **Custo fixo** | O runtime Angular vai embutido (estimativa de ~100–150 KB gz) e só é baixado na primeira tag. Medir no spike com `--stats-json` + [esbuild analyzer](https://esbuild.github.io/analyze/) |
-| **Tree-shaking do core** | Todas as libs têm `sideEffects: false`, então entra só o que é alcançável. Porém o `I18nPipe` referencia a **classe** `I18nService`, cujo código referencia `CacheHelperService → AppContextService/RoleService/AmsService`. Esses **bytes** entram no bundle mesmo sem serem executados. Eliminar isso exigiria mudança na lib (ex.: token abstrato), o que fica **fora do escopo** desta POC; o custo vai ser medido |
-| **Lazy + shadow roots de terceiros** | O `MutationObserver` no `document` não enxerga dentro de shadow roots de **outros** componentes do host. Nesses casos o host chama `define('po-wc-...')` explicitamente. Os shadow roots dos próprios `po-wc-*` são observados pelo loader |
-| **Hosting** | Os chunks são resolvidos relativos ao `po-wc.js`, então o pacote é servido como **pasta** (CDN ou assets do produto), não como arquivo solto |
-| **Duas versões na mesma página** | O `customElementRegistry` é global: a primeira versão que registrar a tag vence (o loader usa `customElements.get` para não quebrar). Mitigação futura: tags versionadas ou *scoped custom element registries* |
-| **Tipagem para consumidores** | Fase 2: gerar `custom-elements.json` + `.d.ts` com `HTMLElementTagNameMap` (autocomplete em TS, React, Vue) |
-| **SSR** | Não suportado nesta POC. Os elementos fazem upgrade no client |
-| **Acessibilidade** | Os componentes já exigem nome acessível (`label` ou `aria-label`). O wrapper repassa `aria-label` para o elemento nativo interno, já que ARIA não atravessa shadow root |
+| Ponto                                | Detalhe                                                                                                                                                                                                                                                                                                                                                                                                                |
+| ------------------------------------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **Zoneless**                         | `provideZonelessChangeDetection()`. Os componentes já são OnPush + signals, o que ajuda. Validar Material tooltip, `ngx-mask` (input) e `DropDownMenuDirective` sem zone                                                                                                                                                                                                                                               |
+| **Custo fixo**                       | O runtime Angular vai embutido (estimativa de ~100–150 KB gz) e só é baixado na primeira tag. Medir no spike com `--stats-json` + [esbuild analyzer](https://esbuild.github.io/analyze/)                                                                                                                                                                                                                               |
+| **Tree-shaking do core**             | Todas as libs têm `sideEffects: false`, então entra só o que é alcançável. Porém o `I18nPipe` referencia a **classe** `I18nService`, cujo código referencia `CacheHelperService → AppContextService/RoleService/AmsService`. Esses **bytes** entram no bundle mesmo sem serem executados. Eliminar isso exigiria mudança na lib (ex.: token abstrato), o que fica **fora do escopo** desta POC; o custo vai ser medido |
+| **Lazy + shadow roots de terceiros** | O `MutationObserver` no `document` não enxerga dentro de shadow roots de **outros** componentes do host. Nesses casos o host chama `define('po-wc-...')` explicitamente. Os shadow roots dos próprios `po-wc-*` são observados pelo loader                                                                                                                                                                             |
+| **Hosting**                          | Os chunks são resolvidos relativos ao `po-wc.js`, então o pacote é servido como **pasta** (CDN ou assets do produto), não como arquivo solto                                                                                                                                                                                                                                                                           |
+| **Duas versões na mesma página**     | O `customElementRegistry` é global: a primeira versão que registrar a tag vence (o loader usa `customElements.get` para não quebrar). Mitigação futura: tags versionadas ou _scoped custom element registries_                                                                                                                                                                                                         |
+| **Tipagem para consumidores**        | Fase 2: gerar `custom-elements.json` + `.d.ts` com `HTMLElementTagNameMap` (autocomplete em TS, React, Vue)                                                                                                                                                                                                                                                                                                            |
+| **SSR**                              | Não suportado nesta POC. Os elementos fazem upgrade no client                                                                                                                                                                                                                                                                                                                                                          |
+| **Acessibilidade**                   | Os componentes já exigem nome acessível (`label` ou `aria-label`). O wrapper repassa `aria-label` para o elemento nativo interno, já que ARIA não atravessa shadow root                                                                                                                                                                                                                                                |
 
 ## 9. Próximos passos
 
@@ -439,11 +453,11 @@ O wrapper Angular acessa `internals` via `inject(ElementRef).nativeElement`, por
 
 A segunda POC deve reimplementar o **mesmo escopo e o mesmo contrato público** (seção 3.1) para comparar de forma justa:
 
-| Critério | Como medir |
-|---|---|
-| Tamanho | KB gz da primeira tag e de cada tag adicional |
-| Tempo até interativo | Upgrade da primeira tag (cold) e das seguintes |
-| Reuso de código | Quanto do `@polygon/components` (template, SCSS, lógica) foi reaproveitado vs. reescrito |
-| Shadow DOM / CSS | Esforço para isolar sem vazamento e resolver overlays |
-| Form-associated | Esforço e completude (validação, reset, restore) |
-| Manutenção | Duplicação de lógica entre a versão Angular e a WC |
+| Critério             | Como medir                                                                               |
+| -------------------- | ---------------------------------------------------------------------------------------- |
+| Tamanho              | KB gz da primeira tag e de cada tag adicional                                            |
+| Tempo até interativo | Upgrade da primeira tag (cold) e das seguintes                                           |
+| Reuso de código      | Quanto do `@polygon/components` (template, SCSS, lógica) foi reaproveitado vs. reescrito |
+| Shadow DOM / CSS     | Esforço para isolar sem vazamento e resolver overlays                                    |
+| Form-associated      | Esforço e completude (validação, reset, restore)                                         |
+| Manutenção           | Duplicação de lógica entre a versão Angular e a WC                                       |

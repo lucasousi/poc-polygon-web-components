@@ -115,15 +115,15 @@ document.querySelector('form').addEventListener('poChange', (event) => {
 </script>
 ```
 
-| Native feature | Support |
-|---|---|
-| `FormData` / submission | ✅ through `name` |
-| Validation (`required`, `type`, `minlength`, `maxlength`, `pattern`) | ✅ blocks submission, translated message |
-| `form.checkValidity()` / `form.reportValidity()` | ✅ |
-| `form.reset()` | ✅ restores the `value` attribute |
-| `<fieldset disabled>` | ✅ |
-| `<label for>` | ✅ |
-| `form.elements` | ✅ the components are listed under their `name` (the inner `<input>` of `po-wc-input` is also listed, without a name) |
+| Native feature                                                       | Support                                                                                                               |
+| -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `FormData` / submission                                              | ✅ through `name`                                                                                                     |
+| Validation (`required`, `type`, `minlength`, `maxlength`, `pattern`) | ✅ blocks submission, translated message                                                                              |
+| `form.checkValidity()` / `form.reportValidity()`                     | ✅                                                                                                                    |
+| `form.reset()`                                                       | ✅ restores the `value` attribute                                                                                     |
+| `<fieldset disabled>`                                                | ✅                                                                                                                    |
+| `<label for>`                                                        | ✅                                                                                                                    |
+| `form.elements`                                                      | ✅ the components are listed under their `name` (the inner `<input>` of `po-wc-input` is also listed, without a name) |
 
 ## Theme and language at runtime
 

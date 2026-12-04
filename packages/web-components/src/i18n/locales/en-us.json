@@ -1,7 +1,7 @@
 {
-	"RES_Common_Clear": "Clear",
-	"RES_Common_Error_Required": "Please fill out this field.",
-	"RES_Common_Error_Email": "Please enter a valid email.",
-	"RES_Common_Error_MaxLength": "This field can't have more than {0} characters.",
-	"RES_Common_Error_MinLength": "This field must have more than {0} characters."
+  "RES_Common_Clear": "Clear",
+  "RES_Common_Error_Required": "Please fill out this field.",
+  "RES_Common_Error_Email": "Please enter a valid email.",
+  "RES_Common_Error_MaxLength": "This field can't have more than {0} characters.",
+  "RES_Common_Error_MinLength": "This field must have more than {0} characters."
 }

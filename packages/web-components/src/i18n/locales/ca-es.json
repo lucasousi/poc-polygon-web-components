@@ -1,7 +1,7 @@
 {
-	"RES_Common_Clear": "Esborrar",
-	"RES_Common_Error_Required": "Si us plau, omple aquest camp.",
-	"RES_Common_Error_Email": "Introduïu un correu electrònic vàlid.",
-	"RES_Common_Error_MaxLength": "Aquest camp no pot tenir més de {0} caràcters.",
-	"RES_Common_Error_MinLength": "Aquest camp ha de tenir més de {0} caràcters."
+  "RES_Common_Clear": "Esborrar",
+  "RES_Common_Error_Required": "Si us plau, omple aquest camp.",
+  "RES_Common_Error_Email": "Introduïu un correu electrònic vàlid.",
+  "RES_Common_Error_MaxLength": "Aquest camp no pot tenir més de {0} caràcters.",
+  "RES_Common_Error_MinLength": "Aquest camp ha de tenir més de {0} caràcters."
 }

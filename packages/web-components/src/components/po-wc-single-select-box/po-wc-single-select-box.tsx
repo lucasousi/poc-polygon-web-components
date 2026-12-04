@@ -1,4 +1,17 @@
-import { AttachInternals, Component, Element, Event, EventEmitter, Host, Listen, Method, Prop, State, Watch, h } from '@stencil/core';
+import {
+	AttachInternals,
+	Component,
+	Element,
+	Event,
+	EventEmitter,
+	Host,
+	Listen,
+	Method,
+	Prop,
+	State,
+	Watch,
+	h,
+} from '@stencil/core';
 import { createId, Size } from '../../utils/types';
 
 export interface SingleSelectBoxItem {
@@ -29,7 +42,7 @@ const B = 'po-wc-single-select-box';
 	tag: 'po-wc-single-select-box',
 	styleUrl: 'po-wc-single-select-box.scss',
 	scoped: true,
-	formAssociated: true
+	formAssociated: true,
 })
 export class PoWcSingleSelectBox {
 	@Element() el!: HTMLElement;
@@ -61,7 +74,8 @@ export class PoWcSingleSelectBox {
 	// #endregion
 
 	/** Fired when the user picks an item. */
-	@Event({ eventName: 'poChange', bubbles: true, composed: true }) poChange!: EventEmitter<PoWcSingleSelectBoxChangeDetail>;
+	@Event({ eventName: 'poChange', bubbles: true, composed: true })
+	poChange!: EventEmitter<PoWcSingleSelectBoxChangeDetail>;
 
 	@Event({ eventName: 'poBlur', bubbles: true, composed: true }) poBlur!: EventEmitter<void>;
 
@@ -219,8 +233,9 @@ export class PoWcSingleSelectBox {
 						[`${B}--${this.size}`]: true,
 						[`${B}--open`]: this.open,
 						[`${B}--disabled`]: disabled,
-						[`${B}--readonly`]: this.readonly
-					}}>
+						[`${B}--readonly`]: this.readonly,
+					}}
+				>
 					<button
 						ref={(el) => (this.triggerEl = el)}
 						type="button"
@@ -234,8 +249,11 @@ export class PoWcSingleSelectBox {
 						disabled={disabled}
 						onClick={() => (this.open ? this.close() : this.openPanel())}
 						onKeyDown={this.onKeyDown}
-						onBlur={() => this.poBlur.emit()}>
-						<span class={{ [`${B}__value`]: true, [`${B}__value--placeholder`]: !selected }}>{selected ? selected.label : (this.placeholder ?? '')}</span>
+						onBlur={() => this.poBlur.emit()}
+					>
+						<span class={{ [`${B}__value`]: true, [`${B}__value--placeholder`]: !selected }}>
+							{selected ? selected.label : (this.placeholder ?? '')}
+						</span>
 						{!this.readonly && <i class={`${B}__arrow icon-expand_more`} aria-hidden="true" />}
 					</button>
 
@@ -244,7 +262,8 @@ export class PoWcSingleSelectBox {
 							id={this.listId}
 							class={`${B}__panel`}
 							role="listbox"
-							style={this.panelMinWidth ? { minWidth: this.panelMinWidth } : undefined}>
+							style={this.panelMinWidth ? { minWidth: this.panelMinWidth } : undefined}
+						>
 							{this.items.map((item, index) => (
 								<li
 									role="option"
@@ -254,12 +273,13 @@ export class PoWcSingleSelectBox {
 										[`${B}__item`]: true,
 										[`${B}__item--selected`]: item.value === this.value,
 										[`${B}__item--active`]: index === this.activeIndex,
-										[`${B}__item--disabled`]: !!item.disabled
+										[`${B}__item--disabled`]: !!item.disabled,
 									}}
 									// mousedown prevents the trigger from losing focus before the click
 									onMouseDown={(e) => e.preventDefault()}
 									onMouseEnter={() => !item.disabled && (this.activeIndex = index)}
-									onClick={() => this.select(item)}>
+									onClick={() => this.select(item)}
+								>
 									<span class={`${B}__item-label`}>{item.label}</span>
 									{item.description && <span class={`${B}__item-description`}>{item.description}</span>}
 								</li>

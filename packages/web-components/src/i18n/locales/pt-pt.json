@@ -1,7 +1,7 @@
 {
-	"RES_Common_Clear": "Limpar",
-	"RES_Common_Error_Required": "Preencha este campo.",
-	"RES_Common_Error_Email": "Insira um email válido.",
-	"RES_Common_Error_MaxLength": "Este campo não pode ter mais do que {0} caracteres.",
-	"RES_Common_Error_MinLength": "Este campo deve ter mais do que {0} caracteres."
+  "RES_Common_Clear": "Limpar",
+  "RES_Common_Error_Required": "Preencha este campo.",
+  "RES_Common_Error_Email": "Insira um email válido.",
+  "RES_Common_Error_MaxLength": "Este campo não pode ter mais do que {0} caracteres.",
+  "RES_Common_Error_MinLength": "Este campo deve ter mais do que {0} caracteres."
 }

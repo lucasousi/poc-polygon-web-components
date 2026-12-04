@@ -1,7 +1,7 @@
 {
-	"RES_Common_Clear": "Effacer",
-	"RES_Common_Error_Required": "Veuillez remplir ce champ.",
-	"RES_Common_Error_Email": "Veuillez saisir une adresse e-mail valide.",
-	"RES_Common_Error_MaxLength": "Ce champ ne peut pas contenir plus de {0} caractères.",
-	"RES_Common_Error_MinLength": "Ce champ doit comporter plus de {0} caractères."
+  "RES_Common_Clear": "Effacer",
+  "RES_Common_Error_Required": "Veuillez remplir ce champ.",
+  "RES_Common_Error_Email": "Veuillez saisir une adresse e-mail valide.",
+  "RES_Common_Error_MaxLength": "Ce champ ne peut pas contenir plus de {0} caractères.",
+  "RES_Common_Error_MinLength": "Ce champ doit comporter plus de {0} caractères."
 }

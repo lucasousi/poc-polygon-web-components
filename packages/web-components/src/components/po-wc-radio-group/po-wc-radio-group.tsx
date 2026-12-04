@@ -9,7 +9,7 @@ import {
 	Method,
 	Prop,
 	State,
-	h
+	h,
 } from '@stencil/core';
 import { t } from '../../i18n/i18n';
 import { createId, DETACHED_FORM_ID, Size } from '../../utils/types';
@@ -49,7 +49,7 @@ const B = 'po-wc-radio-group';
 	tag: 'po-wc-radio-group',
 	styleUrl: 'po-wc-radio-group.scss',
 	scoped: true,
-	formAssociated: true
+	formAssociated: true,
 })
 export class PoWcRadioGroup {
 	@Element() el!: HTMLElement;
@@ -98,7 +98,7 @@ export class PoWcRadioGroup {
 	private radioEls: HTMLInputElement[] = [];
 
 	// #region Lifecycle
-componentWillLoad() {
+	componentWillLoad() {
 		this.defaultValue = this.value;
 	}
 
@@ -227,7 +227,8 @@ componentWillLoad() {
 					aria-readonly={this.readonly ? 'true' : undefined}
 					aria-invalid={invalid ? 'true' : undefined}
 					aria-describedby={invalid ? this.errorId : undefined}
-					onFocusout={this.onFocusOut}>
+					onFocusout={this.onFocusOut}
+				>
 					{this.label && (
 						<div class={`${B}__label-container`}>
 							<span class={`${B}__label`} id={this.labelId}>
@@ -246,8 +247,9 @@ componentWillLoad() {
 							[`${B}__items`]: true,
 							[`${B}--${this.layout}`]: true,
 							[`${B}--${this.size}`]: true,
-							[`${B}--invalid`]: invalid
-						}}>
+							[`${B}--invalid`]: invalid,
+						}}
+					>
 						{this.items.map((item, index) => {
 							const id = `${this.uid}-${index}`;
 							const checked = item.value === this.value;
@@ -273,9 +275,10 @@ componentWillLoad() {
 											[`${B}__radio-label`]: true,
 											[`${B}__radio-label--checked`]: checked,
 											[`${B}__radio-label--disabled`]: disabled,
-											[`${B}__radio-label--readonly`]: this.readonly
+											[`${B}__radio-label--readonly`]: this.readonly,
 										}}
-										htmlFor={id}>
+										htmlFor={id}
+									>
 										{item.icon && <i class={`${B}__item-icon ${item.icon}`} aria-hidden="true" />}
 										{item.image && <img class={`${B}__item-image`} src={item.image} alt="" />}
 										<span class={`${B}__description`}>{item.description}</span>

@@ -18,7 +18,7 @@ const B = 'po-wc-button';
 @Component({
 	tag: 'po-wc-button',
 	styleUrl: 'po-wc-button.scss',
-	scoped: true
+	scoped: true,
 })
 export class PoWcButton {
 	@Element() el!: HTMLElement;
@@ -88,7 +88,7 @@ export class PoWcButton {
 						[`${B}--${this.variant}`]: true,
 						[`${B}--${this.color}`]: true,
 						[`${B}--only-icon`]: onlyIcon,
-						[`${B}--loading`]: this.loading
+						[`${B}--loading`]: this.loading,
 					}}
 					type={this.type}
 					form={this.form}
@@ -97,7 +97,8 @@ export class PoWcButton {
 					aria-label={this.accessibleLabel || (onlyIcon ? this.tooltip : undefined)}
 					aria-busy={this.loading ? 'true' : undefined}
 					aria-disabled={this.loading ? 'true' : undefined}
-					onClick={this.onClick}>
+					onClick={this.onClick}
+				>
 					<span class={`${B}__content`}>
 						{this.icon && this.iconSide === 'left' && this.renderIcon()}
 						{this.text && <span class={`${B}__label`}>{this.text}</span>}

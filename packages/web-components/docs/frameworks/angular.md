@@ -36,7 +36,7 @@ import { Component, CUSTOM_ELEMENTS_SCHEMA } from '@angular/core';
 @Component({
 	selector: 'app-profile',
 	schemas: [CUSTOM_ELEMENTS_SCHEMA],
-	templateUrl: './profile.component.html'
+	templateUrl: './profile.component.html',
 })
 export class ProfileComponent {}
 ```
@@ -65,7 +65,7 @@ export class SearchComponent {
 	protected readonly plan = signal<string | undefined>(undefined);
 	protected readonly plans: RadioGroupItem[] = [
 		{ value: 'free', description: 'Free' },
-		{ value: 'pro', description: 'Pro' }
+		{ value: 'pro', description: 'Pro' },
 	];
 
 	protected onSearch(event: Event): void {
@@ -102,8 +102,8 @@ type PoWcFormElement = HTMLElement & { value?: string; disabled: boolean };
 	host: {
 		'(poInput)': 'handleValue($event)',
 		'(poChange)': 'handleValue($event)',
-		'(poBlur)': 'onTouched()'
-	}
+		'(poBlur)': 'onTouched()',
+	},
 })
 export class PoWcValueAccessor implements ControlValueAccessor {
 	private readonly el = inject<ElementRef<PoWcFormElement>>(ElementRef).nativeElement;
@@ -146,17 +146,17 @@ Usage:
 			<po-wc-radio-group formControlName="plan" label="Plan" [items]="plans" required />
 			<po-wc-button type="submit" text="Sign up" />
 		</form>
-	`
+	`,
 })
 export class SignupComponent {
 	protected readonly plans: RadioGroupItem[] = [
 		{ value: 'free', description: 'Free' },
-		{ value: 'pro', description: 'Pro' }
+		{ value: 'pro', description: 'Pro' },
 	];
 
 	protected readonly form = new FormGroup({
 		email: new FormControl('', { nonNullable: true, validators: [Validators.required, Validators.email] }),
-		plan: new FormControl<string | undefined>(undefined, Validators.required)
+		plan: new FormControl<string | undefined>(undefined, Validators.required),
 	});
 
 	protected submit(): void {
@@ -171,14 +171,14 @@ export class SignupComponent {
 
 What works with the value accessor:
 
-| Feature | Support |
-|---|---|
-| `setValue` / `patchValue` → component | ✅ |
-| Typing / selecting → `FormControl` | ✅ (`poInput` / `poChange`) |
-| `touched` | ✅ (`poBlur`) |
-| `disable()` / `enable()` | ✅ |
-| `reset()` | ✅ (`writeValue` clears the component) |
-| Angular validators (`Validators.required`...) | ✅ On the `FormControl`. A `required` attribute in the template also registers Angular's `RequiredValidator` |
+| Feature                                                  | Support                                                                                                                                                                                  |
+| -------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `setValue` / `patchValue` → component                    | ✅                                                                                                                                                                                       |
+| Typing / selecting → `FormControl`                       | ✅ (`poInput` / `poChange`)                                                                                                                                                              |
+| `touched`                                                | ✅ (`poBlur`)                                                                                                                                                                            |
+| `disable()` / `enable()`                                 | ✅                                                                                                                                                                                       |
+| `reset()`                                                | ✅ (`writeValue` clears the component)                                                                                                                                                   |
+| Angular validators (`Validators.required`...)            | ✅ On the `FormControl`. A `required` attribute in the template also registers Angular's `RequiredValidator`                                                                             |
 | The component's error styling reflecting Angular's state | ⚠️ **No**. The component shows errors from its **own** native validation (after the user types and leaves the field). `markAllAsTouched()` doesn't turn the error styling on (see below) |
 
 ### Error styling on submit
@@ -247,8 +247,8 @@ export const appConfig: ApplicationConfig = {
 			inject(I18nService)
 				.currentLocale$.pipe(filter(Boolean))
 				.subscribe((locale) => document.documentElement.setAttribute('lang', locale));
-		})
-	]
+		}),
+	],
 };
 ```
 
@@ -256,13 +256,13 @@ export const appConfig: ApplicationConfig = {
 
 ## Pitfalls
 
-| Symptom | Cause | Fix |
-|---|---|---|
-| `'po-wc-input' is not a known element` | `CUSTOM_ELEMENTS_SCHEMA` is missing | Add `schemas: [CUSTOM_ELEMENTS_SCHEMA]` to the component |
-| `No value accessor for form control` | `formControlName` without a value accessor | Import `PoWcValueAccessor` |
-| `Property 'detail' does not exist on type 'Event'` (strictTemplates) | `$event` is an `Event` under the schema | Accept `Event` in the handler and cast it to `CustomEvent<...>` |
-| `(change)` fires with `event.target` being an `<input>` | The inner input's **native** `change` bubbles (`scoped` encapsulation) | Use `(poChange)` |
-| Error styling doesn't show on submit | `novalidate` added by Angular | See [Error styling on submit](#error-styling-on-submit) |
+| Symptom                                                              | Cause                                                                  | Fix                                                             |
+| -------------------------------------------------------------------- | ---------------------------------------------------------------------- | --------------------------------------------------------------- |
+| `'po-wc-input' is not a known element`                               | `CUSTOM_ELEMENTS_SCHEMA` is missing                                    | Add `schemas: [CUSTOM_ELEMENTS_SCHEMA]` to the component        |
+| `No value accessor for form control`                                 | `formControlName` without a value accessor                             | Import `PoWcValueAccessor`                                      |
+| `Property 'detail' does not exist on type 'Event'` (strictTemplates) | `$event` is an `Event` under the schema                                | Accept `Event` in the handler and cast it to `CustomEvent<...>` |
+| `(change)` fires with `event.target` being an `<input>`              | The inner input's **native** `change` bubbles (`scoped` encapsulation) | Use `(poChange)`                                                |
+| Error styling doesn't show on submit                                 | `novalidate` added by Angular                                          | See [Error styling on submit](#error-styling-on-submit)         |
 
 ## Next steps
 

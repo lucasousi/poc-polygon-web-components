@@ -23,7 +23,7 @@ const B = 'po-wc-switch';
 	tag: 'po-wc-switch',
 	styleUrl: 'po-wc-switch.scss',
 	scoped: true,
-	formAssociated: true
+	formAssociated: true,
 })
 export class PoWcSwitch {
 	@Element() el!: HTMLElement;
@@ -119,9 +119,10 @@ export class PoWcSwitch {
 						[`${B}--${this.labelPosition}`]: true,
 						[`${B}--distant`]: this.distant && !!this.label,
 						[`${B}--disabled`]: disabled,
-						[`${B}--readonly`]: this.readonly
+						[`${B}--readonly`]: this.readonly,
 					}}
-					onClick={this.toggle}>
+					onClick={this.toggle}
+				>
 					<button
 						ref={(el) => (this.trackEl = el)}
 						type="button"
@@ -133,9 +134,12 @@ export class PoWcSwitch {
 						aria-readonly={this.readonly ? 'true' : undefined}
 						aria-label={manualLabel || undefined}
 						aria-labelledby={!manualLabel && this.label ? this.labelId : undefined}
-						onBlur={() => this.poBlur.emit()}>
+						onBlur={() => this.poBlur.emit()}
+					>
 						{disabled && <i class={`${B}__lock icon-lock`} aria-hidden="true" />}
-						<span class={`${B}__dot`}>{this.checked && !disabled && <i class={`${B}__check icon-check`} aria-hidden="true" />}</span>
+						<span class={`${B}__dot`}>
+							{this.checked && !disabled && <i class={`${B}__check icon-check`} aria-hidden="true" />}
+						</span>
 					</button>
 
 					{this.label && (
