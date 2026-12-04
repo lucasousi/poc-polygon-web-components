@@ -10,7 +10,7 @@
 
 		<style>
 			* { box-sizing: border-box; }
-			:root { --card-shadow: 2px 4px 12px #00000014; }
+			:root { --card-shadow: 2px 4px 12px #00000014; --card-radius: 16px; }
 			html, body { margin: 0; height: 100%; }
 			body {
 				overflow: visible;
@@ -311,17 +311,17 @@
 				padding: 28px 24px;
 			}
 			.component-doc .page-header {
-				padding: 22px 26px; margin-bottom: 26px; border: 1px solid var(--grey-4);
-				border-radius: 18px; background: var(--grey-1);
-				box-shadow: 0 8px 26px rgb(3 23 54 / 0.05);
+				padding: 22px 26px; margin-bottom: 26px; border: 0;
+				border-radius: var(--card-radius); background: var(--grey-1);
+				box-shadow: var(--card-shadow);
 			}
 			.component-doc .page-header .title-row { gap: 12px; margin-bottom: 7px; }
 			.component-doc .page-header h1 { font-size: 36px; letter-spacing: -0.035em; }
 			.component-doc .page-header .tag { padding: 5px 10px; border: 1px solid var(--theme-20); border-radius: 8px; background: var(--theme-10); color: var(--theme-100); font-size: 12px; }
 			.component-doc-examples { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 			.component-doc-examples > .example {
-				display: flex; flex-direction: column; min-width: 0; margin: 0; overflow: hidden; border-radius: 16px;
-				box-shadow: 0 6px 20px rgb(3 23 54 / 0.05);
+				display: flex; flex-direction: column; min-width: 0; margin: 0; overflow: hidden; border: 0;
+				border-radius: var(--card-radius); box-shadow: var(--card-shadow);
 			}
 			.component-doc-examples .example-head { padding: 20px 22px 14px; }
 			.component-doc-examples .example-head h2 { font-size: 17px; }
