@@ -177,11 +177,17 @@
 			.code:hover > .copy, .code:focus-within > .copy, .setup-code:hover > .copy, .setup-code:focus-within > .copy { opacity: 1; pointer-events: auto; }
 			.pg-code > .copy { top: 14px; }
 			.copy .po-wc-button__native,
+			.copy .po-wc-button__native:active {
+				background-color: transparent !important;
+				border-color: transparent !important;
+				color: var(--grey-8) !important;
+				transition: color 0.15s ease;
+			}
 			.copy .po-wc-button__native:hover,
-			.copy .po-wc-button__native:active,
 			.copy .po-wc-button__native:focus-visible {
 				background-color: transparent !important;
 				border-color: transparent !important;
+				color: var(--grey-5) !important;
 			}
 			.tok-tag { color: #7fb4ff; } .tok-attr { color: #f3c77b; } .tok-str { color: #9fe0a8; } .tok-com { color: #6f819c; font-style: italic; } .tok-kw { color: #d7a6ff; }
 
