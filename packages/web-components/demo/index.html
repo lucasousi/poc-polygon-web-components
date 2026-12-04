@@ -109,10 +109,22 @@
 			.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 			.card {
 				display: flex; flex-direction: column; gap: 16px; padding: 20px;
-				border-radius: 14px; background: var(--grey-1); border: 1px solid var(--grey-4);
-				text-decoration: none; color: inherit; transition: transform 0.15s, box-shadow 0.15s, border-color 0.15s;
+				border-radius: 20px; background: var(--grey-1); border: 1px solid var(--grey-4);
+				text-decoration: none; color: inherit;
+				box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+				transition: transform 0.3s cubic-bezier(0, 0, 0.5, 1), box-shadow 0.3s cubic-bezier(0, 0, 0.5, 1), border-color 0.3s cubic-bezier(0, 0, 0.5, 1);
 			}
-			.card:hover { transform: translateY(-2px); border-color: var(--theme-40); box-shadow: 0 12px 28px -18px var(--theme-100); }
+			@media (hover: hover) {
+				.card:hover {
+					transform: translateY(-3px); border-color: var(--grey-5);
+					box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
+				}
+			}
+			.card:focus-visible { outline: 2px solid var(--theme-40); outline-offset: 3px; }
+			@media (prefers-reduced-motion: reduce) {
+				.card { transition: none; }
+				.card:hover { transform: none; }
+			}
 			.card-preview { display: grid; place-items: center; min-height: 120px; padding: 16px; border-radius: 10px; background: var(--grey-2); pointer-events: none; }
 			.card h3 { margin: 0; font: 600 15px Poppins, sans-serif; }
 			.card p { margin: 4px 0 0; font-size: 13px; color: var(--grey-7); }
