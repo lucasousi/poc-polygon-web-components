@@ -78,6 +78,10 @@
 
 			/* #region Home */
 			.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+			.hero-actions po-wc-button,
+			.styleguide-preview-card po-wc-button { min-height: 40px; }
+			.hero-actions po-wc-button:not(.hydrated),
+			.styleguide-preview-card po-wc-button:not(.hydrated) { visibility: hidden; }
 			#components-heading, #styleguide-palettes, #styleguide-typography, #styleguide-theme, #styleguide-icons { scroll-margin-top: 24px; }
 
 			.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 24px 0 40px; }
@@ -173,7 +177,7 @@
 			.styleguide-preview-label::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--success-100); }
 			.styleguide-preview-card h2 { margin: 18px 0 6px; font: 600 21px Poppins, sans-serif; }
 			.styleguide-preview-card p { margin: 0 0 16px; color: var(--grey-7); font-size: 13px; line-height: 1.5; }
-			.styleguide-preview-card po-wc-button { display: inline-block; }
+			.styleguide-preview-card po-wc-button { display: inline-flex; vertical-align: middle; }
 			.home-preview { display: grid; place-items: center; min-width: 0; }
 			.home-preview > .styleguide-preview-bar { width: 100%; }
 			.home-atom { position: relative; isolation: isolate; display: grid; place-items: center; width: min(100%, 280px); height: 270px; margin: 0 auto; }
@@ -2612,10 +2616,7 @@
 					typeof content.animate === 'function'
 				) {
 					routeTransition = content.animate(
-						[
-							{ opacity: 0.82, transform: 'translateY(4px)' },
-							{ opacity: 1, transform: 'translateY(0)' }
-						],
+						[{ opacity: 0.82 }, { opacity: 1 }],
 						{ duration: 180, easing: 'ease-out' }
 					);
 				}
