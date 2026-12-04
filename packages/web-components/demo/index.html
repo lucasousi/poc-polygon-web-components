@@ -358,7 +358,15 @@
 				.component-doc .code--animated::details-content { transition: none; }
 			}
 			.preview.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
-			.input-validation-action { align-self: end; }
+			.input-validation-layout {
+				grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)) auto;
+				gap: 16px; align-items: start;
+			}
+			.input-validation-action { margin-top: 20px; }
+			@media (max-width: 720px) {
+				.input-validation-layout { grid-template-columns: minmax(0, 1fr); }
+				.input-validation-action { margin-top: 0; }
+			}
 			.preview .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 			.log { margin: 0 24px 20px; padding: 10px 14px; border-radius: 8px; background: var(--grey-2); font: 12px ui-monospace, monospace; color: var(--grey-8); white-space: pre-wrap; }
 			.log:empty { display: none; }
@@ -792,15 +800,19 @@
 							},
 							layout: 'grid',
 							html: `
-								<po-wc-input label="Email" type="email" value="not-an-email" required></po-wc-input>
-								<po-wc-input label="Code (3 to 6 letters)" value="ab" minlength="3" maxlength="6" pattern="[A-Za-z]+"></po-wc-input>
-								<po-wc-button class="input-validation-action" text="${t('RES_Docs_Input_Validation_Action')}" variant="secondary"></po-wc-button>`,
+								<div class="input-validation-layout">
+									<po-wc-input label="Email" type="email" value="not-an-email" required></po-wc-input>
+									<po-wc-input label="Code (3 to 6 letters)" value="ab" minlength="3" maxlength="6" pattern="[A-Za-z]+"></po-wc-input>
+									<po-wc-button class="input-validation-action" text="${t('RES_Docs_Input_Validation_Action')}" variant="secondary"></po-wc-button>
+								</div>`,
 							ng: {
 								core: ['viewChildren'],
 								html: `
-									<po-wc-input label="Email" type="email" value="not-an-email" [required]="true"></po-wc-input>
-									<po-wc-input label="Code (3 to 6 letters)" value="ab" minlength="3" maxlength="6" pattern="[A-Za-z]+"></po-wc-input>
-									<po-wc-button class="input-validation-action" text="${t('RES_Docs_Input_Validation_Action')}" variant="secondary" (click)="validate()"></po-wc-button>`,
+									<div class="input-validation-layout">
+										<po-wc-input label="Email" type="email" value="not-an-email" [required]="true"></po-wc-input>
+										<po-wc-input label="Code (3 to 6 letters)" value="ab" minlength="3" maxlength="6" pattern="[A-Za-z]+"></po-wc-input>
+										<po-wc-button class="input-validation-action" text="${t('RES_Docs_Input_Validation_Action')}" variant="secondary" (click)="validate()"></po-wc-button>
+									</div>`,
 								ts: `
 									inputs = viewChildren(PoWcInput);
 
@@ -811,7 +823,7 @@
 							react: {
 								core: ['useRef'],
 								html: `
-									<div ref={root}>
+									<div className="input-validation-layout" ref={root}>
 										<PoWcInput label="Email" type="email" value="not-an-email" required />
 										<PoWcInput label="Code (3 to 6 letters)" value="ab" minlength={3} maxlength={6} pattern="[A-Za-z]+" />
 										<PoWcButton className="input-validation-action" text="${t('RES_Docs_Input_Validation_Action')}" variant="secondary" onClick={validate} />
@@ -826,7 +838,7 @@
 							vue: {
 								core: ['ref'],
 								html: `
-									<div ref="root">
+									<div class="input-validation-layout" ref="root">
 										<po-wc-input label="Email" type="email" value="not-an-email" :required="true" />
 										<po-wc-input label="Code (3 to 6 letters)" value="ab" :minlength="3" :maxlength="6" pattern="[A-Za-z]+" />
 										<po-wc-button class="input-validation-action" text="${t('RES_Docs_Input_Validation_Action')}" variant="secondary" @click="validate" />
@@ -839,9 +851,10 @@
 									};`
 							},
 							js: `
-								const button = document.querySelector('po-wc-button');
+								const validation = document.querySelector('.input-validation-layout');
+								const button = validation.querySelector('po-wc-button');
 								button.addEventListener('click', async () => {
-									for (const input of document.querySelectorAll('po-wc-input')) await input.reportValidity();
+									for (const input of validation.querySelectorAll('po-wc-input')) await input.reportValidity();
 								});`
 						},
 						{
