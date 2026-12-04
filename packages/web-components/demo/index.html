@@ -93,7 +93,7 @@
 			.hero h1 { margin: 16px 0 12px; font: 600 40px/1.15 Poppins, sans-serif; max-width: 640px; }
 			.hero p { margin: 0 0 28px; max-width: 600px; font-size: 16px; line-height: 1.6; opacity: 0.9; }
 			.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-			#components-heading { scroll-margin-top: 24px; }
+			#components-heading, #styleguide-palettes { scroll-margin-top: 24px; }
 
 			.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 24px 0 40px; }
 			.stat { padding: 20px; border-radius: 14px; background: var(--grey-1); box-shadow: 2px 4px 12px #00000014; }
@@ -135,6 +135,107 @@
 			.card-preview { display: grid; place-items: center; min-height: 120px; padding: 16px; border-radius: 10px; background: var(--grey-2); pointer-events: none; }
 			.card h3 { margin: 0; font: 600 15px Poppins, sans-serif; }
 			.card p { margin: 4px 0 0; font-size: 13px; color: var(--grey-7); }
+			/* #endregion */
+
+			/* #region Styleguide */
+			.styleguide-page { padding-bottom: 32px; }
+			.styleguide-hero {
+				position: relative; overflow: hidden; isolation: isolate;
+				display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(280px, 0.9fr);
+				gap: 36px; align-items: center; min-height: 340px;
+				margin-bottom: 42px; padding: 42px;
+				border-radius: 24px;
+				background:
+					radial-gradient(500px 320px at 90% 20%, color-mix(in srgb, var(--secondary-60) 62%, transparent), transparent 68%),
+					linear-gradient(135deg, #082257, #0945d2);
+				color: #fff;
+			}
+			.styleguide-hero::after {
+				content: ''; position: absolute; z-index: -1; right: 28%; bottom: -240px;
+				width: 400px; height: 400px; border: 1px solid rgb(255 255 255 / 0.15);
+				border-radius: 50%; box-shadow: 0 0 0 48px rgb(255 255 255 / 0.04), 0 0 0 96px rgb(255 255 255 / 0.025);
+			}
+			.styleguide-hero-copy, .styleguide-preview { position: relative; z-index: 1; }
+			.styleguide-eyebrow {
+				display: inline-flex; align-items: center; gap: 8px;
+				padding: 6px 10px; border: 1px solid rgb(255 255 255 / 0.22);
+				border-radius: 999px; background: rgb(255 255 255 / 0.12);
+				font-size: 11px; font-weight: 600; letter-spacing: 0.09em;
+			}
+			.styleguide-eyebrow::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: #8af0c1; box-shadow: 0 0 12px #8af0c1; }
+			.styleguide-hero h1 { max-width: 580px; margin: 20px 0 14px; font: 600 42px/1.08 Poppins, sans-serif; letter-spacing: -0.035em; }
+			.styleguide-hero p { max-width: 580px; margin: 0; color: rgb(255 255 255 / 0.82); font-size: 15px; line-height: 1.65; }
+			.styleguide-hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+			.styleguide-hero-meta code { padding: 6px 9px; border: 1px solid rgb(255 255 255 / 0.2); border-radius: 7px; background: rgb(255 255 255 / 0.1); color: #fff; font-size: 11px; }
+			.styleguide-preview {
+				padding: 14px; border: 1px solid rgb(255 255 255 / 0.25);
+				border-radius: 20px; background: rgb(255 255 255 / 0.12);
+				box-shadow: 0 24px 60px rgb(0 20 85 / 0.22); backdrop-filter: blur(16px);
+				transform: rotate(1.5deg);
+			}
+			.styleguide-preview-bar { display: flex; align-items: center; gap: 5px; padding: 2px 4px 12px; color: rgb(255 255 255 / 0.7); font: 11px ui-monospace, monospace; }
+			.styleguide-preview-bar i { width: 7px; height: 7px; border-radius: 50%; background: rgb(255 255 255 / 0.5); }
+			.styleguide-preview-bar span { margin-left: auto; }
+			.styleguide-preview-card { padding: 20px; border-radius: 14px; background: var(--grey-1); color: var(--grey-9); box-shadow: 0 8px 26px rgb(0 0 0 / 0.12); }
+			.styleguide-preview-label { display: flex; align-items: center; gap: 7px; color: var(--grey-6); font-size: 11px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; }
+			.styleguide-preview-label::before { content: ''; width: 7px; height: 7px; border-radius: 50%; background: var(--success-100); }
+			.styleguide-preview-card h2 { margin: 18px 0 6px; font: 600 21px Poppins, sans-serif; }
+			.styleguide-preview-card p { margin: 0 0 16px; color: var(--grey-7); font-size: 13px; line-height: 1.5; }
+			.styleguide-preview-card po-wc-button { display: inline-block; }
+			.styleguide-preview-ramp { display: flex; gap: 5px; margin-top: 18px; }
+			.styleguide-preview-ramp span { flex: 1; height: 7px; border-radius: 99px; background: var(--ramp-color); }
+			.styleguide-section { margin: 0 0 44px; }
+			.styleguide-section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 18px; }
+			.styleguide-section-heading h2 { margin: 4px 0 6px; font: 600 24px Poppins, sans-serif; letter-spacing: -0.02em; }
+			.styleguide-section-heading p { max-width: 680px; margin: 0; color: var(--grey-7); font-size: 14px; line-height: 1.55; }
+			.styleguide-kicker { color: var(--theme-100); font-size: 10px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; }
+			.styleguide-current-mode { display: inline-flex; align-items: center; gap: 8px; flex: none; padding: 8px 12px; border: 1px solid var(--grey-4); border-radius: 999px; background: var(--grey-1); color: var(--grey-7); font-size: 12px; }
+			.styleguide-current-mode strong { color: var(--grey-9); font-weight: 600; }
+			.styleguide-live-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--success-100); box-shadow: 0 0 0 3px var(--success-10); }
+			.styleguide-palette-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+			.styleguide-palette { min-width: 0; padding: 18px; border-radius: 16px; background: var(--grey-1); box-shadow: 2px 4px 12px #00000014; }
+			.styleguide-palette-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 14px; }
+			.styleguide-palette-head h3 { margin: 0; font: 600 14px Poppins, sans-serif; }
+			.styleguide-palette-head code { color: var(--grey-6); font-size: 11px; }
+			.styleguide-token-ramp { display: grid; grid-template-columns: repeat(auto-fit, minmax(38px, 1fr)); gap: 8px; }
+			.styleguide-token { min-width: 0; display: grid; gap: 4px; }
+			.styleguide-token-color { height: 34px; border: 1px solid rgb(0 0 0 / 0.06); border-radius: 7px; background: var(--token-color); }
+			.styleguide-token code { overflow-wrap: anywhere; color: var(--grey-7); font-size: 9px; line-height: 1.2; }
+			.styleguide-token-value { color: var(--grey-6); font: 9px ui-monospace, monospace; }
+			.styleguide-type-scale { padding: 10px 24px; border-radius: 18px; background: var(--grey-1); box-shadow: 2px 4px 12px #00000014; }
+			.styleguide-type-row { display: grid; grid-template-columns: 132px minmax(0, 1fr); align-items: center; gap: 20px; padding: 15px 0; border-bottom: 1px solid var(--grey-4); }
+			.styleguide-type-meta { display: flex; flex-direction: column; gap: 4px; }
+			.styleguide-type-meta strong { color: var(--theme-100); font: 600 11px Roboto, sans-serif; letter-spacing: 0.08em; }
+			.styleguide-type-meta code { color: var(--grey-6); font-size: 11px; }
+			.styleguide-type-sample { margin: 0; color: var(--grey-9); font: 600 var(--type-size)/1.2 Poppins, sans-serif; letter-spacing: -0.025em; overflow-wrap: anywhere; }
+			.styleguide-type-body { display: grid; grid-template-columns: 132px minmax(0, 1fr); align-items: center; gap: 20px; padding: 18px 0 8px; }
+			.styleguide-type-body p { margin: 0; color: var(--grey-8); font: 400 16px/1.65 Roboto, sans-serif; }
+			.styleguide-type-body .styleguide-type-meta strong { color: var(--grey-7); }
+			.styleguide-mode-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+			.styleguide-mode-card { display: grid; grid-template-columns: 42px minmax(0, 1fr); align-items: center; gap: 12px; padding: 13px; border: 1px solid var(--grey-4); border-radius: 12px; }
+			.styleguide-mode-mark { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 11px; background: var(--theme-10); }
+			.styleguide-mode-mark::before { content: ''; width: 18px; height: 18px; border: 2px solid var(--theme-100); border-radius: 50%; background: linear-gradient(90deg, var(--theme-100) 50%, var(--grey-1) 50%); }
+			.styleguide-mode-card[data-mode="light"] .styleguide-mode-mark::before { background: linear-gradient(135deg, var(--grey-1) 50%, var(--theme-40) 50%); }
+			.styleguide-mode-card[data-mode="dark"] .styleguide-mode-mark::before { background: linear-gradient(135deg, var(--grey-9) 50%, var(--theme-100) 50%); }
+			.styleguide-mode-card h3 { margin: 0 0 3px; font: 600 13px Poppins, sans-serif; }
+			.styleguide-mode-card p { margin: 0; color: var(--grey-7); font-size: 12px; line-height: 1.4; }
+			.styleguide-mode-card code { grid-column: 1 / -1; display: block; padding: 7px 9px; border-radius: 7px; color: var(--grey-7); font-size: 10px; overflow-wrap: anywhere; }
+			@media (max-width: 900px) {
+				.styleguide-hero { grid-template-columns: 1fr; }
+				.styleguide-preview { max-width: 480px; transform: none; }
+				.styleguide-palette-grid { grid-template-columns: 1fr; }
+				.styleguide-mode-list { grid-template-columns: 1fr; }
+			}
+			@media (max-width: 640px) {
+				.styleguide-hero { min-height: 0; padding: 26px 20px; border-radius: 18px; }
+				.styleguide-hero h1 { font-size: 32px; }
+				.styleguide-section-heading { align-items: flex-start; flex-direction: column; gap: 12px; }
+				.styleguide-type-scale { padding-right: 16px; padding-left: 16px; }
+				.styleguide-type-row, .styleguide-type-body { grid-template-columns: 70px minmax(0, 1fr); gap: 12px; }
+				.styleguide-type-meta code { font-size: 9px; }
+				.styleguide-mode-card { grid-template-columns: 40px minmax(0, 1fr); }
+				.styleguide-token-ramp { grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+			}
 			/* #endregion */
 
 			/* #region Component pages */
@@ -267,6 +368,7 @@
 					<div class="nav-submenu">
 						<a class="nav-link" href="/#components-heading" data-route="" data-section="components-heading"><i class="icon-category"></i><span data-i18n="RES_Docs_Nav_Components"></span></a>
 					</div>
+					<a class="nav-link" href="/styleguide" data-route="styleguide"><i class="icon-brush"></i><span data-i18n="RES_Docs_Styleguide_Nav"></span></a>
 					<a class="nav-link" href="/getting-started" data-route="getting-started"><i class="icon-play_circle"></i><span data-i18n="RES_Docs_Nav_Getting_Started"></span></a>
 					<div class="nav-submenu">
 						<a class="nav-link" href="/getting-started" data-route="getting-started" data-section="theme-switching"><i class="icon-brush"></i><span data-i18n="RES_Docs_Theme_Switching_Nav"></span></a>
@@ -1449,6 +1551,122 @@
 				content.querySelectorAll('.card-select').forEach((g) => (g.items = new Function(`return ${countries}`)()));
 			}
 
+			function renderStyleguide() {
+				const ramps = [
+					{ prefix: 'theme', tokens: ['theme-highlight', 'theme-100', 'theme-80', 'theme-60', 'theme-40', 'theme-20', 'theme-10'] },
+					{ prefix: 'secondary', tokens: ['secondary-highlight', 'secondary-100', 'secondary-80', 'secondary-60', 'secondary-40', 'secondary-20', 'secondary-10'] },
+					{ prefix: 'grey', tokens: ['grey-1', 'grey-2', 'grey-3', 'grey-4', 'grey-5', 'grey-6', 'grey-7', 'grey-8', 'grey-9'] },
+					{ prefix: 'info', tokens: ['info-highlight', 'info-100', 'info-80', 'info-60', 'info-40', 'info-20', 'info-10'] },
+					{ prefix: 'success', tokens: ['success-highlight', 'success-100', 'success-80', 'success-60', 'success-40', 'success-20', 'success-10'] },
+					{ prefix: 'warning', tokens: ['warning-highlight', 'warning-100', 'warning-80', 'warning-60', 'warning-40', 'warning-20', 'warning-10'] },
+					{ prefix: 'error', tokens: ['error-highlight', 'error-100', 'error-80', 'error-60', 'error-40', 'error-20', 'error-10'] }
+				];
+				const typeScale = [
+					{ level: 'H1', token: 'type-1', size: 30 },
+					{ level: 'H2', token: 'type-2', size: 24 },
+					{ level: 'H3', token: 'type-3', size: 20 },
+					{ level: 'H4', token: 'type-4', size: 18 },
+					{ level: 'H5', token: 'type-5', size: 16 },
+					{ level: 'H6', token: 'type-6', size: 14 }
+				];
+				const modes = [
+					{ id: 'system', name: t('RES_Docs_Styleguide_Mode_System'), text: t('RES_Docs_Styleguide_Mode_System_Text'), code: "removeAttribute('data-theme')" },
+					{ id: 'light', name: t('RES_Docs_Theme_Light'), text: t('RES_Docs_Styleguide_Mode_Light_Text'), code: 'data-theme="light"' },
+					{ id: 'dark', name: t('RES_Docs_Theme_Dark'), text: t('RES_Docs_Styleguide_Mode_Dark_Text'), code: 'data-theme="dark"' }
+				];
+				content.innerHTML = `
+					<div class="styleguide-page">
+						<section class="styleguide-hero">
+							<div class="styleguide-hero-copy">
+								<span class="styleguide-eyebrow">${t('RES_Docs_Styleguide_Eyebrow')}</span>
+								<h1>${t('RES_Docs_Styleguide_Title')}</h1>
+								<p>${t('RES_Docs_Styleguide_Intro')}</p>
+								<div class="styleguide-hero-meta"><code>@polygon/themes</code><code>CSS custom properties</code></div>
+							</div>
+							<div class="styleguide-preview">
+								<div class="styleguide-preview-bar"><i></i><i></i><i></i><span>polygon / design tokens</span></div>
+								<div class="styleguide-preview-card">
+									<span class="styleguide-preview-label">${t('RES_Docs_Styleguide_Preview_Label')}</span>
+									<h2>${t('RES_Docs_Styleguide_Type_Specimen_Title')}</h2>
+									<p>${t('RES_Docs_Styleguide_Type_Specimen_Text')}</p>
+									<po-wc-button id="styleguide-explore-button" text="${t('RES_Docs_Styleguide_Preview_Action')}" icon="icon-arrow_forward" icon-side="right" variant="primary"></po-wc-button>
+									<div class="styleguide-preview-ramp" aria-hidden="true">
+										${['theme-10', 'theme-40', 'theme-60', 'theme-80', 'theme-100', 'secondary-100'].map((token) => `<span style="--ramp-color:var(--${token})"></span>`).join('')}
+									</div>
+								</div>
+							</div>
+						</section>
+
+						<section class="styleguide-section" id="styleguide-palettes">
+							<div class="styleguide-section-heading">
+								<div>
+									<span class="styleguide-kicker">01 / CSS TOKENS</span>
+									<h2>${t('RES_Docs_Styleguide_Palette_Title')}</h2>
+									<p>${t('RES_Docs_Styleguide_Palette_Text')}</p>
+								</div>
+								<div class="styleguide-current-mode"><span class="styleguide-live-dot"></span>${t('RES_Docs_Theme')} <strong data-current-theme></strong></div>
+							</div>
+							<div class="styleguide-palette-grid">
+								${ramps.map(({ prefix, tokens }) => `
+									<article class="styleguide-palette">
+										<div class="styleguide-palette-head"><h3>--${prefix}</h3><code>${tokens.length} tokens</code></div>
+										<div class="styleguide-token-ramp">
+											${tokens.map((token) => `<div class="styleguide-token"><span class="styleguide-token-color" style="--token-color:var(--${token})"></span><code>--${token}</code><span class="styleguide-token-value" data-token-value="${token}"></span></div>`).join('')}
+										</div>
+									</article>`).join('')}
+							</div>
+						</section>
+
+						<section class="styleguide-section">
+							<div class="styleguide-section-heading">
+								<div><span class="styleguide-kicker">02 / TYPE</span><h2>${t('RES_Docs_Styleguide_Type_Title')}</h2><p>${t('RES_Docs_Styleguide_Type_Text')}</p></div>
+							</div>
+							<div class="styleguide-type-scale">
+								${typeScale.map(({ level, token, size }) => `
+									<div class="styleguide-type-row">
+										<div class="styleguide-type-meta"><strong>${level}</strong><code>$${token} · ${size}px</code></div>
+										<p class="styleguide-type-sample" style="--type-size:${size}px">${t('RES_Docs_Styleguide_Type_Specimen_Title')}</p>
+									</div>`).join('')}
+								<div class="styleguide-type-body">
+									<div class="styleguide-type-meta"><strong>BODY</strong><code>Roboto · $type-5 · 16px</code></div>
+									<p>${t('RES_Docs_Styleguide_Type_Specimen_Text')}</p>
+								</div>
+							</div>
+						</section>
+
+						<section class="styleguide-section">
+							<div class="styleguide-section-heading">
+								<div><span class="styleguide-kicker">03 / COLOR SCHEME</span><h2>${t('RES_Docs_Styleguide_Modes_Title')}</h2><p>${t('RES_Docs_Styleguide_Modes_Text')}</p></div>
+							</div>
+							<div class="styleguide-mode-list">
+								${modes.map(({ id, name, text, code }) => `
+									<article class="styleguide-mode-card" data-mode="${id}">
+										<span class="styleguide-mode-mark" aria-hidden="true"></span>
+										<div><h3>${name}</h3><p>${text}</p></div>
+										<code>${code}</code>
+									</article>`).join('')}
+							</div>
+						</section>
+					</div>`;
+				updateStyleguideTokens();
+				$('#styleguide-explore-button').addEventListener('click', () => {
+					const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+					$('#styleguide-palettes').scrollIntoView({ behavior, block: 'start' });
+				});
+			}
+
+			function updateStyleguideTokens() {
+				const styles = getComputedStyle(document.documentElement);
+				content.querySelectorAll('[data-token-value]').forEach((element) => {
+					element.textContent = styles.getPropertyValue(`--${element.dataset.tokenValue}`).trim();
+				});
+				const currentMode = content.querySelector('[data-current-theme]');
+				if (currentMode) {
+					const mode = document.documentElement.dataset.theme;
+					currentMode.textContent = t(mode === 'light' ? 'RES_Docs_Theme_Light' : mode === 'dark' ? 'RES_Docs_Theme_Dark' : 'RES_Docs_Styleguide_Mode_System');
+				}
+			}
+
 			function renderGettingStarted() {
 				const section = (title, text, source, id) => `
 					<section class="setup-step"${id ? ` id="${id}"` : ''}>
@@ -1834,9 +2052,11 @@
 				const path = currentRoute();
 				const component = components.find((c) => c.route === path);
 				const gettingStarted = path === 'getting-started';
-				const activeRoute = component || gettingStarted ? path : '';
+				const styleguide = path === 'styleguide';
+				const activeRoute = component || gettingStarted || styleguide ? path : '';
 				document.querySelectorAll('.nav-link:not([data-section])').forEach((a) => a.classList.toggle('active', a.dataset.route === activeRoute));
 				if (gettingStarted) renderGettingStarted();
+				else if (styleguide) renderStyleguide();
 				else if (component) renderComponent(component);
 				else renderHome();
 				contentScroll.scrollTop = 0;
@@ -1912,8 +2132,12 @@
 			themeToggle.value = selectedTheme();
 			if (explicitTheme) document.documentElement.dataset.theme = explicitTheme;
 			else document.documentElement.removeAttribute('data-theme');
+			updateStyleguideTokens();
 			systemTheme.addEventListener('change', () => {
-				if (!explicitTheme) themeToggle.value = selectedTheme();
+				if (!explicitTheme) {
+					themeToggle.value = selectedTheme();
+					updateStyleguideTokens();
+				}
 			});
 
 			function syncUrl() {
@@ -1926,6 +2150,7 @@
 			themeToggle.addEventListener('poChange', (e) => {
 				explicitTheme = e.detail.value;
 				document.documentElement.dataset.theme = explicitTheme;
+				updateStyleguideTokens();
 				syncUrl();
 			});
 			document.addEventListener('frameworkchange', syncUrl);
