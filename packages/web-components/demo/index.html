@@ -96,7 +96,8 @@
 			.setup-step { margin-bottom: 32px; }
 			.setup-step .section-title { margin: 0 0 8px; }
 			.setup-step p { max-width: 860px; margin: 0 0 14px; color: var(--grey-8); line-height: 1.6; }
-			.setup-step pre { max-width: 860px; }
+			.setup-step .setup-code { position: relative; max-width: 860px; }
+			.setup-step .setup-code > .copy { top: 14px; }
 			.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 			.feature { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 12px; padding: 24px; border-radius: 14px; background: var(--grey-1); border: 1px solid var(--grey-4); }
 			.feature i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--theme-10); color: var(--theme-100); font-size: 22px; }
@@ -151,7 +152,7 @@
 			.log { margin: 0 24px 20px; padding: 10px 14px; border-radius: 8px; background: var(--grey-2); font: 12px ui-monospace, monospace; color: var(--grey-8); white-space: pre-wrap; }
 			.log:empty { display: none; }
 
-			.code { position: relative; border-top: 1px solid var(--grey-4); }
+			.code { position: relative; }
 			.code-toggle {
 				all: unset; display: flex; align-items: center; gap: 6px; width: 100%; box-sizing: border-box;
 				padding: 12px 24px; font-size: 13px; font-weight: 500; color: var(--grey-8); cursor: pointer;
@@ -168,14 +169,20 @@
 				word-break: normal; overflow-wrap: normal;
 			}
 			pre code { display: block; width: auto; padding: 0; font: inherit; color: inherit; white-space: pre; background: transparent; border-radius: 0; }
-			.code pre { border-radius: 0; max-height: 420px; }
-			.copy {
-				all: unset; position: absolute; right: 28px; top: 54px;
-				padding: 4px 10px; border-radius: 6px; font: 12px Roboto, sans-serif;
-				color: #d6e2f3; background: rgb(255 255 255 / 0.08); cursor: pointer;
+			.code pre { max-height: 420px; }
+			.code > .copy, .setup-code > .copy {
+				position: absolute; top: 54px; right: 28px; z-index: 1;
+				opacity: 0; pointer-events: none; transition: opacity 0.15s ease;
 			}
-			.copy:hover { background: rgb(255 255 255 / 0.16); }
-			.pg-code .copy { top: 14px; }
+			.code:hover > .copy, .code:focus-within > .copy, .setup-code:hover > .copy, .setup-code:focus-within > .copy { opacity: 1; pointer-events: auto; }
+			.pg-code > .copy { top: 14px; }
+			.copy .po-wc-button__native,
+			.copy .po-wc-button__native:hover,
+			.copy .po-wc-button__native:active,
+			.copy .po-wc-button__native:focus-visible {
+				background-color: transparent !important;
+				border-color: transparent !important;
+			}
 			.tok-tag { color: #7fb4ff; } .tok-attr { color: #f3c77b; } .tok-str { color: #9fe0a8; } .tok-com { color: #6f819c; font-style: italic; } .tok-kw { color: #d7a6ff; }
 
 			.api { width: 100%; border-collapse: collapse; font-size: 13px; background: var(--grey-1); border: 1px solid var(--grey-4); border-radius: 14px; overflow: hidden; }
@@ -222,7 +229,7 @@
 	<body>
 		<div class="layout">
 			<aside class="sidebar" id="sidebar">
-				<a class="brand" href="#/">
+				<a class="brand" href="/" data-route="">
 					<img class="brand-logo" src="/assets/frameworks/polygon.svg" alt="Polygon">
 					<span class="brand-name">Polygon<small>Web Components</small></span>
 				</a>
@@ -232,8 +239,8 @@
 				</div>
 				<nav class="nav-group">
 					<span class="nav-title" data-i18n="RES_Docs_Nav_Overview"></span>
-					<a class="nav-link" href="#/" data-route=""><i class="icon-home"></i><span data-i18n="RES_Docs_Nav_Introduction"></span></a>
-					<a class="nav-link" href="#/getting-started" data-route="getting-started"><i class="icon-description"></i><span data-i18n="RES_Docs_Nav_Getting_Started"></span></a>
+					<a class="nav-link" href="/" data-route=""><i class="icon-home"></i><span data-i18n="RES_Docs_Nav_Introduction"></span></a>
+					<a class="nav-link" href="/getting-started" data-route="getting-started"><i class="icon-play_circle"></i><span data-i18n="RES_Docs_Nav_Getting_Started"></span></a>
 				</nav>
 				<nav class="nav-group" id="nav-components">
 					<span class="nav-title" data-i18n="RES_Docs_Nav_Components"></span>
@@ -1342,16 +1349,21 @@
 			for (const [selector, list] of [['#nav-components', basicComponents], ['#nav-containers', containerComponents]]) {
 				const nav = $(selector);
 				for (const c of list) {
-					nav.insertAdjacentHTML('beforeend', `<a class="nav-link" href="#/${c.route}" data-route="${c.route}"><i class="${c.icon}"></i>${c.name}</a>`);
+					nav.insertAdjacentHTML('beforeend', `<a class="nav-link" href="/${c.route}" data-route="${c.route}"><i class="${c.icon}"></i>${c.name}</a>`);
 				}
 			}
 
 			const homeCard = (c) =>
-				`<a class="card" href="#/${c.route}"><div class="card-preview">${c.card}</div><div><h3>${c.name}</h3><p>${c.summary}</p></div></a>`;
+				`<a class="card" href="/${c.route}" data-route="${c.route}"><div class="card-preview">${c.card}</div><div><h3>${c.name}</h3><p>${c.summary}</p></div></a>`;
+
+			function copyButton() {
+				const label = t('RES_Docs_Copy');
+				return `<po-wc-button class="copy" type="button" icon="icon-content_copy" tooltip="${label}" variant="text" color="grey" size="small"></po-wc-button>`;
+			}
 
 			function codeBlock(source) {
 				return `<details class="code"><summary class="code-toggle"><i class="icon-expand_more"></i>${t('RES_Docs_Show_Code')}</summary>
-					<button class="copy" type="button">${t('RES_Docs_Copy')}</button><pre><code>${highlight(source)}</code></pre></details>`;
+					${copyButton()}<pre><code>${highlight(source)}</code></pre></details>`;
 			}
 
 			/** Runs the example's JS scoped to its preview (document.querySelector* → preview.querySelector*). */
@@ -1397,7 +1409,7 @@
 					<h2 class="section-title">${t('RES_Docs_Nav_Containers')}</h2>
 					<div class="cards">${containerComponents.map(homeCard).join('')}</div>`;
 
-				$('#start').addEventListener('click', () => (location.hash = '#/button'));
+				$('#start').addEventListener('click', () => navigateTo('button'));
 				content.querySelectorAll('.card-radio').forEach((g) => (g.items = new Function(`return ${plans}`)()));
 				content.querySelectorAll('.card-select').forEach((g) => (g.items = new Function(`return ${countries}`)()));
 			}
@@ -1407,7 +1419,7 @@
 					<section class="setup-step">
 						<h2 class="section-title">${title}</h2>
 						<p>${text}</p>
-						<pre><code>${highlight(source)}</code></pre>
+						<div class="setup-code">${copyButton()}<pre><code>${highlight(source)}</code></pre></div>
 					</section>`;
 				const vanillaExample = [
 					'<link rel="stylesheet" href="/node_modules/@polygon/themes-css/css/index.css" />',
@@ -1507,7 +1519,7 @@
 					<div class="pg-controls"><h3>${t('RES_Docs_Playground_Properties')}</h3>${pg.controls.map(field).join('')}</div>
 					<div class="pg-stage">
 						<div class="preview pg-preview"></div>
-						<div class="code pg-code"><button class="copy" type="button">${t('RES_Docs_Copy')}</button><pre><code></code></pre></div>
+						<div class="code pg-code">${copyButton()}<pre><code></code></pre></div>
 					</div>`;
 
 				const update = () => {
@@ -1578,8 +1590,15 @@
 				});
 			}
 
+			const currentRoute = () => location.pathname.replace(/^\/+|\/+$/g, '');
+			const routeUrl = (path) => `${path ? `/${path}` : '/'}${location.search}`;
+			function navigateTo(path) {
+				history.pushState(null, '', routeUrl(path));
+				route();
+			}
+
 			function route() {
-				const path = location.hash.replace(/^#\/?/, '');
+				const path = currentRoute();
 				const component = components.find((c) => c.route === path);
 				const gettingStarted = path === 'getting-started';
 				const activeRoute = component || gettingStarted ? path : '';
@@ -1590,7 +1609,18 @@
 				contentScroll.scrollTop = 0;
 			}
 
-			window.addEventListener('hashchange', route);
+			if (location.hash) {
+				const legacyRoute = location.hash.replace(/^#\/?/, '').replace(/\/+$/g, '');
+				history.replaceState(null, '', routeUrl(legacyRoute));
+			}
+			document.addEventListener('click', (event) => {
+				if (!(event.target instanceof Element)) return;
+				const link = event.target.closest('a[data-route]');
+				if (!link || event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+				event.preventDefault();
+				navigateTo(link.dataset.route);
+			});
+			window.addEventListener('popstate', route);
 			route();
 			ready = true;
 
@@ -1644,7 +1674,7 @@
 
 			function syncUrl() {
 				const params = new URLSearchParams({ fw: framework, v: versionSelect.value, lang: langSelect.value, theme: isDark() ? 'dark' : 'light' });
-				history.replaceState(null, '', `${location.pathname}?${params}${location.hash}`);
+				history.replaceState(null, '', `${location.pathname}?${params}`);
 			}
 			langSelect.addEventListener('poChange', syncUrl);
 			versionSelect.addEventListener('poChange', syncUrl);
@@ -1669,7 +1699,7 @@
 				document.dispatchEvent(new CustomEvent('frameworkchange', { detail: { framework } }));
 			});
 			document.addEventListener('frameworkchange', () => {
-				const component = components.find((c) => c.route === location.hash.replace(/^#\/?/, ''));
+				const component = components.find((c) => c.route === currentRoute());
 				if (!component) return renderHome();
 				content.querySelectorAll('.example').forEach((section) => {
 					const ex = component.examples[section.dataset.index];
@@ -1683,8 +1713,13 @@
 				const copy = e.target.closest('.copy');
 				if (!copy) return;
 				await navigator.clipboard.writeText(copy.nextElementSibling.textContent);
-				copy.textContent = t('RES_Docs_Copied');
-				setTimeout(() => (copy.textContent = t('RES_Docs_Copy')), 1500);
+				const copiedLabel = t('RES_Docs_Copied');
+				copy.icon = 'icon-check';
+				copy.tooltip = copiedLabel;
+				setTimeout(() => {
+					copy.icon = 'icon-content_copy';
+					copy.tooltip = t('RES_Docs_Copy');
+				}, 1500);
 			});
 			// #endregion
 		</script>
