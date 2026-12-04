@@ -174,9 +174,28 @@
 			.styleguide-preview-card h2 { margin: 18px 0 6px; font: 600 21px Poppins, sans-serif; }
 			.styleguide-preview-card p { margin: 0 0 16px; color: var(--grey-7); font-size: 13px; line-height: 1.5; }
 			.styleguide-preview-card po-wc-button { display: inline-block; }
-			.home-preview-frameworks { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 7px; margin: 18px 0 0; padding: 0; list-style: none; }
-			.home-preview-frameworks li { display: flex; align-items: center; justify-content: center; gap: 5px; min-width: 0; padding: 8px 5px; border: 1px solid var(--grey-4); border-radius: 8px; background: var(--grey-2); color: var(--grey-8); font-size: 10px; white-space: nowrap; }
-			.home-preview-frameworks img { width: 15px; height: 15px; object-fit: contain; }
+			.home-preview-card { text-align: center; }
+			.home-preview-card .styleguide-preview-label { justify-content: center; }
+			.home-preview-card h2 { margin: 4px 0 6px; }
+			.home-preview-card p { max-width: 290px; margin-right: auto; margin-left: auto; }
+			.home-atom { position: relative; isolation: isolate; display: grid; place-items: center; width: min(100%, 228px); height: 220px; margin: 0 auto 4px; }
+			.home-atom::before { content: ''; position: absolute; inset: 14%; z-index: -1; border-radius: 50%; background: radial-gradient(circle, var(--theme-10), transparent 70%); }
+			.home-atom-orbit { position: absolute; top: 50%; left: 50%; width: 90%; height: 66%; border: 1.5px solid color-mix(in srgb, var(--theme-100) 38%, transparent); border-radius: 50%; transform: translate(-50%, -50%) rotate(var(--orbit-angle)); animation: home-atom-orbit var(--orbit-duration) linear infinite; }
+			.home-atom-orbit--first { --orbit-angle: 0deg; --orbit-duration: 20s; }
+			.home-atom-orbit--second { --orbit-angle: 60deg; --orbit-duration: 26s; }
+			.home-atom-orbit--third { --orbit-angle: 120deg; --orbit-duration: 32s; }
+			.home-atom-satellite { position: absolute; top: 0; left: 50%; display: grid; place-items: center; width: 42px; height: 42px; padding: 8px; border: 1px solid rgb(255 255 255 / 0.9); border-radius: 14px; background: #fff; box-shadow: 0 5px 16px rgb(4 32 74 / 0.18); transform: translate(-50%, -50%); animation: home-atom-counterspin var(--orbit-duration) linear infinite; }
+			.home-atom-satellite--opposite { top: 100%; }
+			.home-atom-satellite img { display: block; width: 100%; height: 100%; object-fit: contain; }
+			.home-atom-core { display: grid; place-items: center; width: 76px; height: 76px; border: 1px solid rgb(255 255 255 / 0.9); border-radius: 50%; background: linear-gradient(145deg, #fff, var(--theme-10)); box-shadow: 0 8px 28px color-mix(in srgb, var(--theme-100) 24%, transparent), inset 0 0 0 6px rgb(255 255 255 / 0.72); }
+			.home-atom-core img { width: 40px; height: 40px; border-radius: 10px; box-shadow: 0 2px 6px rgb(4 32 74 / 0.16); }
+			@keyframes home-atom-orbit {
+				from { transform: translate(-50%, -50%) rotate(var(--orbit-angle)); }
+				to { transform: translate(-50%, -50%) rotate(calc(var(--orbit-angle) + 360deg)); }
+			}
+			@keyframes home-atom-counterspin {
+				to { transform: translate(-50%, -50%) rotate(-360deg); }
+			}
 			.styleguide-preview-ramp { display: flex; gap: 5px; margin-top: 18px; }
 			.styleguide-preview-ramp span { flex: 1; height: 7px; border-radius: 99px; background: var(--ramp-color); }
 			.styleguide-preview-card,
@@ -192,6 +211,8 @@
 				.styleguide-preview-label::before,
 				.styleguide-preview-card p,
 				.styleguide-preview-ramp span { transition: none; }
+				.home-atom-orbit,
+				.home-atom-satellite { animation: none; }
 			}
 			.styleguide-section { margin: 0 0 44px; }
 			.styleguide-section-heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 18px; }
@@ -239,7 +260,7 @@
 			@media (max-width: 640px) {
 				.hero, .styleguide-hero { min-height: 0; padding: 26px 20px; border-radius: 18px; }
 				.hero h1, .styleguide-hero h1 { font-size: 32px; }
-				.home-preview-frameworks { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+				.home-atom { width: min(100%, 210px); height: 205px; }
 				.styleguide-section-heading { align-items: flex-start; flex-direction: column; gap: 12px; }
 				.styleguide-type-scale { padding-right: 16px; padding-left: 16px; }
 				.styleguide-type-row, .styleguide-type-body { grid-template-columns: 70px minmax(0, 1fr); gap: 12px; }
@@ -1533,19 +1554,24 @@
 						</div>
 						<div class="styleguide-preview home-preview">
 							<div class="styleguide-preview-bar"><i></i><i></i><i></i><span>polygon / web components</span></div>
-							<div class="styleguide-preview-card">
+							<div class="styleguide-preview-card home-preview-card">
 								<span class="styleguide-preview-label">${t('RES_Docs_Hero_Preview_Label')}</span>
+								<div class="home-atom" aria-hidden="true">
+									<div class="home-atom-orbit home-atom-orbit--first">
+										<span class="home-atom-satellite"><img src="/assets/frameworks/javascript.svg" alt=""></span>
+									</div>
+									<div class="home-atom-orbit home-atom-orbit--second">
+										<span class="home-atom-satellite"><img src="/assets/frameworks/react.svg" alt=""></span>
+										<span class="home-atom-satellite home-atom-satellite--opposite"><img src="/assets/frameworks/vue.svg" alt=""></span>
+									</div>
+									<div class="home-atom-orbit home-atom-orbit--third">
+										<span class="home-atom-satellite"><img src="/assets/frameworks/angular.svg" alt=""></span>
+									</div>
+									<div class="home-atom-core"><img src="/assets/frameworks/polygon.svg" alt=""></div>
+								</div>
 								<h2>${t('RES_Docs_Hero_Preview_Title')}</h2>
 								<p>${t('RES_Docs_Hero_Preview_Text')}</p>
 								<po-wc-button id="hero-explore-styleguide" text="${t('RES_Docs_Styleguide_Preview_Action')}" icon="icon-arrow_forward" icon-side="right" variant="primary"></po-wc-button>
-								<ul class="home-preview-frameworks">
-									${[
-										{ name: 'JavaScript', icon: 'javascript' },
-										{ name: 'React', icon: 'react' },
-										{ name: 'Angular', icon: 'angular' },
-										{ name: 'Vue', icon: 'vue' }
-									].map(({ name, icon }) => `<li><img src="/assets/frameworks/${icon}.svg" alt="">${name}</li>`).join('')}
-								</ul>
 							</div>
 						</div>
 					</section>
