@@ -13,6 +13,7 @@
 			* { box-sizing: border-box; }
 			html, body { margin: 0; height: 100%; }
 			body {
+				overflow: visible;
 				font-family: Roboto, sans-serif;
 				color: var(--grey-9);
 				background: var(--grey-3);
@@ -23,9 +24,12 @@
 			:not(pre) > code { display: inline; width: auto; padding: 2px 6px; border-radius: 4px; background: var(--theme-10); color: var(--theme-highlight); }
 
 			/* #region Layout */
-			.layout { display: grid; grid-template-columns: 272px 1fr; min-height: 100vh; }
+			.layout {
+				display: grid; grid-template-columns: 272px 1fr; grid-template-rows: minmax(0, 1fr);
+				height: 100vh; height: 100dvh; overflow: hidden;
+			}
 			.sidebar {
-				position: sticky; top: 0; height: 100vh; overflow-y: auto;
+				position: sticky; top: 0; height: 100vh; height: 100dvh; min-height: 0; overflow-y: auto;
 				display: flex; flex-direction: column; gap: 24px;
 				padding: 24px 16px;
 				background: var(--grey-1);
@@ -49,9 +53,9 @@
 			.nav-link.active i { color: var(--theme-100); }
 			.sidebar-footer { margin-top: auto; padding: 0 12px; font-size: 12px; color: var(--grey-6); }
 
-			.main { min-width: 0; }
+			.main { display: flex; flex-direction: column; min-width: 0; min-height: 0; }
 			.topbar {
-				position: sticky; top: 0; z-index: 10;
+				position: relative; z-index: 10; flex: none;
 				display: flex; justify-content: flex-end; align-items: center; gap: 20px;
 				padding: 12px 40px;
 				background: color-mix(in srgb, var(--grey-1) 85%, transparent);
@@ -61,6 +65,7 @@
 			}
 			.topbar-field { display: flex; align-items: center; gap: 6px; }
 			.topbar-field po-wc-single-select-box { width: 9rem; }
+			.content-scroll { flex: 1; min-height: 0; overflow-y: auto; }
 			.content { max-width: 1080px; margin: 0 auto; padding: 40px; }
 			/* #endregion */
 
@@ -253,7 +258,9 @@
 					</div>
 					<po-wc-segmented-control id="theme-toggle" data-i18n-label="RES_Docs_Theme"></po-wc-segmented-control>
 				</header>
-				<main class="content" id="content"></main>
+				<div class="content-scroll" id="content-scroll">
+					<main class="content" id="content"></main>
+				</div>
 			</div>
 		</div>
 
@@ -1193,6 +1200,7 @@
 
 			// #region Rendering
 			const content = $('#content');
+			const contentScroll = $('#content-scroll');
 			const FRAMEWORK_KEY = 'po-wc-docs:framework';
 			let framework = 'vanillajs';
 			const FRAMEWORKS = ['vanillajs', 'react', 'angular', 'vue'];
@@ -1579,7 +1587,7 @@
 				if (gettingStarted) renderGettingStarted();
 				else if (component) renderComponent(component);
 				else renderHome();
-				window.scrollTo(0, 0);
+				contentScroll.scrollTop = 0;
 			}
 
 			window.addEventListener('hashchange', route);
