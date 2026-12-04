@@ -18,17 +18,7 @@ const compile = (file) => sass.compile(join(themesDir, file), { style: 'compress
 writeFileSync(join(cssOut, 'index.css'), compile('index.scss'));
 writeFileSync(join(cssOut, 'po-light.css'), compile('po-light.scss'));
 writeFileSync(join(cssOut, 'po-dark.css'), compile('po-dark.scss'));
-writeFileSync(
-	join(cssOut, 'base.css'),
-	sass.compileString(
-		`
-		@use 'styles/fonts';
-		@use 'styles/beaterial';
-		`,
-		{ loadPaths: [themesDir], style: 'compressed' }
-	).css
-);
 
 cpSync(join(themesDir, 'assets/icons'), join(assetsOut, 'icons'), { recursive: true });
 
-console.log('[themes-css] Generated index, light/dark themes, base CSS, and icon assets.');
+console.log('[themes-css] Generated index, light/dark themes, and icon assets.');

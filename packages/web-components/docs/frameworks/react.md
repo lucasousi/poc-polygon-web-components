@@ -8,7 +8,7 @@ Works with **React 19+** (native custom element support) and, with more code, wi
 
 ```tsx
 // main.tsx
-import '@polygon/themes-css/css/base.css';
+import '@polygon/themes-css/css/index.css';
 import '@polygon/themes-css/css/po-light.css';
 import { defineCustomElements } from '@polygon/web-components/loader';
 import { createRoot } from 'react-dom/client';

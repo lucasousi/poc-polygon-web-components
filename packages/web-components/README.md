@@ -19,7 +19,7 @@
 ## Usage (plain HTML / CDN)
 
 ```html
-<link rel="stylesheet" href=".../@polygon/themes-css/css/base.css" /> <!-- fonts + icons; not needed inside the Polygon shell -->
+<link rel="stylesheet" href=".../@polygon/themes-css/css/index.css" /> <!-- shared global styles; not needed inside the Polygon shell -->
 <link rel="stylesheet" href=".../@polygon/themes-css/css/po-light.css" /> <!-- or po-dark.css -->
 <script type="module" src=".../@polygon/web-components/dist/po-wc/po-wc.esm.js"></script>
 

@@ -433,7 +433,7 @@ O wrapper Angular acessa `internals` via `inject(ElementRef).nativeElement`, por
   - `peerDependencies: { "@angular/core" }`, que o npm 7+ **instala automaticamente**: uma app React que instale o themes leva o Angular junto;
   - `package.json` publicado com `"main": "public-api.ts"` (arquivo inexistente no `dist`), `tslib` e `fesm2022/` para um único enum.
 
-  Proposta: `tsc` para o enum + script de cópia dos SCSS/assets, `package.json` escrito à mão (sem peer deps, `exports` com `"./*"` para os deep imports de SCSS) e, opcionalmente, CSS compilado (`css/po-light.css`, `css/po-dark.css`, `css/po-base.css`) como fonte única de tema para as duas suítes. **Manter o layout publicado idêntico** (`index.scss`, `po-light.scss`, `styles/`, `assets/icons`), porque os produtos referenciam esses caminhos no `angular.json` deles. Validar com diff da lista de arquivos do `dist` antigo vs. novo + `build:components`.
+  Proposta: `tsc` para o enum + script de cópia dos SCSS/assets, `package.json` escrito à mão (sem peer deps, `exports` com `"./*"` para os deep imports de SCSS) e, opcionalmente, CSS compilado (`css/index.css`, `css/po-light.css`, `css/po-dark.css`) como fonte única de tema para as duas suítes. **Manter o layout publicado idêntico** (`index.scss`, `po-light.scss`, `styles/`, `assets/icons`), porque os produtos referenciam esses caminhos no `angular.json` deles. Validar com diff da lista de arquivos do `dist` antigo vs. novo + `build:components`.
 
 ## Comparação futura: Lit / Stencil
 

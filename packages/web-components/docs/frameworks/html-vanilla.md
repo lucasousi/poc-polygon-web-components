@@ -14,7 +14,7 @@ Serve the package folder (CDN, product assets or `node_modules`) and include:
 <!doctype html>
 <html lang="en-US">
 	<head>
-		<link rel="stylesheet" href="/vendor/@polygon/themes-css/css/base.css" />
+		<link rel="stylesheet" href="/vendor/@polygon/themes-css/css/index.css" />
 		<link rel="stylesheet" href="/vendor/@polygon/themes-css/css/po-light.css" id="po-theme" />
 		<script type="module" src="/vendor/@polygon/web-components/dist/po-wc/po-wc.esm.js"></script>
 	</head>
@@ -24,13 +24,13 @@ Serve the package folder (CDN, product assets or `node_modules`) and include:
 </html>
 ```
 
-`po-wc.esm.js` registers every tag and loads each component's code **only when its tag appears** on the page. Chunks are resolved relative to the script itself, so the whole `dist/po-wc/` folder must be served. `base.css` references `../assets/icons/`, so serve the complete `@polygon/themes-css` package layout, including both `css/` and `assets/`.
+`po-wc.esm.js` registers every tag and loads each component's code **only when its tag appears** on the page. Chunks are resolved relative to the script itself, so the whole `dist/po-wc/` folder must be served. `index.css` references `../assets/icons/`, so serve the complete `@polygon/themes-css` package layout, including both `css/` and `assets/`.
 
 ### With a bundler (Vite, webpack...)
 
 ```js
 // main.js
-import '@polygon/themes-css/css/base.css';
+import '@polygon/themes-css/css/index.css';
 import '@polygon/themes-css/css/po-light.css';
 import { defineCustomElements } from '@polygon/web-components/loader';
 

@@ -5,7 +5,7 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>Polygon Web Components</title>
 
-		<link rel="stylesheet" href="/theme/base.css" />
+		<link rel="stylesheet" href="/theme/index.css" />
 		<link rel="stylesheet" href="/theme/po-light.css" id="theme" />
 		<script type="module" src="/build/po-wc.esm.js"></script>
 
@@ -20,7 +20,7 @@
 			}
 			a { color: var(--theme-100); }
 			code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.85em; }
-			:not(pre) > code { padding: 2px 6px; border-radius: 4px; background: var(--theme-10); color: var(--theme-highlight); }
+			:not(pre) > code { display: inline; width: auto; padding: 2px 6px; border-radius: 4px; background: var(--theme-10); color: var(--theme-highlight); }
 
 			/* #region Layout */
 			.layout { display: grid; grid-template-columns: 272px 1fr; min-height: 100vh; }
@@ -81,7 +81,8 @@
 			.hero h1 { margin: 16px 0 12px; font: 600 40px/1.15 Poppins, sans-serif; max-width: 640px; }
 			.hero p { margin: 0 0 28px; max-width: 600px; font-size: 16px; line-height: 1.6; opacity: 0.9; }
 			.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-			.hero pre { margin: 28px 0 0; max-width: 620px; }
+			.hero pre { margin: 28px 0 0 -24px; width: min(650px, calc(100% + 48px)); }
+			.hero pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
 
 			.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 24px 0 40px; }
 			.stat { padding: 20px; border-radius: 14px; background: var(--grey-1); border: 1px solid var(--grey-4); }
@@ -157,7 +158,9 @@
 				font: 13px/1.6 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
 				tab-size: 2;
 				border-radius: 10px;
+				word-break: normal; overflow-wrap: normal;
 			}
+			pre code { display: block; width: auto; padding: 0; font: inherit; color: inherit; white-space: pre; background: transparent; border-radius: 0; }
 			.code pre { border-radius: 0; max-height: 420px; }
 			.copy {
 				all: unset; position: absolute; right: 28px; top: 54px;
@@ -1396,8 +1399,12 @@
 							<po-wc-button id="start" text="${t('RES_Docs_Browse_Components')}" icon="icon-arrow_forward" icon-side="right" variant="secondary"></po-wc-button>
 						</div>
 						<pre><code>${highlight(setups[framework] ?? dedent(`
-							<link rel="stylesheet" href="theme/po-light.css" />
-							<script type="module" src="dist/po-wc/po-wc.esm.js"></` + `script>
+							<link rel="stylesheet" href="/node_modules/@polygon/themes-css/css/index.css" />
+							<link rel="stylesheet" href="/node_modules/@polygon/themes-css/css/po-light.css" />
+							<script
+								type="module"
+								src="/node_modules/@polygon/web-components/dist/po-wc/po-wc.esm.js"
+							></` + `script>
 
 							<po-wc-input label="Email" type="email" required></po-wc-input>`))}</code></pre>
 					</section>
