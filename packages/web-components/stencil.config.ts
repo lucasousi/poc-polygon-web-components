@@ -8,7 +8,7 @@ import { resolve } from 'node:path';
 /** Theme CSS and assets are built by @polygon/themes-css. */
 const demoDir = resolve(__dirname, 'demo');
 const demoCopyTasks = [
-	{ src: resolve(__dirname, '../../node_modules/@polygon/themes-css/css'), dest: 'theme' },
+	{ src: resolve(__dirname, '../../node_modules/@polygon/themes-css/index.css'), dest: 'index.css' },
 	{ src: resolve(__dirname, '../../node_modules/@polygon/themes-css/assets'), dest: 'assets' },
 	{ src: resolve(demoDir, 'assets/frameworks'), dest: 'assets/frameworks' },
 	{ src: resolve(demoDir, 'i18n'), dest: 'i18n' }

@@ -4,12 +4,12 @@
   "description": "Compiled CSS and assets from @polygon/themes.",
   "type": "module",
   "exports": {
-    "./css/*": "./css/*",
+    "./index.css": "./index.css",
     "./assets/*": "./assets/*",
     "./package.json": "./package.json"
   },
   "files": [
-    "css/",
+    "index.css",
     "assets/"
   ],
   "sideEffects": [

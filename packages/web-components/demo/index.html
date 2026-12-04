@@ -5,8 +5,7 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>Polygon Web Components</title>
 
-		<link rel="stylesheet" href="/theme/index.css" />
-		<link rel="stylesheet" href="/theme/po-light.css" id="theme" />
+		<link rel="stylesheet" href="/index.css" />
 		<script type="module" src="/build/po-wc.esm.js"></script>
 
 		<style>
@@ -1433,8 +1432,7 @@
 					'<head>',
 					'\t<meta charset="utf-8" />',
 					'\t<meta name="viewport" content="width=device-width, initial-scale=1" />',
-					'\t<link rel="stylesheet" href="/node_modules/@polygon/themes-css/css/index.css" />',
-					'\t<link rel="stylesheet" href="/node_modules/@polygon/themes-css/css/po-light.css" />',
+					'\t<link rel="stylesheet" href="/node_modules/@polygon/themes-css/index.css" />',
 					'\t<script type="module" src="/node_modules/@polygon/web-components/dist/po-wc/po-wc.esm.js"></' + 'script>',
 					'</head>',
 					'<body>',
@@ -1443,10 +1441,7 @@
 					'</' + 'body>',
 					'</' + 'html>'
 				].join('\n');
-				const styles = [
-					"import '@polygon/themes-css/css/index.css';",
-					"import '@polygon/themes-css/css/po-light.css';"
-				].join('\n');
+				const styles = "import '@polygon/themes-css/index.css';";
 				const frameworkSetup = {
 					vanillajs: {
 						styles,
@@ -1486,8 +1481,7 @@
 						styles: [
 							'// angular.json',
 							'"styles": [',
-							'\t"node_modules/@polygon/themes-css/css/index.css",',
-							'\t"node_modules/@polygon/themes-css/css/po-light.css"',
+							'\t"node_modules/@polygon/themes-css/index.css"',
 							']'
 						].join('\n'),
 						initialize: [
@@ -1570,6 +1564,7 @@
 								<po-wc-tab tab-id="no-bundler" label="${t('RES_Docs_Getting_Started_Vanilla_Title')}">
 									<section class="setup-step">
 										<p>${t('RES_Docs_Getting_Started_Vanilla_Description')}</p>
+										<p>${t('RES_Docs_Getting_Started_Styles_Text')}</p>
 										<p>${t('RES_Docs_Getting_Started_Vanilla_Text')}</p>
 										<div class="setup-code">${copyButton()}<pre><code>${highlight(vanillaExample)}</code></pre></div>
 									</section>
@@ -1800,21 +1795,29 @@
 			versionSelect.value = versionSelect.items.find((i) => i.value === urlParams.get('v'))?.value ?? '0.1.0';
 
 			const themeToggle = $('#theme-toggle');
-			const isDark = () => themeToggle.value === 'dark';
-			const applyTheme = (dark) => ($('#theme').href = `/theme/po-${dark ? 'dark' : 'light'}.css`);
-			if (urlParams.get('theme') === 'dark') {
-				themeToggle.value = 'dark';
-				applyTheme(true);
-			}
-			themeToggle.addEventListener('poChange', (e) => applyTheme(e.detail.value === 'dark'));
+			const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+			let explicitTheme = urlParams.get('theme');
+			if (explicitTheme !== 'light' && explicitTheme !== 'dark') explicitTheme = null;
+			const selectedTheme = () => explicitTheme ?? (systemTheme.matches ? 'dark' : 'light');
+			themeToggle.value = selectedTheme();
+			if (explicitTheme) document.documentElement.dataset.theme = explicitTheme;
+			else document.documentElement.removeAttribute('data-theme');
+			systemTheme.addEventListener('change', () => {
+				if (!explicitTheme) themeToggle.value = selectedTheme();
+			});
 
 			function syncUrl() {
-				const params = new URLSearchParams({ fw: framework, v: versionSelect.value, lang: langSelect.value, theme: isDark() ? 'dark' : 'light' });
+				const params = new URLSearchParams({ fw: framework, v: versionSelect.value, lang: langSelect.value });
+				if (explicitTheme) params.set('theme', explicitTheme);
 				history.replaceState(null, '', `${location.pathname}?${params}`);
 			}
 			langSelect.addEventListener('poChange', syncUrl);
 			versionSelect.addEventListener('poChange', syncUrl);
-			themeToggle.addEventListener('poChange', syncUrl);
+			themeToggle.addEventListener('poChange', (e) => {
+				explicitTheme = e.detail.value;
+				document.documentElement.dataset.theme = explicitTheme;
+				syncUrl();
+			});
 			document.addEventListener('frameworkchange', syncUrl);
 			syncUrl();
 

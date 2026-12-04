@@ -13,8 +13,7 @@
 O objetivo é o mesmo da POC com `@angular/elements`: entregar componentes Polygon que qualquer aplicação (React, Vue, Angular de outra versão, HTML puro, legado) consiga usar com uma tag HTML, **sem configurar nada**:
 
 ```html
-<link rel="stylesheet" href="https://cdn.../@polygon/themes-css/css/index.css" />
-<link rel="stylesheet" href="https://cdn.../@polygon/themes-css/css/po-light.css" />
+<link rel="stylesheet" href="https://cdn.../@polygon/themes-css/index.css" />
 <script type="module" src="https://cdn.../@polygon/web-components/po-wc/po-wc.esm.js"></script>
 
 <form>
@@ -39,7 +38,7 @@ Há um objetivo a mais: **integrar com Angular Forms como um input nativo** (`fo
 | Carregamento | **Lazy nativo do Stencil** (output `dist`): `po-wc.esm.js` registra todas as tags e cada uma baixa sua implementação ao aparecer |
 | CSS | **`scoped: true`** (encapsulamento emulado, sem shadow root) como padrão. Shadow DOM fica como opção **por componente**, quando houver motivo (ver [seção 6](#6-css-tema-e-encapsulamento)) |
 | Classes internas | Prefixadas por componente (`po-wc-switch__track`, `po-wc-switch--small`). **Não são API pública** |
-| CSS global | `@polygon/themes-css`: `index.css` (estilos globais, fontes e ícones) + `po-light.css` / `po-dark.css` (tokens). Dentro da shell Polygon, `index.css` já vem de `@polygon/themes` |
+| CSS global | `@polygon/themes-css`: `index.css` inclui estilos globais, fontes, ícones e ambos os temas; segue `prefers-color-scheme` sem `data-theme`. Dentro da shell Polygon, os estilos já vêm de `@polygon/themes` |
 | Formulários | **Form-associated** (`formAssociated: true` + `@AttachInternals()`) + value accessors **gerados** para Angular |
 | i18n | Dicionários embutidos por locale em `@stencil/store`; idioma via atributo `lang` (igual à proposta NG) |
 | Eventos | Prefixados (`poChange`, `poInput`, `poBlur`) para não colidir com eventos nativos (ver [seção 3.1](#31-contrato-público-proposta)) |
@@ -362,7 +361,7 @@ dist/@polygon/web-components/
   package.json
 ```
 
-O CSS partilhado é distribuído separadamente por `@polygon/themes-css` (`css/index.css`, `css/po-light.css` e `css/po-dark.css`).
+O CSS partilhado é distribuído separadamente por `@polygon/themes-css` (`index.css`), com estilos globais e tokens dos dois temas. `prefers-color-scheme` seleciona o tema por padrão; `data-theme="light"` ou `"dark"` força uma escolha.
 
 Fluxo (output `dist`):
 
@@ -484,14 +483,14 @@ Como o `scoped` não impede o CSS do host de alcançar o markup interno, cada co
 
 ### 6.3 Tema e tokens
 
-- **CSS custom properties**: `po-light.scss` / `po-dark.scss` já são `:root { --theme-100: ... }` e são compilados em `@polygon/themes-css/css/po-light.css` e `po-dark.css`. O light/dark em runtime continua sendo a troca de stylesheet, como hoje.
+- **CSS custom properties**: `po-light.scss` / `po-dark.scss` fornecem os tokens usados no `index.css` unificado. `data-theme="light"` / `"dark"` seleciona uma escolha explícita; sem esse atributo, o tema segue `prefers-color-scheme`.
 - **Variáveis e mixins SCSS** (`po-theme.$size-8`, `px-to-rem`, `po-media`) são usados direto via `@stencil/sass`, consumindo `@polygon/themes` **como fonte SCSS**. Não há dependência Angular nisso.
-- **CSS global**: `@polygon/themes-css/css/index.css` compila o `index.scss` de `@polygon/themes`, incluindo fontes e ícones. Dentro da shell Polygon, não é necessário porque `@polygon/themes` já carrega esses estilos.
+- **CSS global**: `@polygon/themes-css/index.css` compila o `index.scss` de `@polygon/themes`, incluindo fontes e ícones. Dentro da shell Polygon, não é necessário porque `@polygon/themes` já carrega esses estilos.
 
 ### ⚠️ Pontos de atenção de CSS
 
 1. **Seletores pela tag.** O SCSS atual usa `po-switch { ... }` com `ViewEncapsulation.None`. Na migração, o seletor raiz vira `:host` (o Stencil traduz para a classe escopada) e os modificadores viram classes prefixadas (`&:has(.switch-wrapper.distant)` → `:host(:has(.po-wc-switch--distant))` ou um atributo refletido).
-2. **Helpers globais em hosts externos.** O `@polygon/themes-css/css/index.css` publica classes globais (`.icon-*`) no documento do host. Em hosts externos elas podem colidir com classes homônimas. Avaliar gerar versões prefixadas (`.po-wc-icon-lock`) se isso acontecer.
+2. **Helpers globais em hosts externos.** O `@polygon/themes-css/index.css` publica classes globais (`.icon-*`) no documento do host. Em hosts externos elas podem colidir com classes homônimas. Avaliar gerar versões prefixadas (`.po-wc-icon-lock`) se isso acontecer.
 3. **Namespace dos tokens.** Nomes como `--grey-1` e `--theme-100` são genéricos e podem colidir com variáveis do host. Proposta: consumir com fallback, `var(--po-grey-1, var(--grey-1))`, para migrar sem quebrar.
 4. **Overlays.** Tooltip e dropdown não podem usar CDK Overlay. Usar a Popover API nativa (`popover` + top layer, que resolve z-index e overflow) + `@floating-ui/dom` para posicionamento. O popover fica no DOM do próprio componente, então os estilos escopados se aplicam sem CSS global extra.
 5. **FOUC.** O pacote não impõe uma regra global para ocultar tags não definidas; o host pode adicioná-la se a aplicação precisar desse comportamento.

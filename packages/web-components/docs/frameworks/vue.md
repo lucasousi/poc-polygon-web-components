@@ -32,8 +32,7 @@ export default defineConfig({
 
 ```ts
 // main.ts
-import '@polygon/themes-css/css/index.css';
-import '@polygon/themes-css/css/po-light.css';
+import '@polygon/themes-css/index.css';
 import { defineCustomElements } from '@polygon/web-components/loader';
 import { createApp } from 'vue';
 import App from './App.vue';

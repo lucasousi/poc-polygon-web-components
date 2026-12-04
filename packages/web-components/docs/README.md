@@ -40,20 +40,25 @@ npm install ./path/to/polygon-web-components-0.1.0.tgz
 
 ### 1. Global CSS
 
-The components rely on global CSS for the theme tokens and shared fonts/icons. Include `index.css` for the global styles from `@polygon/themes`.
+The components rely on global CSS for the theme tokens and shared fonts/icons. Import `index.css` once; it includes both themes and follows `prefers-color-scheme` unless `data-theme` explicitly selects one.
 
 | File | Contents | When to include it |
 |---|---|---|
-| `@polygon/themes-css/css/index.css` | Global styles from `@polygon/themes/index.scss`, including fonts and icons | Include for shared global styles |
-| `@polygon/themes-css/css/po-light.css` | Light theme tokens (`--theme-100`, `--grey-1`...) | One of the two themes |
-| `@polygon/themes-css/css/po-dark.css` | Dark theme tokens | One of the two themes |
+| `@polygon/themes-css/index.css` | Shared global styles, fonts/icons and light/dark theme tokens | Include once |
 
 ```html
-<link rel="stylesheet" href="node_modules/@polygon/themes-css/css/index.css" />
-<link rel="stylesheet" href="node_modules/@polygon/themes-css/css/po-light.css" />
+<link rel="stylesheet" href="node_modules/@polygon/themes-css/index.css" />
 ```
 
-To switch themes at runtime, change the `href` of the theme stylesheet. The components follow automatically, because they only read custom properties.
+To override the system preference, set `data-theme="light"` or `data-theme="dark"` on `<html>`. Remove the attribute to follow the system preference again:
+
+```js
+// Override the system preference:
+document.documentElement.dataset.theme = 'dark'; // or 'light'
+
+// Follow the system preference again:
+document.documentElement.removeAttribute('data-theme');
+```
 
 ### 2. Register the components
 
