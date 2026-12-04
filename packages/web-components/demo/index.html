@@ -358,6 +358,7 @@
 				.component-doc .code--animated::details-content { transition: none; }
 			}
 			.preview.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+			.input-validation-action { align-self: end; }
 			.preview .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
 			.log { margin: 0 24px 20px; padding: 10px 14px; border-radius: 8px; background: var(--grey-2); font: 12px ui-monospace, monospace; color: var(--grey-8); white-space: pre-wrap; }
 			.log:empty { display: none; }
@@ -792,56 +793,56 @@
 							layout: 'grid',
 							html: `
 								<po-wc-input label="Email" type="email" value="not-an-email" required></po-wc-input>
-								<po-wc-input label="Code (3 to 6 letters)" value="ab" minlength="3" maxlength="6" pattern="[A-Za-z]+"></po-wc-input>`,
+								<po-wc-input label="Code (3 to 6 letters)" value="ab" minlength="3" maxlength="6" pattern="[A-Za-z]+"></po-wc-input>
+								<po-wc-button class="input-validation-action" text="${t('RES_Docs_Input_Validation_Action')}" variant="secondary"></po-wc-button>`,
 							ng: {
-								core: ['afterNextRender', 'viewChildren'],
+								core: ['viewChildren'],
 								html: `
 									<po-wc-input label="Email" type="email" value="not-an-email" [required]="true"></po-wc-input>
-									<po-wc-input label="Code (3 to 6 letters)" value="ab" minlength="3" maxlength="6" pattern="[A-Za-z]+"></po-wc-input>`,
+									<po-wc-input label="Code (3 to 6 letters)" value="ab" minlength="3" maxlength="6" pattern="[A-Za-z]+"></po-wc-input>
+									<po-wc-button class="input-validation-action" text="${t('RES_Docs_Input_Validation_Action')}" variant="secondary" (click)="validate()"></po-wc-button>`,
 								ts: `
 									inputs = viewChildren(PoWcInput);
 
-									constructor() {
-										// show the errors right away (normally they appear after interaction)
-										afterNextRender(() => this.inputs().forEach((input) => input.reportValidity()));
+									async validate() {
+										for (const input of this.inputs()) await input.reportValidity();
 									}`
 							},
 							react: {
-								core: ['useEffect', 'useRef'],
+								core: ['useRef'],
 								html: `
 									<div ref={root}>
 										<PoWcInput label="Email" type="email" value="not-an-email" required />
 										<PoWcInput label="Code (3 to 6 letters)" value="ab" minlength={3} maxlength={6} pattern="[A-Za-z]+" />
+										<PoWcButton className="input-validation-action" text="${t('RES_Docs_Input_Validation_Action')}" variant="secondary" onClick={validate} />
 									</div>`,
 								body: `
 									const root = useRef<HTMLDivElement>(null);
 
-									// show the errors right away (normally they appear after interaction)
-									useEffect(() => {
-										root.current?.querySelectorAll('po-wc-input').forEach((input) => input.reportValidity());
-									}, []);`
+									const validate = async () => {
+										for (const input of root.current?.querySelectorAll('po-wc-input') ?? []) await input.reportValidity();
+									};`
 							},
 							vue: {
-								core: ['onMounted', 'ref'],
+								core: ['ref'],
 								html: `
 									<div ref="root">
 										<po-wc-input label="Email" type="email" value="not-an-email" :required="true" />
 										<po-wc-input label="Code (3 to 6 letters)" value="ab" :minlength="3" :maxlength="6" pattern="[A-Za-z]+" />
+										<po-wc-button class="input-validation-action" text="${t('RES_Docs_Input_Validation_Action')}" variant="secondary" @click="validate" />
 									</div>`,
 								body: `
 									const root = ref<HTMLElement>();
 
-									// show the errors right away (normally they appear after interaction)
-									onMounted(() => {
-										root.value?.querySelectorAll('po-wc-input').forEach((input) => input.reportValidity());
-									});`
+									const validate = async () => {
+										for (const input of root.value?.querySelectorAll('po-wc-input') ?? []) await input.reportValidity();
+									};`
 							},
 							js: `
-								// show the errors right away (normally they appear after interaction)
-								for (const input of document.querySelectorAll('po-wc-input')) {
-									await input.componentOnReady();
-									input.reportValidity();
-								}`
+								const button = document.querySelector('po-wc-button');
+								button.addEventListener('click', async () => {
+									for (const input of document.querySelectorAll('po-wc-input')) await input.reportValidity();
+								});`
 						},
 						{
 							get title() {
