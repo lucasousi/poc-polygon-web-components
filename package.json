@@ -7,8 +7,13 @@
   ],
   "scripts": {
     "start": "npm start -w @polygon/web-components",
+    "clean": "rimraf packages/web-components/dist packages/react/dist packages/vue/dist packages/themes-css/css packages/themes-css/assets",
+    "prebuild": "npm run clean",
     "build": "npm run build:core && npm run build:wrappers",
     "build:core": "npm run build -w @polygon/web-components",
     "build:wrappers": "npm run build -w @polygon/web-components-react -w @polygon/web-components-vue"
+  },
+  "devDependencies": {
+    "rimraf": "^6.1.4"
   }
 }
