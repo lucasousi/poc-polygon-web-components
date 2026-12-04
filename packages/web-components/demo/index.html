@@ -81,8 +81,6 @@
 			.hero h1 { margin: 16px 0 12px; font: 600 40px/1.15 Poppins, sans-serif; max-width: 640px; }
 			.hero p { margin: 0 0 28px; max-width: 600px; font-size: 16px; line-height: 1.6; opacity: 0.9; }
 			.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-			.hero pre { margin: 28px 0 0 -24px; width: min(650px, calc(100% + 48px)); }
-			.hero pre code { white-space: pre-wrap; overflow-wrap: anywhere; }
 
 			.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 24px 0 40px; }
 			.stat { padding: 20px; border-radius: 14px; background: var(--grey-1); border: 1px solid var(--grey-4); }
@@ -90,6 +88,10 @@
 			.stat span { font-size: 13px; color: var(--grey-7); }
 
 			.section-title { margin: 40px 0 16px; font: 600 20px Poppins, sans-serif; }
+			.setup-step { margin-bottom: 32px; }
+			.setup-step .section-title { margin: 0 0 8px; }
+			.setup-step p { max-width: 860px; margin: 0 0 14px; color: var(--grey-8); line-height: 1.6; }
+			.setup-step pre { max-width: 860px; }
 			.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 			.feature { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 12px; padding: 24px; border-radius: 14px; background: var(--grey-1); border: 1px solid var(--grey-4); }
 			.feature i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--theme-10); color: var(--theme-100); font-size: 22px; }
@@ -226,6 +228,7 @@
 				<nav class="nav-group">
 					<span class="nav-title" data-i18n="RES_Docs_Nav_Overview"></span>
 					<a class="nav-link" href="#/" data-route=""><i class="icon-home"></i><span data-i18n="RES_Docs_Nav_Introduction"></span></a>
+					<a class="nav-link" href="#/getting-started" data-route="getting-started"><i class="icon-description"></i><span data-i18n="RES_Docs_Nav_Getting_Started"></span></a>
 				</nav>
 				<nav class="nav-group" id="nav-components">
 					<span class="nav-title" data-i18n="RES_Docs_Nav_Components"></span>
@@ -257,16 +260,16 @@
 		<script type="module">
 			import { t, onLocaleChange, registerTranslations, getLocale } from '/build/index.esm.js';
 
-			// #region i18n (docs strings: /docs-i18n/<locale>.json, RES_Docs_*)
+			// #region i18n (demo strings: /i18n/<locale>.json, RES_Docs_*)
 			const loadedDocs = new Set();
 			async function loadDocs(locale) {
 				if (loadedDocs.has(locale)) return;
 				loadedDocs.add(locale);
 				try {
-					registerTranslations(locale, await (await fetch(`/docs-i18n/${locale}.json`)).json());
+					registerTranslations(locale, await (await fetch(`/i18n/${locale}.json`)).json());
 				} catch (error) {
 					loadedDocs.delete(locale);
-					console.warn('docs i18n', error);
+					console.warn('demo i18n', error);
 				}
 			}
 			function applyStatic() {
@@ -1314,42 +1317,6 @@
 				].join('\n');
 			}
 
-			const angularSetup = dedent(`
-				// npm i @polygon/web-components @polygon/themes-css
-				// angular.json → "styles": ["node_modules/@polygon/themes-css/css/po-light.css"]
-
-				import { Component } from '@angular/core';
-				import { PoWcInput } from '@polygon/web-components-angular';
-
-				@Component({
-					selector: 'app-root',
-					imports: [PoWcInput],
-					template: ` + BT + `<po-wc-input label="Email" type="email" [required]="true" />` + BT + `
-				})
-				export class AppComponent {}`);
-
-			const reactSetup = dedent(`
-				// npm i @polygon/web-components @polygon/themes-css
-				// import '@polygon/themes-css/css/po-light.css' once, at the app entry
-
-				import { PoWcInput } from '@polygon/web-components-react';
-
-				export function App() {
-					return <PoWcInput label="Email" type="email" required />;
-				}`);
-
-			const vueSetup = dedent(`
-				// npm i @polygon/web-components @polygon/themes-css
-				// import '@polygon/themes-css/css/po-light.css' once, at the app entry
-
-				<script setup lang="ts">
-				import { PoWcInput } from '@polygon/web-components-vue';
-				</` + `script>
-
-				<template>
-					<po-wc-input label="Email" type="email" :required="true" />
-				</template>`);
-			const setups = { angular: angularSetup, react: reactSetup, vue: vueSetup };
 			// #endregion
 
 			function vanillaSnippet(ex) {
@@ -1398,15 +1365,6 @@
 						<div class="hero-actions">
 							<po-wc-button id="start" text="${t('RES_Docs_Browse_Components')}" icon="icon-arrow_forward" icon-side="right" variant="secondary"></po-wc-button>
 						</div>
-						<pre><code>${highlight(setups[framework] ?? dedent(`
-							<link rel="stylesheet" href="/node_modules/@polygon/themes-css/css/index.css" />
-							<link rel="stylesheet" href="/node_modules/@polygon/themes-css/css/po-light.css" />
-							<script
-								type="module"
-								src="/node_modules/@polygon/web-components/dist/po-wc/po-wc.esm.js"
-							></` + `script>
-
-							<po-wc-input label="Email" type="email" required></po-wc-input>`))}</code></pre>
 					</section>
 
 					<div class="stats">
@@ -1434,6 +1392,47 @@
 				$('#start').addEventListener('click', () => (location.hash = '#/button'));
 				content.querySelectorAll('.card-radio').forEach((g) => (g.items = new Function(`return ${plans}`)()));
 				content.querySelectorAll('.card-select').forEach((g) => (g.items = new Function(`return ${countries}`)()));
+			}
+
+			function renderGettingStarted() {
+				const section = (title, text, source) => `
+					<section class="setup-step">
+						<h2 class="section-title">${title}</h2>
+						<p>${text}</p>
+						<pre><code>${highlight(source)}</code></pre>
+					</section>`;
+				const vanillaExample = [
+					'<link rel="stylesheet" href="/node_modules/@polygon/themes-css/css/index.css" />',
+					'<link rel="stylesheet" href="/node_modules/@polygon/themes-css/css/po-light.css" />',
+					'<script type="module" src="/node_modules/@polygon/web-components/dist/po-wc/po-wc.esm.js"></' + 'script>',
+					'',
+					'<po-wc-input label="Email" type="email" required></po-wc-input>'
+				].join('\n');
+
+				content.innerHTML = `
+					<header class="page-header">
+						<h1>${t('RES_Docs_Getting_Started_Title')}</h1>
+						<p>${t('RES_Docs_Getting_Started_Intro')}</p>
+					</header>
+					${section(t('RES_Docs_Getting_Started_Install_Title'), t('RES_Docs_Getting_Started_Install_Text'), 'npm i @polygon/web-components @polygon/themes-css')}
+					${section(t('RES_Docs_Getting_Started_Styles_Title'), t('RES_Docs_Getting_Started_Styles_Text'), [
+						"import '@polygon/themes-css/css/index.css';",
+						"import '@polygon/themes-css/css/po-light.css';"
+					].join('\n'))}
+					${section(t('RES_Docs_Getting_Started_Initialize_Title'), t('RES_Docs_Getting_Started_Initialize_Text'), [
+						"import { defineCustomElements } from '@polygon/web-components/loader';",
+						'',
+						'defineCustomElements();'
+					].join('\n'))}
+					${section(t('RES_Docs_Getting_Started_Use_Title'), t('RES_Docs_Getting_Started_Use_Text'), [
+						'<po-wc-input label="Email" type="email" required></po-wc-input>',
+						'<po-wc-button type="submit" text="Submit"></po-wc-button>'
+					].join('\n'))}
+					${section(t('RES_Docs_Getting_Started_Vanilla_Title'), t('RES_Docs_Getting_Started_Vanilla_Text'), vanillaExample)}
+					<section class="setup-step">
+						<h2 class="section-title">${t('RES_Docs_Getting_Started_Frameworks_Title')}</h2>
+						<p>${t('RES_Docs_Getting_Started_Frameworks_Text')}</p>
+					</section>`;
 			}
 
 			/** Title and text can be overridden per framework (`ng`/`react`/`vue` → `title`, `text`). */
@@ -1574,8 +1573,12 @@
 			function route() {
 				const path = location.hash.replace(/^#\/?/, '');
 				const component = components.find((c) => c.route === path);
-				document.querySelectorAll('.nav-link').forEach((a) => a.classList.toggle('active', a.dataset.route === (component ? path : '')));
-				component ? renderComponent(component) : renderHome();
+				const gettingStarted = path === 'getting-started';
+				const activeRoute = component || gettingStarted ? path : '';
+				document.querySelectorAll('.nav-link').forEach((a) => a.classList.toggle('active', a.dataset.route === activeRoute));
+				if (gettingStarted) renderGettingStarted();
+				else if (component) renderComponent(component);
+				else renderHome();
 				window.scrollTo(0, 0);
 			}
 

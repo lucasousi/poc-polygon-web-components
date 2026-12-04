@@ -50,7 +50,7 @@ Only the **internal** texts of the components (validation messages, aria-labels)
 - **Keys**: `RES_Common_<Word>` for common texts (e.g. `RES_Common_Clear`, `RES_Common_Error_Required`); `RES_<Scope>_<Name>` for specific ones (e.g. `RES_Docs_Native_Form`). Placeholders: `{0}`, `{1}`...
 - **Store**: `src/i18n/i18n.ts` holds a [`@stencil/store`](https://github.com/stenciljs/store) with `{ locale, dictionary, fallback }`. Components call `t('RES_...')` inside `render()`, so Stencil re-renders them automatically when the locale or the dictionary changes.
 - **Who resolves the key**: `t()` looks in `state.dictionary` (current locale + host overrides), then in the `en-us` fallback, then returns the key itself. The locale comes from `<html lang>` (observed at runtime via `MutationObserver`), then `navigator.language`, then `en-us`; values are normalized (`pt-BR` → `pt-pt`).
-- **Demo docs**: the demo page strings (`RES_Docs_*`) live in `src/docs-i18n/<locale>.json`, copied to `/docs-i18n/` by the Stencil copy task, fetched by `index.html` and registered with `registerTranslations`. Static HTML uses `data-i18n` / `data-i18n-label`; only the page chrome, tabs, code buttons and the Forms title are translated (component examples remain in English).
+- **Demo docs**: the demo page strings (`RES_Docs_*`) live in `demo/i18n/<locale>.json`, copied to `/i18n/` by the Stencil copy task, fetched by `demo/index.html` and registered with `registerTranslations`. Static HTML uses `data-i18n` / `data-i18n-label`; navigation, the Getting started guide and component descriptions are translated, while code examples remain in English.
 
 ```js
 import { t, getLocale, onLocaleChange, registerTranslations } from '@polygon/web-components';
@@ -59,13 +59,13 @@ t('RES_MyApp_Title');
 onLocaleChange(() => console.log(getLocale()));
 ```
 
-## Scripts (from `src/`)
+## Development and build (from the repository root)
 
 | Script | What it does |
 |---|---|
-| `npm run debug:webcomponents` | Dev server with the demo at http://localhost:3333 (watch mode) |
-| `npm run build:webcomponents` | Production build (`dist/`, `loader/`, `theme/`, `assets/`) |
-| `npm run pack:webcomponents` | Creates a `.tgz` in `src/packages/` |
+| `npm start` | Starts the Stencil dev server with the demo in watch mode |
+| `npm run build -w @polygon/web-components` | Builds the Web Components package |
+| `npm pack -w @polygon/web-components` | Creates a package archive |
 
 `@polygon/themes-css` compiles the published SCSS and copies icon assets from `@polygon/themes`. The Web Components build generates that package first and only copies its CSS/assets into the local Stencil demo.
 

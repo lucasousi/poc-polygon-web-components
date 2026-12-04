@@ -157,8 +157,8 @@ input?.addEventListener('poChange', (event) => console.log(event.detail.value));
 
 ## Demo
 
-The full demo (every variation, a form, theme/language switching and the "hostile CSS" test) lives in [src/index.html](../../src/index.html). To run it from `src/`:
+The full demo (every variation, a form, theme/language switching and the "hostile CSS" test) lives in [demo/index.html](../../demo/index.html). Run it from the repository root:
 
 ```bash
-npm run debug:webcomponents   # http://localhost:3333
+npm start
 ```
