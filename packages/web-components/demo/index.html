@@ -93,7 +93,7 @@
 			.hero h1 { margin: 16px 0 12px; font: 600 40px/1.15 Poppins, sans-serif; max-width: 640px; }
 			.hero p { margin: 0 0 28px; max-width: 600px; font-size: 16px; line-height: 1.6; opacity: 0.9; }
 			.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-			#component-cards { scroll-margin-top: 24px; }
+			#components-heading { scroll-margin-top: 24px; }
 
 			.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 24px 0 40px; }
 			.stat { padding: 20px; border-radius: 14px; background: var(--grey-1); box-shadow: 2px 4px 12px #00000014; }
@@ -264,6 +264,9 @@
 				<nav class="nav-group">
 					<span class="nav-title" data-i18n="RES_Docs_Nav_Overview"></span>
 					<a class="nav-link" href="/" data-route=""><i class="icon-home"></i><span data-i18n="RES_Docs_Nav_Introduction"></span></a>
+					<div class="nav-submenu">
+						<a class="nav-link" href="/#components-heading" data-route="" data-section="components-heading"><span data-i18n="RES_Docs_Nav_Components"></span></a>
+					</div>
 					<a class="nav-link" href="/getting-started" data-route="getting-started"><i class="icon-play_circle"></i><span data-i18n="RES_Docs_Nav_Getting_Started"></span></a>
 					<div class="nav-submenu">
 						<a class="nav-link" href="/getting-started" data-route="getting-started" data-section="theme-switching"><i class="icon-brush"></i><span data-i18n="RES_Docs_Theme_Switching_Nav"></span></a>
@@ -1432,14 +1435,14 @@
 						<div class="feature"><i class="icon-category"></i><h3>${t('RES_Docs_Why_Accessible_Title')}</h3><p>${t('RES_Docs_Why_Accessible_Text')}</p></div>
 					</div>
 
-					<h2 class="section-title">${t('RES_Docs_Nav_Components')}</h2>
-					<div class="cards" id="component-cards">${basicComponents.map(homeCard).join('')}</div>
+					<h2 class="section-title" id="components-heading">${t('RES_Docs_Nav_Components')}</h2>
+					<div class="cards">${basicComponents.map(homeCard).join('')}</div>
 					<h2 class="section-title">${t('RES_Docs_Nav_Containers')}</h2>
 					<div class="cards">${containerComponents.map(homeCard).join('')}</div>`;
 
 				$('#browse-components').addEventListener('click', () => {
 					const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
-					$('#component-cards').scrollIntoView({ behavior, block: 'start' });
+					$('#components-heading').scrollIntoView({ behavior, block: 'start' });
 				});
 				$('#getting-started-button').addEventListener('click', () => navigateTo('getting-started'));
 				content.querySelectorAll('.card-radio').forEach((g) => (g.items = new Function(`return ${plans}`)()));
