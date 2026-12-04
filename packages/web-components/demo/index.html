@@ -2418,7 +2418,6 @@
 				'single-select-box': {
 					tag: 'po-wc-single-select-box',
 					id: 'playground-single-select-box',
-					formatAttributes: true,
 					items: {
 						name: 'countries',
 						value: () => [
@@ -2473,6 +2472,11 @@
 				});
 			}
 
+			function formatPlaygroundTags(source) {
+				const tags = new Set([...source.matchAll(/<((?:po-wc-|PoWc)[\w-]+)/g)].map(([, tag]) => tag));
+				return [...tags].reduce((formatted, tag) => formatPlaygroundTagAttributes(formatted, tag), source);
+			}
+
 			function renderPlayground(route) {
 				const pg = playgrounds[route];
 				const state = (playgroundState[route] ??= {});
@@ -2504,11 +2508,7 @@
 					const preview = $('.pg-preview', host);
 					preview.innerHTML = html;
 					if (pg.items) preview.querySelector(pg.tag).items = pg.items.value();
-					let source = snippet(playgroundExample(pg, html));
-					if (pg.formatAttributes) {
-						const tag = framework === 'react' ? pascalCase(pg.tag) : pg.tag;
-						source = formatPlaygroundTagAttributes(source, tag);
-					}
+					const source = formatPlaygroundTags(snippet(playgroundExample(pg, html)));
 					$('.pg-code code', host).innerHTML = highlight(source);
 				};
 
