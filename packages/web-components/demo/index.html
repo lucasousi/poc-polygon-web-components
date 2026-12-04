@@ -168,11 +168,16 @@
 			.styleguide-hero-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
 			.styleguide-hero-meta code { padding: 6px 9px; border: 1px solid rgb(255 255 255 / 0.2); border-radius: 7px; background: rgb(255 255 255 / 0.1); color: #fff; font-size: 11px; }
 			.styleguide-preview {
-				padding: 14px; border: 1px solid rgb(255 255 255 / 0.25);
-				border-radius: 20px; background: rgb(255 255 255 / 0.12);
+				padding: 14px; border-radius: 20px;
+			}
+			.styleguide-preview::before {
+				content: ''; position: absolute; z-index: 0; inset: 0;
+				border: 1px solid rgb(255 255 255 / 0.25); border-radius: inherit;
+				background: rgb(255 255 255 / 0.12);
 				box-shadow: 0 24px 60px rgb(0 20 85 / 0.22); backdrop-filter: blur(16px);
 				transform: rotate(1.5deg);
 			}
+			.styleguide-preview > * { position: relative; z-index: 1; }
 			.styleguide-preview-bar { display: flex; align-items: center; gap: 5px; padding: 2px 4px 12px; color: rgb(255 255 255 / 0.7); font: 11px ui-monospace, monospace; }
 			.styleguide-preview-bar i { width: 7px; height: 7px; border-radius: 50%; background: rgb(255 255 255 / 0.5); }
 			.styleguide-preview-bar span { margin-left: auto; }
@@ -222,7 +227,8 @@
 			.styleguide-mode-card code { grid-column: 1 / -1; display: block; padding: 7px 9px; border-radius: 7px; color: var(--grey-7); font-size: 10px; overflow-wrap: anywhere; }
 			@media (max-width: 900px) {
 				.styleguide-hero { grid-template-columns: 1fr; }
-				.styleguide-preview { max-width: 480px; transform: none; }
+				.styleguide-preview { max-width: 480px; }
+				.styleguide-preview::before { transform: none; }
 				.styleguide-palette-grid { grid-template-columns: 1fr; }
 				.styleguide-mode-list { grid-template-columns: 1fr; }
 			}
@@ -1551,7 +1557,9 @@
 				content.querySelectorAll('.card-select').forEach((g) => (g.items = new Function(`return ${countries}`)()));
 			}
 
+			let styleguidePreviewTimer;
 			function renderStyleguide() {
+				if (styleguidePreviewTimer) clearInterval(styleguidePreviewTimer);
 				const ramps = [
 					{ prefix: 'theme', tokens: ['theme-highlight', 'theme-100', 'theme-80', 'theme-60', 'theme-40', 'theme-20', 'theme-10'] },
 					{ prefix: 'secondary', tokens: ['secondary-highlight', 'secondary-100', 'secondary-80', 'secondary-60', 'secondary-40', 'secondary-20', 'secondary-10'] },
@@ -1648,6 +1656,14 @@
 							</div>
 						</section>
 					</div>`;
+				const preview = $('.styleguide-preview', content);
+				const requestedTheme = urlParams.get('theme');
+				preview.dataset.theme = document.documentElement.dataset.theme || (requestedTheme === 'light' || requestedTheme === 'dark'
+					? requestedTheme
+					: matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+				styleguidePreviewTimer = window.setInterval(() => {
+					preview.dataset.theme = preview.dataset.theme === 'dark' ? 'light' : 'dark';
+				}, 5000);
 				updateStyleguideTokens();
 				$('#styleguide-explore-button').addEventListener('click', () => {
 					const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
@@ -2050,6 +2066,10 @@
 
 			function route() {
 				const path = currentRoute();
+				if (path !== 'styleguide' && styleguidePreviewTimer) {
+					clearInterval(styleguidePreviewTimer);
+					styleguidePreviewTimer = undefined;
+				}
 				const component = components.find((c) => c.route === path);
 				const gettingStarted = path === 'getting-started';
 				const styleguide = path === 'styleguide';
