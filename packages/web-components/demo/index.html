@@ -130,7 +130,7 @@
 				gap: 36px; align-items: center; min-height: 340px; padding: 42px;
 				border-radius: 24px;
 				background:
-					radial-gradient(500px 320px at 90% 20%, color-mix(in srgb, var(--secondary-60) 62%, transparent), transparent 68%),
+					radial-gradient(500px 320px at 90% 20%, rgb(255 92 53 / 0.62), transparent 68%),
 					linear-gradient(135deg, #082257, #0945d2);
 				color: #fff;
 			}
@@ -174,12 +174,12 @@
 			.styleguide-preview-card h2 { margin: 18px 0 6px; font: 600 21px Poppins, sans-serif; }
 			.styleguide-preview-card p { margin: 0 0 16px; color: var(--grey-7); font-size: 13px; line-height: 1.5; }
 			.styleguide-preview-card po-wc-button { display: inline-block; }
-			.home-preview-card { text-align: center; }
-			.home-preview-card h2 { margin: 4px 0 6px; }
-			.home-atom { position: relative; isolation: isolate; display: grid; place-items: center; width: min(100%, 228px); height: 220px; margin: 0 auto 4px; }
-			.home-atom::before { content: ''; position: absolute; inset: 14%; z-index: -1; border-radius: 50%; background: radial-gradient(circle, var(--theme-10), transparent 70%); }
+			.home-preview { display: grid; place-items: center; min-width: 0; }
+			.home-preview > .styleguide-preview-bar { width: 100%; }
+			.home-atom { position: relative; isolation: isolate; display: grid; place-items: center; width: min(100%, 280px); height: 270px; margin: 0 auto; }
+			.home-atom::before { content: ''; position: absolute; inset: 14%; z-index: -1; border-radius: 50%; background: radial-gradient(circle, #e5edff, transparent 70%); }
 			.home-atom-orbit { position: absolute; top: 50%; left: 50%; width: 90%; height: 66%; border-radius: 50%; transform: translate(-50%, -50%) rotate(var(--orbit-angle)); animation: home-atom-orbit var(--orbit-duration) linear infinite; }
-			.home-atom-orbit::before { content: ''; position: absolute; inset: 0; border: 1.5px solid color-mix(in srgb, var(--theme-100) 38%, transparent); border-radius: inherit; transform: rotate(0deg); animation: home-atom-counter-orbit var(--orbit-duration) linear infinite; }
+			.home-atom-orbit::before { content: ''; position: absolute; inset: 0; border: 1.5px solid rgb(255 255 255 / 0.62); border-radius: inherit; transform: rotate(0deg); animation: home-atom-counter-orbit var(--orbit-duration) linear infinite; }
 			.home-atom-orbit--first { --orbit-angle: 0deg; --orbit-duration: 32s; }
 			.home-atom-orbit--second { --orbit-angle: 60deg; --orbit-duration: 40s; }
 			.home-atom-orbit--third { --orbit-angle: 120deg; --orbit-duration: 48s; }
@@ -188,7 +188,7 @@
 			.home-atom-satellite--side { top: 50%; left: 100%; }
 			.home-atom-satellite--left { top: 50%; left: 0; }
 			.home-atom-satellite img { display: block; width: 100%; height: 100%; object-fit: contain; }
-			.home-atom-core { display: grid; place-items: center; width: 76px; height: 76px; border: 1px solid rgb(255 255 255 / 0.9); border-radius: 50%; background: linear-gradient(145deg, #fff, var(--theme-10)); box-shadow: 0 8px 28px color-mix(in srgb, var(--theme-100) 24%, transparent), inset 0 0 0 6px rgb(255 255 255 / 0.72); }
+			.home-atom-core { display: grid; place-items: center; width: 76px; height: 76px; border: 1px solid rgb(255 255 255 / 0.9); border-radius: 50%; background: linear-gradient(145deg, #fff, #e5edff); box-shadow: 0 8px 28px rgb(0 70 254 / 0.24), inset 0 0 0 6px rgb(255 255 255 / 0.72); }
 			.home-atom-core img { width: 40px; height: 40px; border-radius: 10px; box-shadow: 0 2px 6px rgb(4 32 74 / 0.16); }
 			@keyframes home-atom-orbit {
 				from { transform: translate(-50%, -50%) rotate(var(--orbit-angle)); }
@@ -265,7 +265,7 @@
 			@media (max-width: 640px) {
 				.hero, .styleguide-hero { min-height: 0; padding: 26px 20px; border-radius: 18px; }
 				.hero h1, .styleguide-hero h1 { font-size: 32px; }
-				.home-atom { width: min(100%, 210px); height: 205px; }
+				.home-atom { width: min(100%, 250px); height: 240px; }
 				.styleguide-section-heading { align-items: flex-start; flex-direction: column; gap: 12px; }
 				.styleguide-type-scale { padding-right: 16px; padding-left: 16px; }
 				.styleguide-type-row, .styleguide-type-body { grid-template-columns: 70px minmax(0, 1fr); gap: 12px; }
@@ -1553,27 +1553,24 @@
 							<h1>${t('RES_Docs_Hero_Title')}</h1>
 							<p>${t('RES_Docs_Hero_Text')}</p>
 							<div class="hero-actions">
+								<po-wc-button id="browse-components" text="${t('RES_Docs_Browse_Components')}" icon="icon-arrow_forward" icon-side="right" variant="secondary"></po-wc-button>
 								<po-wc-button id="getting-started-button" text="${t('RES_Docs_Nav_Getting_Started')}" icon="icon-play_circle" variant="secondary"></po-wc-button>
 							</div>
 						</div>
 						<div class="styleguide-preview home-preview">
 							<div class="styleguide-preview-bar"><i></i><i></i><i></i><span>polygon / web components</span></div>
-							<div class="styleguide-preview-card home-preview-card">
-								<div class="home-atom" aria-hidden="true">
-									<div class="home-atom-orbit home-atom-orbit--first">
-										<span class="home-atom-satellite home-atom-satellite--side"><img src="/assets/frameworks/javascript.svg" alt=""></span>
-									</div>
-									<div class="home-atom-orbit home-atom-orbit--second">
-										<span class="home-atom-satellite"><img src="/assets/frameworks/react.svg" alt=""></span>
-										<span class="home-atom-satellite home-atom-satellite--opposite"><img src="/assets/frameworks/vue.svg" alt=""></span>
-									</div>
-									<div class="home-atom-orbit home-atom-orbit--third">
-										<span class="home-atom-satellite home-atom-satellite--left"><img src="/assets/frameworks/angular.svg" alt=""></span>
-									</div>
-									<div class="home-atom-core"><img src="/assets/frameworks/polygon.svg" alt=""></div>
+							<div class="home-atom" aria-hidden="true">
+								<div class="home-atom-orbit home-atom-orbit--first">
+									<span class="home-atom-satellite home-atom-satellite--side"><img src="/assets/frameworks/javascript.svg" alt=""></span>
 								</div>
-								<h2>${t('RES_Docs_Hero_Preview_Title')}</h2>
-								<po-wc-button id="browse-components" text="${t('RES_Docs_Browse_Components')}" icon="icon-arrow_forward" icon-side="right" variant="primary"></po-wc-button>
+								<div class="home-atom-orbit home-atom-orbit--second">
+									<span class="home-atom-satellite"><img src="/assets/frameworks/react.svg" alt=""></span>
+									<span class="home-atom-satellite home-atom-satellite--opposite"><img src="/assets/frameworks/vue.svg" alt=""></span>
+								</div>
+								<div class="home-atom-orbit home-atom-orbit--third">
+									<span class="home-atom-satellite home-atom-satellite--left"><img src="/assets/frameworks/angular.svg" alt=""></span>
+								</div>
+								<div class="home-atom-core"><img src="/assets/frameworks/polygon.svg" alt=""></div>
 							</div>
 						</div>
 					</section>

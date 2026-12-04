@@ -114,7 +114,6 @@
   "RES_Docs_Hero_Eyebrow": "POC · Independent del framework",
   "RES_Docs_Hero_Title": "Components Polygon que funcionen a qualsevol lloc.",
   "RES_Docs_Hero_Text": "Web Components natius creats amb Stencil. El mateix aspecte i comportament de Polygon en HTML pur, React, Angular o Vue, sense dependència de framework, amb formularis natius i traduccions integrades.",
-  "RES_Docs_Hero_Preview_Title": "Una API. Qualsevol framework.",
   "RES_Docs_Browse_Components": "Veure components",
   "RES_Docs_Stat_Components": "components",
   "RES_Docs_Stat_Runtime": "runtime (gzip), una vegada per pàgina",
