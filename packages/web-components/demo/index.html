@@ -85,9 +85,10 @@
 			.hero h1 { margin: 16px 0 12px; font: 600 40px/1.15 Poppins, sans-serif; max-width: 640px; }
 			.hero p { margin: 0 0 28px; max-width: 600px; font-size: 16px; line-height: 1.6; opacity: 0.9; }
 			.hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+			#component-cards { scroll-margin-top: 24px; }
 
 			.stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; margin: 24px 0 40px; }
-			.stat { padding: 20px; border-radius: 14px; background: var(--grey-1); border: 1px solid var(--grey-4); }
+			.stat { padding: 20px; border-radius: 14px; background: var(--grey-1); box-shadow: 2px 4px 12px #00000014; }
 			.stat strong { display: block; font: 600 26px Poppins, sans-serif; color: var(--theme-100); }
 			.stat span { font-size: 13px; color: var(--grey-7); }
 
@@ -98,7 +99,7 @@
 			.setup-step .setup-code { position: relative; max-width: 860px; }
 			.setup-step .setup-code > .copy { top: 14px; }
 			.features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-			.feature { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 12px; padding: 24px; border-radius: 14px; background: var(--grey-1); border: 1px solid var(--grey-4); }
+			.feature { display: grid; grid-template-columns: auto 1fr; align-items: center; column-gap: 12px; padding: 24px; border-radius: 14px; background: var(--grey-1); box-shadow: 2px 4px 12px #00000014; }
 			.feature i { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 10px; background: var(--theme-10); color: var(--theme-100); font-size: 22px; }
 			.feature-logos { display: flex; align-items: center; height: 40px; }
 			.feature-logos img { width: 36px; height: 36px; padding: 5px; box-sizing: border-box; border-radius: 50%; background: var(--grey-1); border: 1px solid var(--grey-4); }
@@ -109,16 +110,13 @@
 			.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
 			.card {
 				display: flex; flex-direction: column; gap: 16px; padding: 20px;
-				border-radius: 20px; background: var(--grey-1); border: 1px solid var(--grey-4);
+				border-radius: 20px; background: var(--grey-1); border: none;
 				text-decoration: none; color: inherit;
-				box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
-				transition: transform 0.3s cubic-bezier(0, 0, 0.5, 1), box-shadow 0.3s cubic-bezier(0, 0, 0.5, 1), border-color 0.3s cubic-bezier(0, 0, 0.5, 1);
+				box-shadow: 2px 4px 12px #00000014;
+				transition: transform 0.3s cubic-bezier(0, 0, 0.5, 1);
 			}
 			@media (hover: hover) {
-				.card:hover {
-					transform: translateY(-3px); border-color: var(--grey-5);
-					box-shadow: 0 10px 24px rgba(0, 0, 0, 0.12);
-				}
+				.card:hover { transform: translateY(-3px); }
 			}
 			.card:focus-visible { outline: 2px solid var(--theme-40); outline-offset: 3px; }
 			@media (prefers-reduced-motion: reduce) {
@@ -1400,7 +1398,8 @@
 						<h1>${t('RES_Docs_Hero_Title')}</h1>
 						<p>${t('RES_Docs_Hero_Text')}</p>
 						<div class="hero-actions">
-							<po-wc-button id="start" text="${t('RES_Docs_Browse_Components')}" icon="icon-arrow_forward" icon-side="right" variant="secondary"></po-wc-button>
+							<po-wc-button id="browse-components" text="${t('RES_Docs_Browse_Components')}" icon="icon-arrow_forward" icon-side="right" variant="secondary"></po-wc-button>
+							<po-wc-button id="getting-started-button" text="${t('RES_Docs_Nav_Getting_Started')}" icon="icon-play_circle" variant="secondary"></po-wc-button>
 						</div>
 					</section>
 
@@ -1422,11 +1421,15 @@
 					</div>
 
 					<h2 class="section-title">${t('RES_Docs_Nav_Components')}</h2>
-					<div class="cards">${basicComponents.map(homeCard).join('')}</div>
+					<div class="cards" id="component-cards">${basicComponents.map(homeCard).join('')}</div>
 					<h2 class="section-title">${t('RES_Docs_Nav_Containers')}</h2>
 					<div class="cards">${containerComponents.map(homeCard).join('')}</div>`;
 
-				$('#start').addEventListener('click', () => navigateTo('button'));
+				$('#browse-components').addEventListener('click', () => {
+					const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth';
+					$('#component-cards').scrollIntoView({ behavior, block: 'start' });
+				});
+				$('#getting-started-button').addEventListener('click', () => navigateTo('getting-started'));
 				content.querySelectorAll('.card-radio').forEach((g) => (g.items = new Function(`return ${plans}`)()));
 				content.querySelectorAll('.card-select').forEach((g) => (g.items = new Function(`return ${countries}`)()));
 			}
