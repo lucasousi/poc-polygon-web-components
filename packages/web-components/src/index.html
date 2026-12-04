@@ -5,8 +5,8 @@
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<title>Polygon Web Components</title>
 
-		<link rel="stylesheet" href="/theme/po-wc-base.css" />
-		<link rel="stylesheet" href="/theme/po-wc-light.css" id="theme" />
+		<link rel="stylesheet" href="/theme/base.css" />
+		<link rel="stylesheet" href="/theme/po-light.css" id="theme" />
 		<script type="module" src="/build/po-wc.esm.js"></script>
 
 		<style>
@@ -1312,8 +1312,8 @@
 			}
 
 			const angularSetup = dedent(`
-				// npm i @polygon/web-components
-				// angular.json → "styles": ["node_modules/@polygon/web-components/theme/po-wc-light.css"]
+				// npm i @polygon/web-components @polygon/themes-css
+				// angular.json → "styles": ["node_modules/@polygon/themes-css/css/po-light.css"]
 
 				import { Component } from '@angular/core';
 				import { PoWcInput } from '@polygon/web-components-angular';
@@ -1326,8 +1326,8 @@
 				export class AppComponent {}`);
 
 			const reactSetup = dedent(`
-				// npm i @polygon/web-components
-				// import '@polygon/web-components/theme/po-wc-light.css' once, at the app entry
+				// npm i @polygon/web-components @polygon/themes-css
+				// import '@polygon/themes-css/css/po-light.css' once, at the app entry
 
 				import { PoWcInput } from '@polygon/web-components-react';
 
@@ -1336,8 +1336,8 @@
 				}`);
 
 			const vueSetup = dedent(`
-				// npm i @polygon/web-components
-				// import '@polygon/web-components/theme/po-wc-light.css' once, at the app entry
+				// npm i @polygon/web-components @polygon/themes-css
+				// import '@polygon/themes-css/css/po-light.css' once, at the app entry
 
 				<script setup lang="ts">
 				import { PoWcInput } from '@polygon/web-components-vue';
@@ -1396,7 +1396,7 @@
 							<po-wc-button id="start" text="${t('RES_Docs_Browse_Components')}" icon="icon-arrow_forward" icon-side="right" variant="secondary"></po-wc-button>
 						</div>
 						<pre><code>${highlight(setups[framework] ?? dedent(`
-							<link rel="stylesheet" href="theme/po-wc-light.css" />
+							<link rel="stylesheet" href="theme/po-light.css" />
 							<script type="module" src="dist/po-wc/po-wc.esm.js"></` + `script>
 
 							<po-wc-input label="Email" type="email" required></po-wc-input>`))}</code></pre>
@@ -1617,7 +1617,7 @@
 
 			const themeToggle = $('#theme-toggle');
 			const isDark = () => themeToggle.value === 'dark';
-			const applyTheme = (dark) => ($('#theme').href = `/theme/po-wc-${dark ? 'dark' : 'light'}.css`);
+			const applyTheme = (dark) => ($('#theme').href = `/theme/po-${dark ? 'dark' : 'light'}.css`);
 			if (urlParams.get('theme') === 'dark') {
 				themeToggle.value = 'dark';
 				applyTheme(true);

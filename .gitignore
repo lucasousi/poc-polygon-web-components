@@ -1,3 +1,5 @@
 node_modules/
 dist/
 *.tsbuildinfo
+packages/themes-css/css/
+packages/themes-css/assets/

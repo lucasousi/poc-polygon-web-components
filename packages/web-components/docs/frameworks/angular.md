@@ -10,8 +10,8 @@ Works with any Angular version that supports custom elements (`CUSTOM_ELEMENTS_S
 
 ```jsonc
 "styles": [
-	"node_modules/@polygon/web-components/theme/po-wc-base.css",   // leave out inside the Polygon shell (already provided by @polygon/themes)
-	"node_modules/@polygon/web-components/theme/po-wc-light.css",
+	"node_modules/@polygon/themes-css/css/base.css",   // leave out inside the Polygon shell (already provided by @polygon/themes)
+	"node_modules/@polygon/themes-css/css/po-light.css",
 	"src/styles.scss"
 ]
 ```
@@ -233,7 +233,7 @@ protected async focusEmail(): Promise<void> {
 
 ## Inside the Polygon shell
 
-- **Don't** include `po-wc-base.css`: fonts, icons and the `icon-*` classes already come from `@polygon/themes`.
+- **Don't** include `@polygon/themes-css/css/base.css` inside the Polygon shell: fonts, icons and the `icon-*` classes already come from `@polygon/themes`.
 - **Language**: the components follow `<html lang>`. If the shell doesn't keep that attribute in sync with the user's language, an initializer can do it. This example hasn't been validated against the shell's `I18nService` yet:
 
 ```ts

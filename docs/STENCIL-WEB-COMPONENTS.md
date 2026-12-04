@@ -13,8 +13,8 @@
 O objetivo é o mesmo da POC com `@angular/elements`: entregar componentes Polygon que qualquer aplicação (React, Vue, Angular de outra versão, HTML puro, legado) consiga usar com uma tag HTML, **sem configurar nada**:
 
 ```html
-<link rel="stylesheet" href="https://cdn.../@polygon/web-components/theme/po-wc-base.css" />
-<link rel="stylesheet" href="https://cdn.../@polygon/web-components/theme/po-wc-light.css" />
+<link rel="stylesheet" href="https://cdn.../@polygon/themes-css/css/base.css" />
+<link rel="stylesheet" href="https://cdn.../@polygon/themes-css/css/po-light.css" />
 <script type="module" src="https://cdn.../@polygon/web-components/po-wc/po-wc.esm.js"></script>
 
 <form>
@@ -39,7 +39,7 @@ Há um objetivo a mais: **integrar com Angular Forms como um input nativo** (`fo
 | Carregamento | **Lazy nativo do Stencil** (output `dist`): `po-wc.esm.js` registra todas as tags e cada uma baixa sua implementação ao aparecer |
 | CSS | **`scoped: true`** (encapsulamento emulado, sem shadow root) como padrão. Shadow DOM fica como opção **por componente**, quando houver motivo (ver [seção 6](#6-css-tema-e-encapsulamento)) |
 | Classes internas | Prefixadas por componente (`po-wc-switch__track`, `po-wc-switch--small`). **Não são API pública** |
-| CSS global | `po-wc-light.css` / `po-wc-dark.css` (tokens) + `po-wc-base.css` (fontes, ícones `icon-*`, helpers). Dentro da shell Polygon, o `base` já vem de `@polygon/themes` |
+| CSS global | `@polygon/themes-css`: `po-light.css` / `po-dark.css` (tokens) + `base.css` (fontes e ícones `icon-*`). Dentro da shell Polygon, `base.css` já vem de `@polygon/themes` |
 | Formulários | **Form-associated** (`formAssociated: true` + `@AttachInternals()`) + value accessors **gerados** para Angular |
 | i18n | Dicionários embutidos por locale em `@stencil/store`; idioma via atributo `lang` (igual à proposta NG) |
 | Eventos | Prefixados (`poChange`, `poInput`, `poBlur`) para não colidir com eventos nativos (ver [seção 3.1](#31-contrato-público-proposta)) |
@@ -358,12 +358,11 @@ dist/@polygon/web-components/
   dist/po-wc/po-wc.esm.js     ← entry de CDN: registra TODAS as tags com classes proxy (poucos KB)
   dist/po-wc/p-[hash].js      ← um chunk por componente (ou por bundle configurado)
   components/                 ← dist-custom-elements: import individual, tree-shakable
-  theme/po-wc-base.css        ← fontes + ícones + helpers (desnecessário dentro da shell Polygon)
-  theme/po-wc-light.css
-  theme/po-wc-dark.css
   docs.json · vscode-data.json
   package.json
 ```
+
+O CSS partilhado é distribuído separadamente por `@polygon/themes-css` (`css/index.css`, `css/po-light.css`, `css/po-dark.css` e `css/base.css`).
 
 Fluxo (output `dist`):
 
@@ -485,17 +484,17 @@ Como o `scoped` não impede o CSS do host de alcançar o markup interno, cada co
 
 ### 6.3 Tema e tokens
 
-- **CSS custom properties**: `po-light.scss` / `po-dark.scss` já são `:root { --theme-100: ... }` e viram `po-wc-light.css` / `po-wc-dark.css` **sem mudanças**. O light/dark em runtime continua sendo a troca de stylesheet, como hoje.
+- **CSS custom properties**: `po-light.scss` / `po-dark.scss` já são `:root { --theme-100: ... }` e são compilados em `@polygon/themes-css/css/po-light.css` e `po-dark.css`. O light/dark em runtime continua sendo a troca de stylesheet, como hoje.
 - **Variáveis e mixins SCSS** (`po-theme.$size-8`, `px-to-rem`, `po-media`) são usados direto via `@stencil/sass`, consumindo `@polygon/themes` **como fonte SCSS**. Não há dependência Angular nisso.
-- **`po-wc-base.css`**: `@font-face` (Roboto, Poppins, Beaterial), classes `icon-*` e helpers (`line-clamp`), gerados a partir de `@polygon/themes`. Dentro da shell Polygon ele **não é necessário**, porque `@polygon/themes` já carrega tudo isso globalmente. Fora dela, o host inclui esse arquivo.
+- **CSS global**: `@polygon/themes-css/css/index.css` compila o `index.scss` de `@polygon/themes`; `base.css` oferece fontes e ícones sem o conjunto completo de estilos globais. Dentro da shell Polygon, `base.css` não é necessário porque `@polygon/themes` já carrega esses estilos.
 
 ### ⚠️ Pontos de atenção de CSS
 
 1. **Seletores pela tag.** O SCSS atual usa `po-switch { ... }` com `ViewEncapsulation.None`. Na migração, o seletor raiz vira `:host` (o Stencil traduz para a classe escopada) e os modificadores viram classes prefixadas (`&:has(.switch-wrapper.distant)` → `:host(:has(.po-wc-switch--distant))` ou um atributo refletido).
-2. **Helpers globais em hosts externos.** O `po-wc-base.css` publica classes globais (`.icon-*`, `.line-clamp`) no documento do host. Em hosts externos elas podem colidir com classes homônimas. Avaliar gerar versões prefixadas (`.po-wc-icon-lock`) se isso acontecer.
+2. **Helpers globais em hosts externos.** O `@polygon/themes-css/css/base.css` publica classes globais (`.icon-*`) no documento do host. Em hosts externos elas podem colidir com classes homônimas. Avaliar gerar versões prefixadas (`.po-wc-icon-lock`) se isso acontecer.
 3. **Namespace dos tokens.** Nomes como `--grey-1` e `--theme-100` são genéricos e podem colidir com variáveis do host. Proposta: consumir com fallback, `var(--po-grey-1, var(--grey-1))`, para migrar sem quebrar.
 4. **Overlays.** Tooltip e dropdown não podem usar CDK Overlay. Usar a Popover API nativa (`popover` + top layer, que resolve z-index e overflow) + `@floating-ui/dom` para posicionamento. O popover fica no DOM do próprio componente, então os estilos escopados se aplicam sem CSS global extra.
-5. **FOUC.** O CSS global inclui `po-wc-*:not(:defined) { visibility: hidden; }`. O Stencil também aplica a classe `hydrated` quando o componente termina de carregar.
+5. **FOUC.** O pacote não impõe uma regra global para ocultar tags não definidas; o host pode adicioná-la se a aplicação precisar desse comportamento.
 6. **Fonte única de tokens (médio prazo).** Extrair os tokens para JSON (Style Dictionary, por exemplo) e gerar o SCSS de `@polygon/themes` e o CSS dos WCs a partir da mesma fonte, para evitar divergência entre as duas suítes.
 
 ## 7. Formulários
@@ -644,13 +643,13 @@ Primeiro spike implementado em [projects/web-components](projects/web-components
 
 ### 11.1 Integração no monorepo
 
-- **Workspace npm** (`"workspaces": ["projects/*"]`): o projeto ganhou o symlink `node_modules/@polygon/web-components` e **não está no `angular.json`**. O `package-lock.json` só recebeu entradas novas.
-- `@use '@polygon/themes/po-theme'` resolve pelo symlink, direto do **fonte** de `projects/themes` (`includePaths` igual ao do `angular.json`). Não depende do build do themes (D3 ✅).
+- **Workspace npm** (`"workspaces": ["packages/*"]`): `@polygon/web-components` e `@polygon/themes-css` são workspaces independentes; o primeiro consome os CSS compilados pelo segundo.
+- `@use '@polygon/themes/po-theme'` resolve o SCSS publicado em `node_modules/@polygon/themes` pelo `includePaths` do Stencil, sem depender de CSS compilado.
 - **tsconfig próprio**, sem `extends` da raiz.
 - Scripts na raiz: `build:webcomponents`, `debug:webcomponents` (demo em http://localhost:3333) e `pack:webcomponents`. Ainda **fora** do `build:all`.
 - Gerados no build e **não versionados**:
-  - `scripts/build-theme.mjs` → `theme/po-wc-{base,light,dark}.css` + `assets/icons`, a partir do fonte de `projects/themes`;
-  - `scripts/generate-i18n.mjs` → `src/i18n/locales/*.ts`, só com as chaves usadas, a partir de `projects/components/src/i18n`. Lê JSON, sem dependência do código Angular.
+  - `@polygon/themes-css` compila `index.scss`, `po-light.scss` e `po-dark.scss` e copia os ícones de `@polygon/themes`;
+  - `@polygon/web-components` apenas copia esses artefactos para a demo local; não recompila os estilos do tema.
 
 ### 11.2 Resultados
 
@@ -703,6 +702,8 @@ Primeiro spike implementado em [projects/web-components](projects/web-components
   - `peerDependencies: { "@angular/core" }`, que o npm 7+ **instala automaticamente**: uma app React que instale o themes para usar os web components leva o Angular junto;
   - `package.json` publicado com `"main": "public-api.ts"` (arquivo inexistente no `dist`), `tslib` e `fesm2022/` para um único enum.
 
-  Proposta: `tsc` para o enum + script de cópia dos SCSS/assets, `package.json` escrito à mão (sem peer deps, `exports` com `"./*"` para os deep imports de SCSS) e, opcionalmente, CSS compilado (`css/po-light.css`, `css/po-dark.css`, `css/po-base.css`). Com isso o themes vira a **fonte única** do CSS de tema e o `@polygon/web-components` deixa de compilá-lo por conta própria (ver `scripts/build-theme.mjs`). **Manter o layout publicado idêntico** (`index.scss`, `po-light.scss`, `styles/`, `assets/icons`), porque os produtos referenciam esses caminhos no `angular.json` deles. Validar com diff da lista de arquivos do `dist` antigo vs. novo + `build:components`.
+  Abordagem escolhida: manter `@polygon/themes` como fonte SCSS e criar `@polygon/themes-css`, um pacote CSS-only que compila `index.scss`, `po-light.scss` e `po-dark.scss` e publica também os assets necessários. Os produtos podem consumir CSS pronto sem alterar os caminhos SCSS existentes; `@polygon/web-components` passa a usar os artefactos deste pacote, sem os recompilar.
 
-  Não bloqueia o Stencil: pelo symlink do npm workspaces ele lê o SCSS direto de `projects/themes`.
+  **Ideal futuro:** unificar a publicação no próprio `@polygon/themes`, que forneceria SCSS e CSS compilado. `@polygon/themes-css` é a separação prática enquanto o pacote atual mantém a sua estrutura e integração Angular. Ao rever `@polygon/themes`, manter o layout SCSS publicado (`index.scss`, `po-light.scss`, `styles/`, `assets/icons`) para não quebrar os produtos.
+
+  O Stencil continua a compilar os imports SCSS usados pelos componentes a partir de `@polygon/themes`; o CSS global de runtime passa a vir de `@polygon/themes-css`.

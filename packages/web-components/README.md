@@ -19,8 +19,8 @@
 ## Usage (plain HTML / CDN)
 
 ```html
-<link rel="stylesheet" href=".../@polygon/web-components/theme/po-wc-base.css" />  <!-- fonts + icons (not needed inside the Polygon shell) -->
-<link rel="stylesheet" href=".../@polygon/web-components/theme/po-wc-light.css" /> <!-- or po-wc-dark.css -->
+<link rel="stylesheet" href=".../@polygon/themes-css/css/base.css" /> <!-- fonts + icons; not needed inside the Polygon shell -->
+<link rel="stylesheet" href=".../@polygon/themes-css/css/po-light.css" /> <!-- or po-dark.css -->
 <script type="module" src=".../@polygon/web-components/dist/po-wc/po-wc.esm.js"></script>
 
 <form>
@@ -67,7 +67,7 @@ onLocaleChange(() => console.log(getLocale()));
 | `npm run build:webcomponents` | Production build (`dist/`, `loader/`, `theme/`, `assets/`) |
 | `npm run pack:webcomponents` | Creates a `.tgz` in `src/packages/` |
 
-`npm run generate` (run automatically before build/start) generates `theme/` and `assets/` from the sources of `projects/themes`. These files are not versioned (i18n JSONs are versioned).
+`@polygon/themes-css` compiles the published SCSS and copies icon assets from `@polygon/themes`. The Web Components build generates that package first and only copies its CSS/assets into the local Stencil demo.
 
 ## Known limitations (POC)
 

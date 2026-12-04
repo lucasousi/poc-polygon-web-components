@@ -40,17 +40,18 @@ npm install ./path/to/polygon-web-components-0.1.0.tgz
 
 ### 1. Global CSS
 
-The components rely on global CSS for the **theme** (custom properties) and for **fonts/icons** (`@font-face` and the `icon-*` classes):
+The components rely on global CSS for the **theme** (custom properties) and **fonts/icons** (`@font-face` and the `icon-*` classes). Use `index.css` instead of `base.css` if the host also needs the complete global styles from `@polygon/themes`.
 
 | File | Contents | When to include it |
 |---|---|---|
-| `theme/po-wc-base.css` | Roboto/Poppins fonts, the Beaterial icon font, `icon-*` classes, anti-FOUC rule | Always, **except** inside the Polygon shell (`@polygon/themes` already loads all of this) |
-| `theme/po-wc-light.css` | Light theme tokens (`--theme-100`, `--grey-1`...) | One of the two themes |
-| `theme/po-wc-dark.css` | Dark theme tokens | One of the two themes |
+| `@polygon/themes-css/css/base.css` | Roboto/Poppins fonts, the Beaterial icon font and `icon-*` classes | Use when only fonts and icons are needed |
+| `@polygon/themes-css/css/index.css` | Full global styles from `@polygon/themes/index.scss`, including fonts and icons | Use instead of `base.css` when the app needs the complete shared global stylesheet |
+| `@polygon/themes-css/css/po-light.css` | Light theme tokens (`--theme-100`, `--grey-1`...) | One of the two themes |
+| `@polygon/themes-css/css/po-dark.css` | Dark theme tokens | One of the two themes |
 
 ```html
-<link rel="stylesheet" href="node_modules/@polygon/web-components/theme/po-wc-base.css" />
-<link rel="stylesheet" href="node_modules/@polygon/web-components/theme/po-wc-light.css" />
+<link rel="stylesheet" href="node_modules/@polygon/themes-css/css/base.css" />
+<link rel="stylesheet" href="node_modules/@polygon/themes-css/css/po-light.css" />
 ```
 
 To switch themes at runtime, change the `href` of the theme stylesheet. The components follow automatically, because they only read custom properties.

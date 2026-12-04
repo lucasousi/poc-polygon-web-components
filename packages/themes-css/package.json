@@ -1,0 +1,26 @@
+{
+  "name": "@polygon/themes-css",
+  "version": "0.1.0",
+  "description": "Compiled CSS and assets from @polygon/themes.",
+  "type": "module",
+  "exports": {
+    "./css/*": "./css/*",
+    "./assets/*": "./assets/*",
+    "./package.json": "./package.json"
+  },
+  "files": [
+    "css/",
+    "assets/"
+  ],
+  "sideEffects": [
+    "**/*.css"
+  ],
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "prepack": "npm run build"
+  },
+  "devDependencies": {
+    "@polygon/themes": "21.1.0-28",
+    "sass": "1.97.3"
+  }
+}

@@ -14,8 +14,8 @@ Serve the package folder (CDN, product assets or `node_modules`) and include:
 <!doctype html>
 <html lang="en-US">
 	<head>
-		<link rel="stylesheet" href="/vendor/@polygon/web-components/theme/po-wc-base.css" />
-		<link rel="stylesheet" href="/vendor/@polygon/web-components/theme/po-wc-light.css" id="po-theme" />
+		<link rel="stylesheet" href="/vendor/@polygon/themes-css/css/base.css" />
+		<link rel="stylesheet" href="/vendor/@polygon/themes-css/css/po-light.css" id="po-theme" />
 		<script type="module" src="/vendor/@polygon/web-components/dist/po-wc/po-wc.esm.js"></script>
 	</head>
 	<body>
@@ -24,14 +24,14 @@ Serve the package folder (CDN, product assets or `node_modules`) and include:
 </html>
 ```
 
-`po-wc.esm.js` registers every tag and loads each component's code **only when its tag appears** on the page. Chunks are resolved relative to the script itself, so the whole `dist/po-wc/` folder must be served. `po-wc-base.css` references `../assets/icons/`, so the `assets/` folder must also sit next to `theme/`.
+`po-wc.esm.js` registers every tag and loads each component's code **only when its tag appears** on the page. Chunks are resolved relative to the script itself, so the whole `dist/po-wc/` folder must be served. `base.css` references `../assets/icons/`, so serve the complete `@polygon/themes-css` package layout, including both `css/` and `assets/`.
 
 ### With a bundler (Vite, webpack...)
 
 ```js
 // main.js
-import '@polygon/web-components/theme/po-wc-base.css';
-import '@polygon/web-components/theme/po-wc-light.css';
+import '@polygon/themes-css/css/base.css';
+import '@polygon/themes-css/css/po-light.css';
 import { defineCustomElements } from '@polygon/web-components/loader';
 
 defineCustomElements();
@@ -131,7 +131,7 @@ document.querySelector('form').addEventListener('poChange', (event) => {
 
 ```js
 // Theme: swap the token stylesheet
-document.querySelector('#po-theme').href = '/vendor/@polygon/web-components/theme/po-wc-dark.css';
+document.querySelector('#po-theme').href = '/vendor/@polygon/themes-css/css/po-dark.css';
 
 // Language: the components observe <html lang>
 document.documentElement.lang = 'fr-FR';

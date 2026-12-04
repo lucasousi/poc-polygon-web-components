@@ -1,7 +1,8 @@
 {
   "material-icon-theme.folders.associations": {
     "react": "react-components",
-    "web-components": "stencil"
+    "web-components": "stencil",
+    "themes-css": "theme"
   },
   "github.copilot.chat.commitMessageGeneration.instructions": [
     {

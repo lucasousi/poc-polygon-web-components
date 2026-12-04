@@ -31,24 +31,19 @@
       "types": "./dist/components/*.d.ts",
       "import": "./dist/components/*.js"
     },
-    "./theme/*": "./theme/*",
-    "./assets/*": "./assets/*",
     "./package.json": "./package.json"
   },
   "files": [
     "dist/",
-    "loader/",
-    "theme/",
-    "assets/"
+    "loader/"
   ],
   "sideEffects": [
-    "*.css"
+    "**/*.css"
   ],
   "scripts": {
-    "prebuild": "npm run build:themes",
+    "prebuild": "npm run build -w @polygon/themes-css",
     "build": "stencil build",
-    "build:themes": "node scripts/build-theme.mjs",
-    "prestart": "npm run build:themes",
+    "prestart": "npm run build -w @polygon/themes-css",
     "start": "stencil build --dev --watch --serve"
   },
   "devDependencies": {
@@ -57,10 +52,10 @@
     "@stencil/react-output-target": "^1.8.2",
     "@stencil/sass": "3.3.3",
     "@stencil/vue-output-target": "^0.15.1",
-    "sass": "1.97.3",
     "@polygon/themes": "21.1.0-28"
   },
   "dependencies": {
-    "@stencil/store": "^2.2.5"
+    "@stencil/store": "^2.2.5",
+    "@polygon/themes-css": "^0.1.0"
   }
 }
