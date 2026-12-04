@@ -2321,7 +2321,7 @@
 
 			// #region Playground
 			const sizes = ['small', 'regular', 'large'];
-			/** Controls map 1:1 to attributes of the vanilla markup; the framework snippet is derived from it. */
+			/** Controls map to component properties; framework snippets are derived from the generated markup. */
 			const playgrounds = {
 				button: {
 					tag: 'po-wc-button',
@@ -2337,6 +2337,106 @@
 						{ name: 'disabled', type: 'boolean', value: false },
 						{ name: 'loading', type: 'boolean', value: false }
 					]
+				},
+				input: {
+					tag: 'po-wc-input',
+					controls: [
+						{ name: 'label', type: 'text', value: '', initialKey: 'Name' },
+						{ name: 'placeholder', type: 'text', value: '', initialKey: 'Your_Name' },
+						{ name: 'value', type: 'text', value: '' },
+						{ name: 'type', type: 'select', options: ['text', 'email', 'password', 'search', 'tel', 'url', 'number'], value: 'text' },
+						{ name: 'size', type: 'select', options: sizes, value: 'regular' },
+						{ name: 'icon', type: 'text', value: '', placeholder: 'icon-search' },
+						{ name: 'tag', type: 'text', value: '', placeholder: 'EUR' },
+						{ name: 'clearable', type: 'boolean', value: false },
+						{ name: 'required', type: 'boolean', value: false },
+						{ name: 'disabled', type: 'boolean', value: false },
+						{ name: 'readonly', type: 'boolean', value: false }
+					]
+				},
+				'radio-group': {
+					tag: 'po-wc-radio-group',
+					id: 'playground-radio-group',
+					items: {
+						name: 'plans',
+						value: () => [
+							{ value: 'free', description: demo('Free') },
+							{ value: 'pro', description: demo('Pro') },
+							{ value: 'enterprise', description: demo('Enterprise') }
+						],
+						source: plans
+					},
+					controls: [
+						{ name: 'label', type: 'text', value: '', initialKey: 'Plan' },
+						{ name: 'value', type: 'select', options: ['free', 'pro', 'enterprise'], value: '', initial: 'pro' },
+						{ name: 'layout', type: 'select', options: ['horizontal', 'vertical'], value: 'horizontal' },
+						{ name: 'size', type: 'select', options: sizes, value: 'regular' },
+						{ name: 'required', type: 'boolean', value: false },
+						{ name: 'disabled', type: 'boolean', value: false },
+						{ name: 'readonly', type: 'boolean', value: false }
+					]
+				},
+				switch: {
+					tag: 'po-wc-switch',
+					controls: [
+						{ name: 'label', type: 'text', value: '', initialKey: 'Notifications' },
+						{ name: 'checked', type: 'boolean', value: false },
+						{ name: 'size', type: 'select', options: sizes, value: 'regular' },
+						{ name: 'label-position', type: 'select', options: ['left', 'right'], value: 'right' },
+						{ name: 'distant', type: 'boolean', value: false },
+						{ name: 'disabled', type: 'boolean', value: false },
+						{ name: 'readonly', type: 'boolean', value: false }
+					]
+				},
+				tabs: {
+					tag: 'po-wc-tab-group',
+					render(state) {
+						const detailsState = ['disabled', 'required', 'keep-in-dom'].filter((name) => state[name]).join(' ');
+						return `
+							<po-wc-tab-group value="${state.value}">
+								<po-wc-tab tab-id="overview" label="${demo('Overview')}">
+									<strong>${demo('First_Panel')}</strong>
+									<p>${demo('Activity_Summary')}</p>
+								</po-wc-tab>
+								<po-wc-tab tab-id="details" label="${demo('Details')}" ${detailsState}>
+									<strong>${demo('Order_Details')}</strong>
+									<p>${demo('Customer_Delivery_Payment')}</p>
+								</po-wc-tab>
+								<po-wc-tab tab-id="history" label="${demo('History')}">
+									<strong>${demo('Order_History')}</strong>
+									<p>${demo('Status_Changes')}</p>
+								</po-wc-tab>
+							</po-wc-tab-group>`;
+					},
+					controls: [
+						{ name: 'value', type: 'select', options: ['overview', 'details', 'history'], value: 'overview' },
+						{ name: 'disabled', type: 'boolean', value: false },
+						{ name: 'required', type: 'boolean', value: false },
+						{ name: 'keep-in-dom', type: 'boolean', value: false }
+					]
+				},
+				'single-select-box': {
+					tag: 'po-wc-single-select-box',
+					id: 'playground-single-select-box',
+					items: {
+						name: 'countries',
+						value: () => [
+							{ value: 'pt', label: demo('Portugal') },
+							{ value: 'br', label: demo('Brazil'), description: demo('South_America') },
+							{ value: 'es', label: demo('Spain') },
+							{ value: 'fr', label: demo('France'), disabled: true }
+						],
+						source: countries
+					},
+					controls: [
+						{ name: 'aria-label', type: 'text', value: '', initialKey: 'Country' },
+						{ name: 'placeholder', type: 'text', value: '', initialKey: 'Select_Country' },
+						{ name: 'value', type: 'select', options: ['pt', 'br', 'es'], value: '', initial: 'pt' },
+						{ name: 'size', type: 'select', options: sizes, value: 'regular' },
+						{ name: 'name', type: 'text', value: '' },
+						{ name: 'disabled', type: 'boolean', value: false },
+						{ name: 'readonly', type: 'boolean', value: false }
+					]
 				}
 			};
 			const playgroundState = {};
@@ -2345,8 +2445,20 @@
 			function playgroundHtml(pg, state) {
 				const attrs = pg.controls
 					.filter((ctl) => state[ctl.name] !== ctl.value && (ctl.type === 'boolean' ? state[ctl.name] : state[ctl.name] !== ''))
-					.map((ctl) => (ctl.type === 'boolean' ? ctl.name : `${ctl.name}="${String(state[ctl.name]).replace(/"/g, '&quot;')}"`));
-				return `<${pg.tag}${attrs.filter(Boolean).map((a) => ' ' + a).join('')}></${pg.tag}>`;
+					.map((ctl) => (ctl.type === 'boolean' ? ctl.name : `${ctl.name}="${escape(String(state[ctl.name])).replace(/"/g, '&quot;')}"`));
+				if (pg.render) return pg.render(state);
+				const id = pg.id ? ` id="${pg.id}"` : '';
+				return `<${pg.tag}${id}${attrs.filter(Boolean).map((a) => ' ' + a).join('')}></${pg.tag}>`;
+			}
+
+			function playgroundExample(pg, html) {
+				if (!pg.items) return { html };
+				const source = pg.items.source();
+				return {
+					html,
+					js: `document.querySelector('#${pg.id}').items = ${source};`,
+					ng: { items: pg.items.name, itemsValue: source }
+				};
 			}
 
 			function renderPlayground(route) {
@@ -2377,8 +2489,10 @@
 
 				const update = () => {
 					const html = playgroundHtml(pg, state);
-					$('.pg-preview', host).innerHTML = html;
-					$('.pg-code code', host).innerHTML = highlight(snippet({ html }));
+					const preview = $('.pg-preview', host);
+					preview.innerHTML = html;
+					if (pg.items) preview.querySelector(pg.tag).items = pg.items.value();
+					$('.pg-code code', host).innerHTML = highlight(snippet(playgroundExample(pg, html)));
 				};
 
 				for (const ctl of pg.controls) {
