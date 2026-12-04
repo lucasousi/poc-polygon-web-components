@@ -46,12 +46,8 @@ export const config: Config = {
 	outputTargets: [
 		// Lazy loader: <script type="module" src=".../po-wc.esm.js"> or defineCustomElements() from /loader
 		{ type: 'dist', esmLoaderPath: '../loader' },
-		// One module per component, tree-shakable, for bundler users
-		{
-			type: 'dist-custom-elements',
-			customElementsExportBehavior: 'auto-define-custom-elements',
-			externalRuntime: false,
-		},
+		// Demo site, served by the dev server on `npm start`
+		{ type: 'www', serviceWorker: null, copy: demoCopyTasks },
 		// Angular wrappers (standalone components) generated in packages/angular
 		angularOutputTarget({
 			outputType: 'standalone',
@@ -103,10 +99,6 @@ export const config: Config = {
 				},
 			],
 		}),
-		{ type: 'docs-json', file: 'dist/docs.json' },
-		{ type: 'docs-vscode', file: 'dist/vscode-data.json' },
-		// Demo site, served by the dev server on `npm start`
-		{ type: 'www', serviceWorker: null, copy: demoCopyTasks },
 	],
 	devServer: {
 		openBrowser: false,
