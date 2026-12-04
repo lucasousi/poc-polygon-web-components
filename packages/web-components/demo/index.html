@@ -72,7 +72,7 @@
 			}
 			.topbar-field { display: flex; align-items: center; gap: 6px; }
 			.topbar-field po-wc-single-select-box { width: 9rem; }
-			.content-scroll { flex: 1; min-height: 0; overflow-y: auto; }
+			.content-scroll { flex: 1; min-height: 0; overflow-y: auto; scrollbar-gutter: stable; }
 			.content { max-width: 1080px; margin: 0 auto; padding: 40px; }
 			/* #endregion */
 
@@ -320,7 +320,7 @@
 			.component-doc .page-header .tag { padding: 5px 10px; border: 1px solid var(--theme-20); border-radius: 8px; background: var(--theme-10); color: var(--theme-100); font-size: 12px; }
 			.component-doc-examples { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
 			.component-doc-examples > .example {
-				display: flex; flex-direction: column; min-width: 0; margin: 0; overflow: hidden; border: 0;
+				display: flex; flex-direction: column; min-width: 0; margin: 0; border: 0;
 				border-radius: var(--card-radius); box-shadow: var(--card-shadow);
 			}
 			.component-doc-examples .example-head { padding: 20px 22px 14px; }
@@ -486,7 +486,7 @@
 				<nav class="nav-group" id="nav-containers">
 					<span class="nav-title" data-i18n="RES_Docs_Nav_Containers"></span>
 				</nav>
-				<div class="sidebar-footer">v0.1.0 · POC · Stencil 4.45</div>
+				<div class="sidebar-footer" data-docs-version></div>
 			</aside>
 			<div class="sidebar-backdrop" id="sidebar-backdrop"></div>
 
@@ -512,6 +512,8 @@
 		<script type="module">
 			import { t, onLocaleChange, registerTranslations, getLocale } from '/build/index.esm.js';
 
+			const docsVersion = '1.0.0';
+
 			// #region i18n (demo strings: /i18n/<locale>.json, RES_Docs_*)
 			const loadedDocs = new Set();
 			async function loadDocs(locale) {
@@ -525,6 +527,7 @@
 				}
 			}
 			function applyStatic() {
+				document.querySelector('[data-docs-version]').textContent = `v${docsVersion} · POC · Stencil 4.45`;
 				const themeToggle = document.getElementById('theme-toggle');
 				if (themeToggle) {
 					themeToggle.items = [
@@ -550,7 +553,7 @@
 					if (ready) route();
 				});
 			});
-			// Shareable link: ?fw=react&v=0.1.0&lang=pt-PT&theme=dark (applied once on load, kept in sync afterwards)
+			// Shareable link: ?fw=react&v=<version>&lang=pt-PT&theme=dark (applied once on load, kept in sync afterwards)
 			const urlParams = new URLSearchParams(location.search);
 			if (urlParams.get('lang')) {
 				document.documentElement.setAttribute('lang', urlParams.get('lang'));
@@ -581,17 +584,24 @@
 // #endregion
 
 			// #region Content
-			const plans = `[
-	{ value: 'free', description: 'Free' },
-	{ value: 'pro', description: 'Pro' },
-	{ value: 'enterprise', description: 'Enterprise' }
+			const demo = (key) => t(`RES_Docs_Demo_${key}`);
+			const plans = () => `[
+	{ value: 'free', description: ${JSON.stringify(demo('Free'))} },
+	{ value: 'pro', description: ${JSON.stringify(demo('Pro'))} },
+	{ value: 'enterprise', description: ${JSON.stringify(demo('Enterprise'))} }
 ]`;
 
-			const countries = `[
-	{ value: 'pt', label: 'Portugal' },
-	{ value: 'br', label: 'Brazil', description: 'South America' },
-	{ value: 'es', label: 'Spain' },
-	{ value: 'fr', label: 'France', disabled: true }
+			const countries = () => `[
+	{ value: 'pt', label: ${JSON.stringify(demo('Portugal'))} },
+	{ value: 'br', label: ${JSON.stringify(demo('Brazil'))}, description: ${JSON.stringify(demo('South_America'))} },
+	{ value: 'es', label: ${JSON.stringify(demo('Spain'))} },
+	{ value: 'fr', label: ${JSON.stringify(demo('France'))}, disabled: true }
+]`;
+
+			const deliveryItems = () => `[
+	{ value: 'standard', description: ${JSON.stringify(demo('Standard'))}, icon: 'icon-send' },
+	{ value: 'express', description: ${JSON.stringify(demo('Express'))}, icon: 'icon-lightning' },
+	{ value: 'drone', description: ${JSON.stringify(demo('Drone_Soon'))}, disabled: true }
 ]`;
 
 			const components = [
@@ -603,7 +613,9 @@
 					get summary() {
 						return t('RES_Docs_Button_Summary');
 					},
-					card: `<po-wc-button text="Get started" icon="icon-arrow_forward" icon-side="right"></po-wc-button>`,
+					get card() {
+						return `<po-wc-button text="${demo('Get_Started')}" icon="icon-arrow_forward" icon-side="right"></po-wc-button>`;
+					},
 					examples: [
 						{
 							get title() {
@@ -612,11 +624,13 @@
 							get text() {
 								return t('RES_Docs_Button_Variants_Text', '<code>variant</code>', '<code>primary</code>');
 							},
-							html: `
-								<po-wc-button text="Primary"></po-wc-button>
-								<po-wc-button text="Secondary" variant="secondary"></po-wc-button>
-								<po-wc-button text="Tertiary" variant="tertiary"></po-wc-button>
-								<po-wc-button text="Text" variant="text"></po-wc-button>`
+							get html() {
+								return `
+									<po-wc-button text="${demo('Primary')}"></po-wc-button>
+									<po-wc-button text="${demo('Secondary')}" variant="secondary"></po-wc-button>
+									<po-wc-button text="${demo('Tertiary')}" variant="tertiary"></po-wc-button>
+									<po-wc-button text="${demo('Text')}" variant="text"></po-wc-button>`;
+							}
 						},
 						{
 							get title() {
@@ -626,28 +640,32 @@
 								return t('RES_Docs_Button_Colors_Text', '<code>color</code>', '<code>theme</code>', '<code>grey</code>', '<code>error</code>');
 							},
 							layout: 'stack',
-							html: `
-								<div class="row">
-									<po-wc-button text="Grey" color="grey"></po-wc-button>
-									<po-wc-button text="Grey" color="grey" variant="secondary"></po-wc-button>
-									<po-wc-button text="Grey" color="grey" variant="tertiary"></po-wc-button>
-									<po-wc-button text="Grey" color="grey" variant="text"></po-wc-button>
-								</div>
-								<div class="row">
-									<po-wc-button text="Delete" color="error" icon="icon-delete"></po-wc-button>
-									<po-wc-button text="Delete" color="error" variant="secondary"></po-wc-button>
-									<po-wc-button text="Delete" color="error" variant="tertiary"></po-wc-button>
-									<po-wc-button text="Delete" color="error" variant="text"></po-wc-button>
-								</div>`
+							get html() {
+								return `
+									<div class="row">
+										<po-wc-button text="${demo('Grey')}" color="grey"></po-wc-button>
+										<po-wc-button text="${demo('Grey')}" color="grey" variant="secondary"></po-wc-button>
+										<po-wc-button text="${demo('Grey')}" color="grey" variant="tertiary"></po-wc-button>
+										<po-wc-button text="${demo('Grey')}" color="grey" variant="text"></po-wc-button>
+									</div>
+									<div class="row">
+										<po-wc-button text="${demo('Delete')}" color="error" icon="icon-delete"></po-wc-button>
+										<po-wc-button text="${demo('Delete')}" color="error" variant="secondary"></po-wc-button>
+										<po-wc-button text="${demo('Delete')}" color="error" variant="tertiary"></po-wc-button>
+										<po-wc-button text="${demo('Delete')}" color="error" variant="text"></po-wc-button>
+									</div>`;
+							}
 						},
 						{
 							get title() {
 								return t('RES_Docs_Button_Sizes_Title');
 							},
-							html: `
-								<po-wc-button text="Small" size="small"></po-wc-button>
-								<po-wc-button text="Regular"></po-wc-button>
-								<po-wc-button text="Large" size="large"></po-wc-button>`
+							get html() {
+								return `
+									<po-wc-button text="${demo('Small')}" size="small"></po-wc-button>
+									<po-wc-button text="${demo('Regular')}"></po-wc-button>
+									<po-wc-button text="${demo('Large')}" size="large"></po-wc-button>`;
+							}
 						},
 						{
 							get title() {
@@ -656,11 +674,14 @@
 							get text() {
 								return t('RES_Docs_Button_Icons_Text', '<code>icon-*</code>', '<code>text</code>', '<code>tooltip</code>');
 							},
-							html: `
-								<po-wc-button text="Add" icon="icon-add"></po-wc-button>
-								<po-wc-button text="Next" icon="icon-arrow_forward" icon-side="right" variant="secondary"></po-wc-button>
-								<po-wc-button icon="icon-edit" tooltip="Edit" variant="tertiary"></po-wc-button>
-								<po-wc-button icon="icon-delete" tooltip="Delete" variant="tertiary" color="error"></po-wc-button>`
+							get html() {
+								return `
+									<po-wc-button text="${demo('Add')}" icon="icon-add"></po-wc-button>
+									<po-wc-button text="${demo('Next')}" icon="icon-arrow_forward" icon-side="right" variant="secondary"></po-wc-button>
+									<po-wc-button icon="icon-edit" tooltip="${demo('Edit')}" variant="tertiary"></po-wc-button>
+									<po-wc-button icon="icon-add" tooltip="${demo('Add')}" variant="text" color="grey"></po-wc-button>
+									<po-wc-button icon="icon-delete" tooltip="${demo('Delete')}" variant="tertiary" color="error"></po-wc-button>`;
+							}
 						},
 						{
 							get title() {
@@ -669,9 +690,11 @@
 							get text() {
 								return t('RES_Docs_Button_Loading_And_Disabled_Text', '<code>loading</code>');
 							},
-							html: `
-								<po-wc-button id="save" text="Save" icon="icon-save"></po-wc-button>
-								<po-wc-button text="Disabled" disabled></po-wc-button>`,
+							get html() {
+								return `
+									<po-wc-button id="save" text="${demo('Save')}" icon="icon-save"></po-wc-button>
+									<po-wc-button text="${demo('Disabled')}" disabled></po-wc-button>`;
+							},
 							ng: {
 								core: ['signal'],
 								html: `
@@ -750,46 +773,56 @@
 					get summary() {
 						return t('RES_Docs_Input_Summary');
 					},
-					card: `<po-wc-input label="Email" placeholder="name@company.com" style="width: 220px"></po-wc-input>`,
+					get card() {
+						return `<po-wc-input label="${demo('Email')}" placeholder="name@company.com" style="width: 220px"></po-wc-input>`;
+					},
 					examples: [
 						{
 							get title() {
 								return t('RES_Docs_Input_Basic_Title');
 							},
 							layout: 'grid',
-							html: `
-								<po-wc-input label="Name" placeholder="Your name"></po-wc-input>
-								<po-wc-input label="Name" value="Ada Lovelace" clearable></po-wc-input>
-								<po-wc-input aria-label="No visible label" placeholder="Label via aria-label"></po-wc-input>`
+							get html() {
+								return `
+									<po-wc-input label="${demo('Name')}" placeholder="${demo('Your_Name')}"></po-wc-input>
+									<po-wc-input label="${demo('Name')}" value="Ada Lovelace" clearable></po-wc-input>
+									<po-wc-input aria-label="${demo('No_Visible_Label')}" placeholder="${demo('Label_Via_Aria_Label')}"></po-wc-input>`;
+							}
 						},
 						{
 							get title() {
 								return t('RES_Docs_Input_Icon_And_Tag_Title');
 							},
 							layout: 'grid',
-							html: `
-								<po-wc-input label="Search" icon="icon-search" placeholder="Search..."></po-wc-input>
-								<po-wc-input label="Amount" tag="EUR" value="1500"></po-wc-input>`
+							get html() {
+								return `
+									<po-wc-input label="${demo('Search')}" icon="icon-search" placeholder="${demo('Search_Placeholder')}"></po-wc-input>
+									<po-wc-input label="${demo('Amount')}" tag="EUR" value="1500"></po-wc-input>`;
+							}
 						},
 						{
 							get title() {
 								return t('RES_Docs_Input_Sizes_Title');
 							},
 							layout: 'grid',
-							html: `
-								<po-wc-input label="Small" size="small" placeholder="28px"></po-wc-input>
-								<po-wc-input label="Regular" placeholder="36px"></po-wc-input>
-								<po-wc-input label="Large" size="large" placeholder="40px"></po-wc-input>`
+							get html() {
+								return `
+									<po-wc-input label="${demo('Small')}" size="small" placeholder="28px"></po-wc-input>
+									<po-wc-input label="${demo('Regular')}" placeholder="36px"></po-wc-input>
+									<po-wc-input label="${demo('Large')}" size="large" placeholder="40px"></po-wc-input>`;
+							}
 						},
 						{
 							get title() {
 								return t('RES_Docs_Input_States_Title');
 							},
 							layout: 'grid',
-							html: `
-								<po-wc-input label="Read-only" value="Read-only value" readonly></po-wc-input>
-								<po-wc-input label="Disabled" value="Disabled value" disabled></po-wc-input>
-								<po-wc-input label="Required" required></po-wc-input>`
+							get html() {
+								return `
+									<po-wc-input label="${demo('Read_Only')}" value="${demo('Read_Only_Value')}" readonly></po-wc-input>
+									<po-wc-input label="${demo('Disabled')}" value="${demo('Disabled_Value')}" disabled></po-wc-input>
+									<po-wc-input label="${demo('Required')}" required></po-wc-input>`;
+							}
 						},
 						{
 							get title() {
@@ -799,12 +832,14 @@
 								return t('RES_Docs_Input_Validation_Text', '<code>required</code>', '<code>type</code>', '<code>minlength</code>', '<code>pattern</code>');
 							},
 							layout: 'grid',
-							html: `
-								<div class="input-validation-layout">
-									<po-wc-input label="Email" type="email" value="not-an-email" required></po-wc-input>
-									<po-wc-input label="Code (3 to 6 letters)" value="ab" minlength="3" maxlength="6" pattern="[A-Za-z]+"></po-wc-input>
-									<po-wc-button class="input-validation-action" text="${t('RES_Docs_Input_Validation_Action')}" variant="secondary"></po-wc-button>
-								</div>`,
+							get html() {
+								return `
+									<div class="input-validation-layout">
+										<po-wc-input label="${demo('Email')}" type="email" value="not-an-email" required></po-wc-input>
+										<po-wc-input label="${demo('Code_Length')}" value="ab" minlength="3" maxlength="6" pattern="[A-Za-z]+"></po-wc-input>
+										<po-wc-button class="input-validation-action" text="${t('RES_Docs_Input_Validation_Action')}" variant="secondary"></po-wc-button>
+									</div>`;
+							},
 							ng: {
 								core: ['viewChildren'],
 								html: `
@@ -864,7 +899,9 @@
 							get text() {
 								return t('RES_Docs_Input_Events_Text', '<code>poInput</code>', '<code>poChange</code>');
 							},
-							html: `<po-wc-input id="events" label="Type something" clearable style="max-width: 320px"></po-wc-input>`,
+							get html() {
+								return `<po-wc-input id="events" label="${demo('Type_Something')}" clearable style="max-width: 320px"></po-wc-input>`;
+							},
 							ng: {
 								html: `<po-wc-input label="Type something" [clearable]="true" style="max-width: 320px" (poInput)="onInput($event)" (poChange)="onChange($event)"></po-wc-input>`,
 								ts: `
@@ -920,7 +957,9 @@
 					get summary() {
 						return t('RES_Docs_Radio_Group_Summary');
 					},
-					card: `<po-wc-radio-group class="card-radio" value="pro"></po-wc-radio-group>`,
+					get card() {
+						return `<po-wc-radio-group class="card-radio" value="pro"></po-wc-radio-group>`;
+					},
 					examples: [
 						{
 							get title() {
@@ -929,14 +968,20 @@
 							get text() {
 								return t('RES_Docs_Radio_Group_Horizontal_Text', '<code>items</code>');
 							},
-							html: `<po-wc-radio-group id="horizontal" label="Plan" value="pro"></po-wc-radio-group>`,
-							js: `document.querySelector('#horizontal').items = ${plans};`
+							get html() {
+								return `<po-wc-radio-group id="horizontal" label="${demo('Plan')}" value="pro"></po-wc-radio-group>`;
+							},
+							get js() {
+								return `document.querySelector('#horizontal').items = ${plans()};`;
+							}
 						},
 						{
 							get title() {
 								return t('RES_Docs_Radio_Group_Vertical_With_Icons_And_A_Disabled_Item_Title');
 							},
-							html: `<po-wc-radio-group id="vertical" label="Delivery" layout="vertical"></po-wc-radio-group>`,
+							get html() {
+								return `<po-wc-radio-group id="vertical" label="${demo('Delivery')}" layout="vertical"></po-wc-radio-group>`;
+							},
 							ng: {
 								items: 'deliveryItems',
 								itemsValue: `[
@@ -951,12 +996,9 @@
 										{ value: 'drone', description: 'Drone (soon)', disabled: true }
 									];`
 							},
-							js: `
-								document.querySelector('#vertical').items = [
-									{ value: 'standard', description: 'Standard', icon: 'icon-send' },
-									{ value: 'express', description: 'Express', icon: 'icon-lightning' },
-									{ value: 'drone', description: 'Drone (soon)', disabled: true }
-								];`
+							get js() {
+								return `document.querySelector('#vertical').items = ${deliveryItems()};`;
+							}
 						},
 						{
 							get title() {
@@ -967,23 +1009,29 @@
 								<po-wc-radio-group class="sized" size="small" value="free"></po-wc-radio-group>
 								<po-wc-radio-group class="sized" value="free"></po-wc-radio-group>
 								<po-wc-radio-group class="sized" size="large" value="free"></po-wc-radio-group>`,
-							js: `document.querySelectorAll('.sized').forEach((group) => (group.items = ${plans}));`
+							js: `document.querySelectorAll('.sized').forEach((group) => (group.items = ${plans()}));`
 						},
 						{
 							get title() {
 								return t('RES_Docs_Radio_Group_Read_Only_And_Disabled_Title');
 							},
 							layout: 'stack',
-							html: `
-								<po-wc-radio-group class="states" label="Read-only" value="pro" readonly></po-wc-radio-group>
-								<po-wc-radio-group class="states" label="Disabled" value="pro" disabled></po-wc-radio-group>`,
-							js: `document.querySelectorAll('.states').forEach((group) => (group.items = ${plans}));`
+							get html() {
+								return `
+									<po-wc-radio-group class="states" label="${demo('Read_Only')}" value="pro" readonly></po-wc-radio-group>
+									<po-wc-radio-group class="states" label="${demo('Disabled')}" value="pro" disabled></po-wc-radio-group>`;
+							},
+							get js() {
+								return `document.querySelectorAll('.states').forEach((group) => (group.items = ${plans()}));`;
+							}
 						},
 						{
 							get title() {
 								return t('RES_Docs_Radio_Group_Events_Title');
 							},
-							html: `<po-wc-radio-group id="radio-events" label="Pick one"></po-wc-radio-group>`,
+							get html() {
+								return `<po-wc-radio-group id="radio-events" label="${demo('Pick_One')}"></po-wc-radio-group>`;
+							},
 							ng: {
 								html: `<po-wc-radio-group label="Pick one" [items]="plans" (poChange)="onChange($event)"></po-wc-radio-group>`,
 								ts: `
@@ -999,7 +1047,7 @@
 							},
 							js: `
 								const group = document.querySelector('#radio-events');
-								group.items = ${plans};
+								group.items = ${plans()};
 								group.addEventListener('poChange', (e) => log('poChange', e.detail));`
 						}
 					],
@@ -1022,7 +1070,9 @@
 					get summary() {
 						return t('RES_Docs_Switch_Summary');
 					},
-					card: `<po-wc-switch label="Notifications" checked></po-wc-switch>`,
+					get card() {
+						return `<po-wc-switch label="${demo('Notifications')}" checked></po-wc-switch>`;
+					},
 					examples: [
 						{
 							get title() {
@@ -1032,10 +1082,12 @@
 								return t('RES_Docs_Switch_Basic_Text', '<code>checked</code>', '<code>label</code>');
 							},
 							layout: 'stack',
-							html: `
-								<po-wc-switch label="Off by default"></po-wc-switch>
-								<po-wc-switch label="On by default" checked></po-wc-switch>
-								<po-wc-switch aria-label="Label via aria-label"></po-wc-switch>`
+							get html() {
+								return `
+									<po-wc-switch label="${demo('Off_By_Default')}"></po-wc-switch>
+									<po-wc-switch label="${demo('On_By_Default')}" checked></po-wc-switch>
+									<po-wc-switch aria-label="${demo('Label_Via_Aria_Label')}"></po-wc-switch>`;
+							}
 						},
 						{
 							get title() {
@@ -1045,32 +1097,38 @@
 								return t('RES_Docs_Switch_Label_Position_And_Distant_Text', '<code>label-position</code>', '<code>distant</code>');
 							},
 							layout: 'stack',
-							html: `
-								<po-wc-switch label="Label on the left" label-position="left" checked></po-wc-switch>
-								<div style="width: 320px">
-									<po-wc-switch label="Distant" distant checked></po-wc-switch>
-								</div>`
+							get html() {
+								return `
+									<po-wc-switch label="${demo('Label_On_Left')}" label-position="left" checked></po-wc-switch>
+									<div style="width: 320px">
+										<po-wc-switch label="${demo('Distant')}" distant checked></po-wc-switch>
+									</div>`;
+							}
 						},
 						{
 							get title() {
 								return t('RES_Docs_Switch_Sizes_Title');
 							},
 							layout: 'stack',
-							html: `
-								<po-wc-switch label="Small" size="small" checked></po-wc-switch>
-								<po-wc-switch label="Regular" checked></po-wc-switch>
-								<po-wc-switch label="Large" size="large" checked></po-wc-switch>`
+							get html() {
+								return `
+									<po-wc-switch label="${demo('Small')}" size="small" checked></po-wc-switch>
+									<po-wc-switch label="${demo('Regular')}" checked></po-wc-switch>
+									<po-wc-switch label="${demo('Large')}" size="large" checked></po-wc-switch>`;
+							}
 						},
 						{
 							get title() {
 								return t('RES_Docs_Switch_Read_Only_And_Disabled_Title');
 							},
 							layout: 'stack',
-							html: `
-								<po-wc-switch label="Read-only off" readonly></po-wc-switch>
-								<po-wc-switch label="Read-only on" readonly checked></po-wc-switch>
-								<po-wc-switch label="Disabled off" disabled></po-wc-switch>
-								<po-wc-switch label="Disabled on" disabled checked></po-wc-switch>`
+							get html() {
+								return `
+									<po-wc-switch label="${demo('Read_Only_Off')}" readonly></po-wc-switch>
+									<po-wc-switch label="${demo('Read_Only_On')}" readonly checked></po-wc-switch>
+									<po-wc-switch label="${demo('Disabled_Off')}" disabled></po-wc-switch>
+									<po-wc-switch label="${demo('Disabled_On')}" disabled checked></po-wc-switch>`;
+							}
 						},
 						{
 							get title() {
@@ -1079,7 +1137,9 @@
 							get text() {
 								return t('RES_Docs_Switch_Events_And_Forms_Text', '<code>poChange</code>', '<code>&lt;form&gt;</code>', '<code>name</code>', '<code>value</code>', '<code>on</code>');
 							},
-							html: `<po-wc-switch id="events" name="notifications" label="Notifications"></po-wc-switch>`,
+							get html() {
+								return `<po-wc-switch id="events" name="notifications" label="${demo('Notifications')}"></po-wc-switch>`;
+							},
 							ng: {
 								html: `<po-wc-switch name="notifications" label="Notifications" (poChange)="onChange($event)"></po-wc-switch>`,
 								ts: `
@@ -1118,7 +1178,9 @@
 					get summary() {
 						return t('RES_Docs_Tabs_Summary');
 					},
-					card: `<po-wc-tab-group><po-wc-tab tab-id="a" label="Details">Details</po-wc-tab><po-wc-tab tab-id="b" label="History">History</po-wc-tab></po-wc-tab-group>`,
+					get card() {
+						return `<po-wc-tab-group><po-wc-tab tab-id="a" label="${demo('Details')}">${demo('Details')}</po-wc-tab><po-wc-tab tab-id="b" label="${demo('History')}">${demo('History')}</po-wc-tab></po-wc-tab-group>`;
+					},
 					examples: [
 						{
 							get title() {
@@ -1127,23 +1189,67 @@
 							get text() {
 								return t('RES_Docs_Tabs_Basic_Text', '<code>po-wc-tab</code>', '<code>tab-id</code>', '<code>label</code>', '<code>value</code>');
 							},
-							html: `
-								<po-wc-tab-group>
-									<po-wc-tab tab-id="details" label="Details"><strong>Order details</strong><p>Customer, delivery address and payment method for this order.</p></po-wc-tab>
-									<po-wc-tab tab-id="history" label="History"><strong>Order history</strong><p>Every status change, with date and responsible user.</p></po-wc-tab>
-									<po-wc-tab tab-id="notes" label="Notes"><strong>Internal notes</strong><p>Comments shared between the team. Not visible to the customer.</p></po-wc-tab>
-								</po-wc-tab-group>`
+							get html() {
+								return `
+									<po-wc-tab-group>
+										<po-wc-tab
+											tab-id="details"
+											label="${demo('Details')}"
+										>
+											<strong>${demo('Order_Details')}</strong>
+											<p>${demo('Customer_Delivery_Payment')}</p>
+										</po-wc-tab>
+										<po-wc-tab
+											tab-id="history"
+											label="${demo('History')}"
+										>
+											<strong>${demo('Order_History')}</strong>
+											<p>${demo('Status_Changes')}</p>
+										</po-wc-tab>
+										<po-wc-tab
+											tab-id="notes"
+											label="${demo('Notes')}"
+										>
+											<strong>${demo('Internal_Notes')}</strong>
+											<p>${demo('Team_Comments')}</p>
+										</po-wc-tab>
+									</po-wc-tab-group>`;
+							}
 						},
 						{
 							get title() {
 								return t('RES_Docs_Tabs_Icon_Required_And_Disabled_Title');
 							},
-							html: `
-								<po-wc-tab-group value="settings">
-									<po-wc-tab tab-id="home" label="Home" icon="icon-home"><strong>Overview</strong><p>A summary of your latest activity.</p></po-wc-tab>
-									<po-wc-tab tab-id="settings" label="Settings" icon="icon-tune" required><strong>Preferences</strong><p>Language, notifications and display options.</p></po-wc-tab>
-									<po-wc-tab tab-id="locked" label="Locked" disabled><strong>Restricted</strong><p>You need permission to view this section.</p></po-wc-tab>
-								</po-wc-tab-group>`
+							get html() {
+								return `
+									<po-wc-tab-group value="settings">
+										<po-wc-tab
+											tab-id="home"
+											label="${demo('Home')}"
+											icon="icon-home"
+										>
+											<strong>${demo('Overview')}</strong>
+											<p>${demo('Activity_Summary')}</p>
+										</po-wc-tab>
+										<po-wc-tab
+											tab-id="settings"
+											label="${demo('Settings')}"
+											icon="icon-tune"
+											required
+										>
+											<strong>${demo('Preferences')}</strong>
+											<p>${demo('Language_Notifications_Display')}</p>
+										</po-wc-tab>
+										<po-wc-tab
+											tab-id="locked"
+											label="${demo('Locked')}"
+											disabled
+										>
+											<strong>${demo('Restricted')}</strong>
+											<p>${demo('Permission_Required')}</p>
+										</po-wc-tab>
+									</po-wc-tab-group>`;
+							}
 						},
 						{
 							get title() {
@@ -1152,16 +1258,36 @@
 							get text() {
 								return t('RES_Docs_Tabs_Events_Text', '<code>poChange</code>');
 							},
-							html: `
-								<po-wc-tab-group id="tabs-events">
-									<po-wc-tab tab-id="one" label="One"><strong>First panel</strong><p>Content shown when this tab is selected.</p></po-wc-tab>
-									<po-wc-tab tab-id="two" label="Two"><strong>Second panel</strong><p>Selecting another tab emits poChange.</p></po-wc-tab>
-								</po-wc-tab-group>`,
+							get html() {
+								return `
+									<po-wc-tab-group id="tabs-events">
+										<po-wc-tab
+											tab-id="one"
+											label="${demo('One')}"
+										>
+											<strong>${demo('First_Panel')}</strong>
+											<p>${demo('Content_When_Selected')}</p>
+										</po-wc-tab>
+										<po-wc-tab
+											tab-id="two"
+											label="${demo('Two')}"
+										>
+											<strong>${demo('Second_Panel')}</strong>
+											<p>${demo('Another_Tab_Selected')}</p>
+										</po-wc-tab>
+									</po-wc-tab-group>`;
+							},
 							ng: {
 								html: `
 									<po-wc-tab-group (poChange)="onChange($event)">
-										<po-wc-tab tabId="one" label="One"><strong>First panel</strong><p>Content shown when this tab is selected.</p></po-wc-tab>
-										<po-wc-tab tabId="two" label="Two"><strong>Second panel</strong><p>Selecting another tab emits poChange.</p></po-wc-tab>
+										<po-wc-tab tabId="one" label="One">
+											<strong>First panel</strong>
+											<p>Content shown when this tab is selected.</p>
+										</po-wc-tab>
+										<po-wc-tab tabId="two" label="Two">
+											<strong>Second panel</strong>
+											<p>Selecting another tab emits poChange.</p>
+										</po-wc-tab>
 									</po-wc-tab-group>`,
 								ts: `
 									onChange(event: CustomEvent<{ value: string }>) {
@@ -1171,15 +1297,27 @@
 							react: {
 								html: `
 									<PoWcTabGroup onPoChange={(e) => console.log('poChange', e.detail)}>
-										<PoWcTab tabId='one' label='One'><strong>First panel</strong><p>Content shown when this tab is selected.</p></PoWcTab>
-										<PoWcTab tabId='two' label='Two'><strong>Second panel</strong><p>Selecting another tab emits poChange.</p></PoWcTab>
+										<PoWcTab tabId='one' label='One'>
+											<strong>First panel</strong>
+											<p>Content shown when this tab is selected.</p>
+										</PoWcTab>
+										<PoWcTab tabId='two' label='Two'>
+											<strong>Second panel</strong>
+											<p>Selecting another tab emits poChange.</p>
+										</PoWcTab>
 									</PoWcTabGroup>`
 							},
 							vue: {
 								html: `
 									<po-wc-tab-group @po-change="(e) => console.log('poChange', e.detail)">
-										<po-wc-tab tab-id="one" label="One"><strong>First panel</strong><p>Content shown when this tab is selected.</p></po-wc-tab>
-										<po-wc-tab tab-id="two" label="Two"><strong>Second panel</strong><p>Selecting another tab emits poChange.</p></po-wc-tab>
+										<po-wc-tab tab-id="one" label="One">
+											<strong>First panel</strong>
+											<p>Content shown when this tab is selected.</p>
+										</po-wc-tab>
+										<po-wc-tab tab-id="two" label="Two">
+											<strong>Second panel</strong>
+											<p>Selecting another tab emits poChange.</p>
+										</po-wc-tab>
 									</po-wc-tab-group>`
 							},
 							js: `
@@ -1212,7 +1350,9 @@
 					get summary() {
 						return t('RES_Docs_Single_Select_Box_Summary');
 					},
-					card: `<po-wc-single-select-box class="card-select" value="pt" placeholder="Select"></po-wc-single-select-box>`,
+					get card() {
+						return `<po-wc-single-select-box class="card-select" value="pt" placeholder="${demo('Select')}"></po-wc-single-select-box>`;
+					},
 					examples: [
 						{
 							get title() {
@@ -1221,31 +1361,43 @@
 							get text() {
 								return t('RES_Docs_Single_Select_Box_Basic_Text', '<code>items</code>');
 							},
-							html: `<po-wc-single-select-box id="select-basic" aria-label="Country" value="pt" placeholder="Select a country"></po-wc-single-select-box>`,
-							js: `document.querySelector('#select-basic').items = ${countries};`
+							get html() {
+								return `<po-wc-single-select-box id="select-basic" aria-label="${demo('Country')}" value="pt" placeholder="${demo('Select_Country')}"></po-wc-single-select-box>`;
+							},
+							get js() {
+								return `document.querySelector('#select-basic').items = ${countries()};`;
+							}
 						},
 						{
 							get title() {
 								return t('RES_Docs_Single_Select_Box_Sizes_Title');
 							},
-							html: `
-								<div class="row">
-									<po-wc-single-select-box class="select-sized" size="small" aria-label="Small" value="pt"></po-wc-single-select-box>
-									<po-wc-single-select-box class="select-sized" size="regular" aria-label="Regular" value="pt"></po-wc-single-select-box>
-									<po-wc-single-select-box class="select-sized" size="large" aria-label="Large" value="pt"></po-wc-single-select-box>
-								</div>`,
-							js: `document.querySelectorAll('.select-sized').forEach((s) => (s.items = ${countries}));`
+							get html() {
+								return `
+									<div class="row">
+										<po-wc-single-select-box class="select-sized" size="small" aria-label="${demo('Small')}" value="pt"></po-wc-single-select-box>
+										<po-wc-single-select-box class="select-sized" size="regular" aria-label="${demo('Regular')}" value="pt"></po-wc-single-select-box>
+										<po-wc-single-select-box class="select-sized" size="large" aria-label="${demo('Large')}" value="pt"></po-wc-single-select-box>
+									</div>`;
+							},
+							get js() {
+								return `document.querySelectorAll('.select-sized').forEach((s) => (s.items = ${countries()}));`;
+							}
 						},
 						{
 							get title() {
 								return t('RES_Docs_Single_Select_Box_Disabled_And_Readonly_Title');
 							},
-							html: `
-								<div class="row">
-									<po-wc-single-select-box class="select-states" disabled aria-label="Disabled" value="pt"></po-wc-single-select-box>
-									<po-wc-single-select-box class="select-states" readonly aria-label="Readonly" value="pt"></po-wc-single-select-box>
-								</div>`,
-							js: `document.querySelectorAll('.select-states').forEach((s) => (s.items = ${countries}));`
+							get html() {
+								return `
+									<div class="row">
+										<po-wc-single-select-box class="select-states" disabled aria-label="${demo('Disabled')}" value="pt"></po-wc-single-select-box>
+										<po-wc-single-select-box class="select-states" readonly aria-label="${demo('Read_Only')}" value="pt"></po-wc-single-select-box>
+									</div>`;
+							},
+							get js() {
+								return `document.querySelectorAll('.select-states').forEach((s) => (s.items = ${countries()}));`;
+							}
 						},
 						{
 							get title() {
@@ -1254,7 +1406,9 @@
 							get text() {
 								return t('RES_Docs_Single_Select_Box_Events_Text', '<code>poChange</code>', '<code>value</code>');
 							},
-							html: `<po-wc-single-select-box id="select-events" aria-label="Country" placeholder="Select a country"></po-wc-single-select-box>`,
+							get html() {
+								return `<po-wc-single-select-box id="select-events" aria-label="${demo('Country')}" placeholder="${demo('Select_Country')}"></po-wc-single-select-box>`;
+							},
 							ng: {
 								html: `<po-wc-single-select-box [items]="countries" (poChange)="onChange($event)"></po-wc-single-select-box>`,
 								ts: `
@@ -1268,10 +1422,12 @@
 							vue: {
 								html: `<po-wc-single-select-box :items="countries" @po-change="(e) => console.log('poChange', e.detail)" />`
 							},
-							js: `
-								const select = document.querySelector('#select-events');
-								select.items = ${countries};
-								select.addEventListener('poChange', (e) => log('poChange', e.detail));`
+							get js() {
+								return `
+									const select = document.querySelector('#select-events');
+									select.items = ${countries()};
+									select.addEventListener('poChange', (e) => log('poChange', e.detail));`;
+							}
 						}
 					],
 					api: [
@@ -1302,7 +1458,9 @@
 					get summary() {
 						return t('RES_Docs_Forms_Summary');
 					},
-					card: `<po-wc-button text="Submit" icon="icon-check"></po-wc-button>`,
+					get card() {
+						return `<po-wc-button text="${demo('Submit')}" icon="icon-check"></po-wc-button>`;
+					},
 					examples: [
 						{
 							get title() {
@@ -1312,19 +1470,21 @@
 								return t('RES_Docs_Forms_Native_Form_Text', '<code>FormData</code>');
 							},
 							layout: 'stack',
-							html: `
-								<form id="signup">
-									<fieldset id="fields" style="display: grid; gap: 16px; border: 0; padding: 0; margin: 0">
-										<po-wc-input name="email" type="email" label="Email" required clearable></po-wc-input>
-										<po-wc-radio-group id="plan" name="plan" label="Plan" required></po-wc-radio-group>
-										<po-wc-switch name="newsletter" label="Send me product news"></po-wc-switch>
-									</fieldset>
-									<div class="row" style="margin-top: 20px">
-										<po-wc-button type="submit" text="Create account" icon="icon-check"></po-wc-button>
-										<po-wc-button type="reset" text="Reset" variant="tertiary"></po-wc-button>
-										<po-wc-button id="toggle" text="Toggle fieldset disabled" variant="text"></po-wc-button>
-									</div>
-								</form>`,
+							get html() {
+								return `
+									<form id="signup">
+										<fieldset id="fields" style="display: grid; gap: 16px; border: 0; padding: 0; margin: 0">
+											<po-wc-input name="email" type="email" label="${demo('Email')}" required clearable></po-wc-input>
+											<po-wc-radio-group id="plan" name="plan" label="${demo('Plan')}" required></po-wc-radio-group>
+											<po-wc-switch name="newsletter" label="${demo('Send_Product_News')}"></po-wc-switch>
+										</fieldset>
+										<div class="row" style="margin-top: 20px">
+											<po-wc-button type="submit" text="${demo('Create_Account')}" icon="icon-check"></po-wc-button>
+											<po-wc-button type="reset" text="${demo('Reset')}" variant="tertiary"></po-wc-button>
+											<po-wc-button id="toggle" text="${demo('Toggle_Fieldset_Disabled')}" variant="text"></po-wc-button>
+										</div>
+									</form>`;
+							},
 							ng: {
 								get title() {
 									return t('RES_Docs_Forms_Signal_Forms_Title');
@@ -1429,19 +1589,21 @@
 										values.newsletter = false;
 									}`
 							},
-							js: `
-								document.querySelector('#plan').items = ${plans};
+							get js() {
+								return `
+									document.querySelector('#plan').items = ${plans()};
 
-								const form = document.querySelector('#signup');
-								form.addEventListener('submit', (e) => {
-									e.preventDefault(); // only reached when every field is valid
-									log('FormData', Object.fromEntries(new FormData(form)));
-								});
-								form.addEventListener('reset', () => log('reset'));
-								document.querySelector('#toggle').addEventListener('click', () => {
-									const fields = document.querySelector('#fields');
-									fields.disabled = !fields.disabled;
-								});`
+									const form = document.querySelector('#signup');
+									form.addEventListener('submit', (e) => {
+										e.preventDefault(); // only reached when every field is valid
+										log('FormData', Object.fromEntries(new FormData(form)));
+									});
+									form.addEventListener('reset', () => log('reset'));
+									document.querySelector('#toggle').addEventListener('click', () => {
+										const fields = document.querySelector('#fields');
+										fields.disabled = !fields.disabled;
+									});`;
+							}
 						}
 					]
 				}
@@ -1514,7 +1676,7 @@
 				const itemsName = ex.ng?.items ?? 'plans';
 				const jsx = selfClose(r.html ? dedent(r.html) : toReactTemplate(ex.html, itemsName));
 				const imports = [...new Set(jsx.match(/PoWc[A-Za-z]+/g) ?? [])];
-				const data = jsx.includes('items={countries}') ? `const countries = ${countries};` : jsx.includes(`items={${itemsName}}`) ? `const ${itemsName} = ${ex.ng?.itemsValue ?? plans};` : '';
+				const data = jsx.includes('items={countries}') ? `const countries = ${countries()};` : jsx.includes(`items={${itemsName}}`) ? `const ${itemsName} = ${ex.ng?.itemsValue ?? plans()};` : '';
 				return [
 					...(r.core ? [`import { ${r.core.join(', ')} } from 'react';`] : []),
 					`import { ${imports.join(', ')} } from '@polygon/web-components-react';`,
@@ -1536,7 +1698,7 @@
 				const itemsName = ex.ng?.items ?? 'plans';
 				const template = selfClose(v.html ? dedent(v.html) : toAngularTemplate(ex.html, itemsName, true));
 				const imports = [...new Set(template.match(/po-wc-[\w-]+/g) ?? [])].map(pascalCase);
-				const data = template.includes(':items="countries"') && !v.script?.includes('countries') ? `const countries = ${countries};` : template.includes(`:items="${itemsName}"`) ? `const ${itemsName} = ${ex.ng?.itemsValue ?? plans};` : '';
+				const data = template.includes(':items="countries"') && !v.script?.includes('countries') ? `const countries = ${countries()};` : template.includes(`:items="${itemsName}"`) ? `const ${itemsName} = ${ex.ng?.itemsValue ?? plans()};` : '';
 				return [
 					'<script setup lang="ts">',
 					...(v.core ? [`import { ${v.core.join(', ')} } from 'vue';`] : []),
@@ -1555,7 +1717,7 @@
 				const ng = ex.ng ?? {};
 				const template = selfClose(ng.html ? dedent(ng.html) : toAngularTemplate(ex.html, ng.items));
 				const imports = [...new Set(template.match(/po-wc-[\w-]+/g) ?? [])].map(pascalCase);
-				const members = [/\[items\]="plans"/.test(template) && `plans = ${plans};`, /\[items\]="countries"/.test(template) && !ng.ts?.includes('countries') && `countries = ${countries};`, ng.ts && dedent(ng.ts)].filter(Boolean).join('\n\n');
+				const members = [/\[items\]="plans"/.test(template) && `plans = ${plans()};`, /\[items\]="countries"/.test(template) && !ng.ts?.includes('countries') && `countries = ${countries()};`, ng.ts && dedent(ng.ts)].filter(Boolean).join('\n\n');
 				const forms = ng.forms ? [ng.forms === 'signal' ? 'FormField' : 'ReactiveFormsModule', '...PO_WC_VALUE_ACCESSORS'] : [];
 				const formsImport = { signal: `import { FormField, disabled, email, form, required, submit } from '@angular/forms/signals';`, reactive: `import { FormBuilder, ReactiveFormsModule, Validators } from '@angular/forms';` }[ng.forms];
 				return [
@@ -1579,7 +1741,8 @@
 
 			function vanillaSnippet(ex) {
 				// `plans` is multi-line: swap it for a token so dedent measures the real indentation, then re-indent it in place
-				const js = ex.js && dedent(ex.js.split(plans).join('@@PLANS@@')).replace(/^(\t*)(.*)@@PLANS@@/gm, (_, tabs, before) => before + plans.replace(/\n/g, `\n${tabs}`));
+				const planItems = plans();
+				const js = ex.js && dedent(ex.js.split(planItems).join('@@PLANS@@')).replace(/^(\t*)(.*)@@PLANS@@/gm, (_, tabs, before) => before + planItems.replace(/\n/g, `\n${tabs}`));
 				return dedent(ex.html) + (js ? `\n\n<script type="module">\n${js.replace(/^(?=.)/gm, '\t')}\n</` + `script>` : '');
 			}
 
@@ -1678,8 +1841,8 @@
 					$('#components-heading').scrollIntoView({ behavior, block: 'start' });
 				});
 				$('#getting-started-button').addEventListener('click', () => navigateTo('getting-started'));
-				content.querySelectorAll('.card-radio').forEach((g) => (g.items = new Function(`return ${plans}`)()));
-				content.querySelectorAll('.card-select').forEach((g) => (g.items = new Function(`return ${countries}`)()));
+				content.querySelectorAll('.card-radio').forEach((g) => (g.items = new Function(`return ${plans()}`)()));
+				content.querySelectorAll('.card-select').forEach((g) => (g.items = new Function(`return ${countries()}`)()));
 			}
 
 			let styleguidePreviewTimer;
@@ -2163,13 +2326,13 @@
 				button: {
 					tag: 'po-wc-button',
 					controls: [
-						{ name: 'text', type: 'text', value: '', initial: 'Save changes' },
+						{ name: 'text', type: 'text', value: '', initialKey: 'Save_Changes' },
 						{ name: 'variant', type: 'select', options: ['primary', 'secondary', 'tertiary', 'text'], value: 'primary' },
 						{ name: 'color', type: 'select', options: ['theme', 'grey', 'error'], value: 'theme' },
 						{ name: 'size', type: 'select', options: sizes, value: 'regular' },
 						{ name: 'icon', type: 'text', value: '', initial: 'icon-check', placeholder: 'icon-check' },
 						{ name: 'icon-side', type: 'select', options: ['left', 'right'], value: 'left' },
-						{ name: 'tooltip', type: 'text', value: '', initial: 'Saves your changes' },
+						{ name: 'tooltip', type: 'text', value: '', initialKey: 'Saves_Your_Changes' },
 						{ name: 'type', type: 'select', options: ['button', 'submit', 'reset'], value: 'button' },
 						{ name: 'disabled', type: 'boolean', value: false },
 						{ name: 'loading', type: 'boolean', value: false }
@@ -2177,6 +2340,7 @@
 				}
 			};
 			const playgroundState = {};
+			const playgroundDefaults = {};
 
 			function playgroundHtml(pg, state) {
 				const attrs = pg.controls
@@ -2187,7 +2351,13 @@
 
 			function renderPlayground(route) {
 				const pg = playgrounds[route];
-				const state = (playgroundState[route] ??= Object.fromEntries(pg.controls.map((ctl) => [ctl.name, ctl.initial ?? ctl.value])));
+				const state = (playgroundState[route] ??= {});
+				const defaults = (playgroundDefaults[route] ??= {});
+				for (const ctl of pg.controls) {
+					const initial = ctl.initialKey ? demo(ctl.initialKey) : ctl.initial ?? ctl.value;
+					if (!(ctl.name in state) || (ctl.initialKey && state[ctl.name] === defaults[ctl.name])) state[ctl.name] = initial;
+					defaults[ctl.name] = initial;
+				}
 				const host = content.querySelector('.playground');
 				const field = (ctl) => {
 					const label = `<span class="pg-label"><code>${ctl.name}</code></span>`;
@@ -2380,8 +2550,8 @@
 			langSelect.addEventListener('poChange', (e) => document.documentElement.setAttribute('lang', e.detail.value));
 
 			const versionSelect = $('#version');
-			versionSelect.items = [{ value: '0.1.0', label: '0.1.0' }];
-			versionSelect.value = versionSelect.items.find((i) => i.value === urlParams.get('v'))?.value ?? '0.1.0';
+			versionSelect.items = [{ value: docsVersion, label: docsVersion }];
+			versionSelect.value = versionSelect.items.find((i) => i.value === urlParams.get('v'))?.value ?? docsVersion;
 
 			const themeToggle = $('#theme-toggle');
 			const systemTheme = matchMedia('(prefers-color-scheme: dark)');
