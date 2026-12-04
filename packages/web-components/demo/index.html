@@ -310,34 +310,34 @@
 				display: flex; flex-wrap: wrap; gap: 16px; align-items: flex-start;
 				padding: 28px 24px;
 			}
-			.button-doc .page-header {
+			.component-doc .page-header {
 				padding: 22px 26px; margin-bottom: 26px; border: 1px solid var(--grey-4);
 				border-radius: 18px; background: var(--grey-1);
 				box-shadow: 0 8px 26px rgb(3 23 54 / 0.05);
 			}
-			.button-doc .page-header .title-row { gap: 12px; margin-bottom: 7px; }
-			.button-doc .page-header h1 { font-size: 36px; letter-spacing: -0.035em; }
-			.button-doc .page-header .tag { padding: 5px 10px; border: 1px solid var(--theme-20); border-radius: 8px; background: var(--theme-10); color: var(--theme-100); font-size: 12px; }
-			.button-doc-examples { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
-			.button-doc-examples > .example {
+			.component-doc .page-header .title-row { gap: 12px; margin-bottom: 7px; }
+			.component-doc .page-header h1 { font-size: 36px; letter-spacing: -0.035em; }
+			.component-doc .page-header .tag { padding: 5px 10px; border: 1px solid var(--theme-20); border-radius: 8px; background: var(--theme-10); color: var(--theme-100); font-size: 12px; }
+			.component-doc-examples { display: grid; grid-template-columns: minmax(0, 1fr); gap: 16px; }
+			.component-doc-examples > .example {
 				display: flex; flex-direction: column; min-width: 0; margin: 0; overflow: hidden; border-radius: 16px;
 				box-shadow: 0 6px 20px rgb(3 23 54 / 0.05);
 			}
-			.button-doc-examples .example-head { padding: 20px 22px 14px; }
-			.button-doc-examples .example-head h2 { font-size: 17px; }
-			.button-doc-examples .preview {
+			.component-doc-examples .example-head { padding: 20px 22px 14px; }
+			.component-doc-examples .example-head h2 { font-size: 17px; }
+			.component-doc-examples .preview {
 				justify-content: flex-start; align-items: center; min-height: 88px; margin: 0;
 				padding: 18px 22px 22px; border: 0; border-radius: 0; background: transparent;
 			}
-			.button-doc-examples .preview.stack { align-items: stretch; }
-			.button-doc-examples .code { margin-top: auto; border-top: 1px solid var(--grey-4); }
-			.button-doc-examples .code-toggle { padding: 14px 22px; }
-			.button-doc .code--animated > pre { border-top-left-radius: 0; border-top-right-radius: 0; }
-			.button-doc .code--animated::details-content {
+			.component-doc-examples .preview.stack { align-items: stretch; }
+			.component-doc-examples .code { margin-top: auto; border-top: 1px solid var(--grey-4); }
+			.component-doc-examples .code-toggle { padding: 14px 22px; }
+			.component-doc .code--animated > pre { border-top-left-radius: 0; border-top-right-radius: 0; }
+			.component-doc .code--animated::details-content {
 				block-size: 0; overflow: clip; interpolate-size: allow-keywords;
 				transition: block-size 260ms ease, content-visibility 260ms allow-discrete;
 			}
-			.button-doc .code--animated[open]::details-content { block-size: auto; }
+			.component-doc .code--animated[open]::details-content { block-size: auto; }
 			.playground { display: grid; grid-template-columns: 280px minmax(0, 1fr); border: 1px solid var(--grey-4); border-radius: 14px; background: var(--grey-1); }
 			.pg-controls { display: flex; flex-direction: column; gap: 14px; padding: 20px; border-right: 1px solid var(--grey-4); }
 			.pg-controls h3 { margin: 0; font: 600 14px Poppins, sans-serif; }
@@ -351,11 +351,11 @@
 			@media (max-width: 900px) { .playground { grid-template-columns: 1fr; } .pg-controls { border-right: 0; border-bottom: 1px solid var(--grey-4); } .pg-code { border-radius: 0 0 14px 0; } }
 			.preview.stack { flex-direction: column; align-items: stretch; }
 			@media (max-width: 720px) {
-				.button-doc .page-header { padding: 18px; }
-				.button-doc .page-header h1 { font-size: 30px; }
+				.component-doc .page-header { padding: 18px; }
+				.component-doc .page-header h1 { font-size: 30px; }
 			}
 			@media (prefers-reduced-motion: reduce) {
-				.button-doc .code--animated::details-content { transition: none; }
+				.component-doc .code--animated::details-content { transition: none; }
 			}
 			.preview.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
 			.preview .row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
@@ -2217,7 +2217,6 @@
 			// #endregion
 
 			function renderComponent(c) {
-				const isButtonPage = c.route === 'button';
 				const examples = c.examples
 					.map(
 						(ex, i) => `
@@ -2225,7 +2224,7 @@
 								<div class="example-head">${exampleHead(ex)}</div>
 								<div class="preview ${ex.layout ?? ''}">${dedent(ex.html)}</div>
 								<div class="log"></div>
-								${codeBlock(snippet(ex), isButtonPage)}
+								${codeBlock(snippet(ex), true)}
 							</section>`
 					)
 					.join('');
@@ -2236,9 +2235,9 @@
 						</div>
 						<p>${c.summary}</p>
 					</header>`;
-				const examplesContent = isButtonPage ? `<div class="button-doc-examples">${examples}</div>` : examples;
+				const examplesContent = `<div class="component-doc-examples">${examples}</div>`;
 				content.innerHTML = `
-					${isButtonPage ? '<div class="button-doc">' : ''}
+					<div class="component-doc">
 					${pageHeader}
 					${
 						c.api
@@ -2253,7 +2252,7 @@
 					</po-wc-tab-group>`
 							: examplesContent
 					}
-					${isButtonPage ? '</div>' : ''}`;
+					</div>`;
 
 				if (playgrounds[c.route] && c.api) renderPlayground(c.route);
 
