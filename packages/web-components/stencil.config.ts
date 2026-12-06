@@ -46,6 +46,8 @@ export const config: Config = {
 	outputTargets: [
 		// Lazy loader: <script type="module" src=".../po-wc.esm.js"> or defineCustomElements() from /loader
 		{ type: 'dist', esmLoaderPath: '../loader' },
+		// Required by the Angular, React and Vue wrapper output targets
+		{ type: 'dist-custom-elements' },
 		// Demo site, served by the dev server on `npm start`
 		{ type: 'www', serviceWorker: null, copy: demoCopyTasks },
 		// Angular wrappers (standalone components) generated in packages/angular
